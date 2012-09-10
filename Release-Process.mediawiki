@@ -1,6 +1,16 @@
-== About CKAN Releases ==
+== Where to Find CKAN Releases ==
 
-The OKF aims to make releases CKAN regularly - point releases every two months and point-point releases every couple of weeks as necessary. Find releases at: [http://pypi.python.org/pypi/ckan PyPI] and on the [http://apt.ckan.org/ apt-server]. See the lists of changes in the [https://github.com/okfn/ckan/blob/master/CHANGELOG.txt Changelog].
+You can find CKAN releases:
+
+* as [https://github.com/okfn/ckan/tags tags on GitHub], e.g. ckan-1.7.1 etc., you can download the source code for a tag from Github as a .zip or .tar.gz file, or you can clone the git repository and checkout the tag
+
+* as Python packages on [http://pypi.python.org/pypi/ckan PyPI]
+
+* as Ubuntu packages on [http://apt.ckan.org/ apt.ckan.org]
+
+== Changelog ==
+
+You can see a list of changes in each CKAN release in the [https://github.com/okfn/ckan/blob/master/CHANGELOG.txt CKAN CHANGELOG].
 
 == Doing a CKAN Beta Release ==
 
