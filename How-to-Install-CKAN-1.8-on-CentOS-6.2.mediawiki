@@ -1,6 +1,6 @@
 Tested on CentOS 6.2 with CKAN 1.8a.
 
-See also: [[Creating a CentOS Vagrant Base Box]]
+See also: [[How to Create a CentOS Vagrant Base Box]]
 
 ==Setup Tomcat and Solr==
 
