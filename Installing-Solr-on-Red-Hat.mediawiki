@@ -1,0 +1,187 @@
+The following instructions show how to install and configure the Apache Solr search platform for CKAN on Red Hat Linux. The [http://docs.ckan.org/en/ckan-1.6/solr-setup.html standard documentation for setting up Solr] when installing CKAN on Ubuntu 10.4 uses the [http://en.wikipedia.org/wiki/Java_Development_Kit Java JDK] and [http://en.wikipedia.org/wiki/Jetty_(Web_server) jetty] to power Solr. The instructions below use the Java JDK with Tomcat instead.
+
+CKAN uses customized schema files that take into account its specific search needs. Different versions of the schema file for Solr are found in the <code>ckan/ckan/config/solr</code> directory of the ckan codebase. Solr can also be set up with multiple Solr cores to support multiple configurations and indexes on the same instance. This is specially useful when you want other applications than CKAN or different CKAN versions to use the same Solr instance. The instructions here set up two Solr cores to support both schema-1.3.xml for CKAN and schema-1.4.xml (the current latest version). As new CKAN schemas are introduced in the future (e.g., schema-1.5), you will want to modify these instructions accordingly.
+
+== Install latest Java JDK ==
+
+<pre>
+yum remove java
+yum install java-1.6.0-openjdk
+yum install java-1.6.0-openjdk-devel
+</pre>
+
+== Install Tomcat6 ==
+
+<pre>
+sudo yum install -y tomcat6 
+</pre>
+
+== Install Solr == 
+
+Install Solr 1.4.1 and create a directory at <code>/data/solr</code> which will contain the configuration and data for your Solr cores. Tomcat needs to be the owner of <code>/data/solr</code> and its contents.
+
+<pre>
+cd /usr/src/
+curl http://mirror.lividpenguin.com/pub/apache/lucene/solr/1.4.1/apache-solr-1.4.1.tgz | tar xfz -
+mkdir -p /data/solr
+cp -R apache-solr-1.4.1/example/solr/* /data/solr
+cp apache-solr-1.4.1/dist/apache-solr-1.4.1.war /data/solr/solr.war
+chown -R tomcat /data/solr/
+</pre>
+
+== Setup Tomcat for Solr ==
+
+Create a solr.xml file for Catalina localhost.
+
+<pre>
+vi /etc/tomcat6/Catalina/localhost/solr.xml
+</pre>
+
+The contents of the solr.xml file should be:
+
+<pre>
+<Context docBase="/data/solr/solr.war" debug="0" privileged="true" allowLinking="true" crossContext="true">
+  <Environment name="solr/home" type="java.lang.String" value="/data/solr" override="true" />
+</Context> 
+</pre>
+
+== Fix Redhat compatibility issues ==
+
+<pre>
+mkdir -p /usr/share/tomcat6/common/endorsed
+cd /usr/share/tomcat6/common/endorsed/
+ln -s /usr/share/java/xalan-j2.jar xalan-j2.jar 
+</pre>
+
+== Start Tomcat ==
+
+<pre>
+/etc/init.d/tomcat6 start
+</pre>
+
+== Add Multiple Core Support and Setup directories ==
+
+<pre>
+mkdir -p /data/solr/cores
+cp /usr/src/apache-solr-1.4.1/example/multicore/solr.xml /data/solr/
+mkdir -p /data/solr/cores/core0/conf
+mkdir -p /data/solr/cores/core1/conf
+</pre>
+
+This default setup will use the following locations in your file system:
+
+* /data/solr: Solr home, with a symlink pointing to the configuration dir in /etc.
+* /data/solr/conf: Solr configuration files. The more important ones are schema.xml and solrconfig.xml.
+* /data/solr/cores: Solr Multiple core for schema-1.3.xml and schema-1.4.xml
+* /data/solr/cores/core0 : for Latest Ckan instance using schema-1.4.xml
+* /data/solr/cores/core1 : for Ckan instance using schema-1.3.xml
+
+== Set up /var/lib directories for each Solr core ==
+
+Each core needs to be configured with its own data directory. This is really important to prevent conflicts between cores. The following commands create the data directories for core0 and core1:
+
+<pre>
+mkdir -p /var/lib/solr/data/core0
+chown tomcat /var/lib/solr/data/core0
+chgrp tomcat /var/lib/solr/data/core0
+
+mkdir -p /var/lib/solr/data/core1
+chown tomcat /var/lib/solr/data/core1
+chgrp tomcat /var/lib/solr/data/core1
+</pre>
+
+== Copy configuration data for each Solr core ==
+
+Populate the core directories by copying <code>/data/solr/conf</code> into each subdirectory of <code>/data/solr/cores</code>, and then add a <code>data</code> directory.
+
+<pre>for i in `ls /data/solr/cores`; do cp /data/solr/conf /data/solr/cores/$i/ -r; done
+for i in `ls /data/solr/cores`; do mkdir /data/solr/cores/$i/data; done
+</pre>
+
+
+== Overwrite schema.xml files for each Solr core with CKAN schemas ==
+
+Copy CKAN schemas to replace the <code>schema.xml</code> files for each core. The lines below set up versions 1.3 and 1.4. To set up other schema versions, you would modify the instructions below accordingly:
+
+<pre>
+cp ~/pyenv/src/ckan/ckan/config/solr/schema-1.3.xml /data/solr/cores/core1/conf/schema.xml
+cp ~/pyenv/src/ckan/ckan/config/solr/schema-1.4.xml /data/solr/cores/core0/conf/schema.xml
+</pre>
+
+Change ownership and group of the schema.xml files:
+
+<pre>
+chown tomcat /data/solr/cores/core1/conf/schema.xml
+chgrp tomcat /data/solr/cores/core1/conf/schema.xml
+chown tomcat /data/solr/cores/core0/conf/schema.xml
+chgrp tomcat /data/solr/cores/core0/conf/schema.xml
+</pre>
+
+Restart Tomcat:
+
+<pre>
+/etc/init.d/tomcat6 restart
+</pre>
+
+== Edit solr.xml to define the available cores ==
+
+<pre>
+
+vi /data/solr/solr.xml
+</pre>
+
+<pre>
+<cores adminPath="/admin/cores">
+  <core name="ckan-schema-1.4" instanceDir="cores/core0">
+    <property name="dataDir" value="/data/solr/cores/core0" />
+  </core>
+  <core name="ckan-schema-1.3" instanceDir="cores/core1">
+    <property name="dataDir" value="/data/solr/cores/core1" />
+  </core>
+</cores>
+</pre>
+
+Take note of the value, and make sure that the directory is the right path. In the XML above, the "dataDir" property specifies that the data directory for CKAN schema 1.4 is in the directory at path <code>/data/solr/cores/core0</code>, and the directory for schema 1.3 is in the directory at path <code>/data/solr/cores/core1</code>.
+
+== Configure the core data directory ==
+
+Now configure the core to use the data directory you have created. Edit files <code>/data/solr/cores/core0/conf/solrconfig.xml</code> and <code>/data/solr/cores/core1/conf/solrconfig.xml</code> to change the <dataDir> element to this variable:
+
+<pre><dataDir>${dataDir}</dataDir>
+</pre>
+Set Perms
+
+<pre>chown -R tomcat /data/solr/
+</pre>
+Restart TomCat
+<pre>/etc/init.d/tomcat6 restart
+</pre>
+
+== Edit development.ini ==
+
+<pre>vi ~/pyenv/src/ckan/development.ini
+</pre>
+Uncomment solr_url and set it to the correct URL to enable Solr support, e.g.,
+<pre>solr_url = http://ec2-23-20-243-151.compute-1.amazonaws.com:8080/solr/ckan-schema-1.4  
+</pre>
+
+If you have disabled Solr by setting ckan.simple_search = 1, you should comment out that line:
+
+<pre>
+# ckan.simple_search = 1
+</pre>
+
+== Start the engine ==
+
+If you are adding Solr to an already-existing CKAN installation, you should now activate the python environment and restart the web server. Otherwise, if you are installing Solr as part of the setup of a new CKAN installation, proceed by [http://wiki.ckan.org/Installing_CKAN_on_Red_Hat#Create_a_CKAN_config_file creating a CKAN config file] and complete the rest of the installation process.
+
+<pre>
+cd ~
+. pyenv/bin/activate
+cd ../../src/ckan
+paster serve development.ini
+</pre>
+
+== Additional information ==
+
+* [http://docs.ckan.org/en/ckan-1.6/solr-setup.html Setting up Solr] instructions in the CKAN documentation
