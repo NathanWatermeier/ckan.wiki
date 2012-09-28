@@ -61,3 +61,15 @@ Enable the new site. Back on the front-end server:
 
 There are some custom extensions (ckanext-aerc, ckanext-ghana, ...) installed in the pyenv.  
 Follow that if you need further customization of an instance.
+
+### Running Paster Commands
+
+To run a paster command on a site you have to:
+
+1. Use the paster executable from the ckan virtualenv
+2. Pass the `--plugin=ckan` option to paster
+3. Pass the `-c /path/to/ini_file` option to the paster subcommand
+
+For example:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan sysadmin -c /etc/ckan/ghana/production.ini add seanh
