@@ -1,1 +1,1 @@
-Welcome to the ckan wiki!
+Welcome to the ckan wiki! See [Pages](https://github.com/okfn/ckan/wiki/_pages)
