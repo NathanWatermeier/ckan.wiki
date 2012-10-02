@@ -28,6 +28,18 @@ Each instance has its own solr index, named after the instance name.
 - There's a single database user called 'datastore' that has readonly access to all of the sites'
   datastore databases
 
+## Celery and ckanext-datastorer
+
+_TODO: Currently datastorer is not working on s082._
+
+[ckanext-datastorer](https://github.com/okfn/ckanext-datastorer) is installed in CKAN's virtualenv.  
+_TODO: Currently it's the `new_datastore` branch of ckanext-datastorer, this should be changed to master once it has been merged._  
+
+Each site should have `datastorer` in the plugins list in its `production.ini` file.  
+
+Celery daemon runs, one process per site. The `paster celeryd` command can be used to controll the celery daemon. 
+_TODO: How do we run celeryd? e.g. with supervisord?_
+
 ## ckanext-hosted
 
 Some of the sites use a ckanext-hosted extension from a private git repo: <https://github.com/okfn/ckanext-hosted>. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using this extension.
