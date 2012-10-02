@@ -2,33 +2,31 @@
 
 - Each server has multiple sites running off one CKAN installation and one set of CKAN extensions
 
-- CKAN and dependencies are all installed in a python virtualenv at `/usr/lib/ckan`
+- CKAN and dependencies are all installed in a Python virtualenv at `/usr/lib/ckan`
 
-- This means that all sites on a given server must be upgraded at the same time
+- This means that all sites on a given server must be upgraded at the same time (see How To Upgrade CKAN below)
 
 - Demo sites' CKAN configuration files are in `/etc/ckan/{SITE}/production.ini`,  
   and their Apache config files are in the usual place: `/etc/apache2/sites-available/{SITE}`  
 
-## SOLR and PostGres
+## The SOLR and PostgreSQL Server
 
-Each instance has its own postgres database and solr index, named after the instance name.  
-Solr and postgres are both on s085.  
-Each server has two active network devices: one with an internal IP address, and one
-with an external IP address. Communication between the servers is always done over the internal network.
+`s085.okserver.org` is currently the SOLR and PostgreSQL server for all CKAN sites on s082 and s083 (but if in doubt check the solr and postgres settings in a site's production.ini file).
 
-## Datastore
+Each server has two active network devices: one with an internal IP address, and one with an external IP address. Communication between the servers is always done over the internal network.
 
-- All sites on s082 and s083 use databases on `s085.okserver.org`
-  (but check a site's `production.ini` file for the database setting if in doubt)
+## SOLR
+
+Each instance has its own solr index, named after the instance name.  
+
+## PostgreSQL
+
 - There are two databases for each site, one for the site's CKAN metadata with the same name as the
    site e.g. 'ghana', and one for the site's datastore called e.g. 'ghana-datastore'.
 - Each site has its own database user with the same name as the site e.g. ghana etc.
   Each site's database user has readwrite access to the site's database and the site's datastore database.
 - There's a single database user called 'datastore' that has readonly access to all of the sites'
   datastore databases
-
-There are two postgresql database users, a readwrite user who can access both databases
-  and a readonly user who can only access the datastore
 
 ## ckanext-hosted
 
@@ -53,7 +51,14 @@ For example:
 
     /usr/lib/ckan/bin/paster --plugin=ckan sysadmin -c /etc/ckan/ghana/production.ini add seanh
 
-## Setting Up a New Demo Site
+## Log Files
+
+When something goes wrong (e.g. a site is giving 500 Server Errors) the log files can be found at:
+
+    /var/log/apache2/{SITE}.error.log
+    /var/log/apache2/{SITE}.custom.log
+
+## How To Set Up a New Site
 
 Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one.
 
@@ -76,21 +81,50 @@ Copy the apache configuration:
 
 and edit it appropriately.
 
-Create the new site's CKAN metadata database. Login to the database server (see the new site's production.ini file to see what database server it's using):
+Create the new site's CKAN metadata database and database user. Login to the database server (see the new site's production.ini file to see what database server it's using):
 
     cd ~/ckanbuild/bin
     ./dbserver createdb ${demo-name}
 
 This will generate a password for you, which you'll need to copy into the new production.ini file on the frontend server.
 
-Create the new site's datastore database. There's a script on `s085.okserver.org` for doing this, at `/home/okfn/scratch/create-datastore-database/create-datastore-database.sh`.  
+Create the new site's datastore database and set the permissions for the database users. There's a script on `s085.okserver.org` for doing this, at `/home/okfn/scratch/create-datastore-database/create-datastore-database.sh`.  
 _seanh: There is a paster command for this, but it isn't working yet so we're using this script._
 
 Enable the new site. Back on the front-end server:
 
     sudo a2ensite ${demo-name}
 
-Upgrading CKAN
---------------
+How to Upgrade CKAN
+-------------------
 
-_seanh: todo_
+_TODO: Does the db dump command backup the datastore db as well? Does the db upgrade command upgrade the datastore db?_
+
+Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites.
+
+First, **backup each site's databases**. Look in `/etc/ckan` to see what sites are running on the server. For each site run this command:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini {SITE}_{YYYY-MM-DD}.pg_dump
+
+replacing {SITE} with the name of the site and {YYYY-MM-DD} with the current date.
+
+Next, **upgrade the CKAN source code**:
+
+    cd /usr/lib/ckan/src/ckan
+    git pull
+
+_TODO: In the future we'll be checking out a release branch instead of just pulling the latest commit from master._
+
+_TODO: Also upgrade any CKAN extensions._
+
+**Migrate each site's database**, for each site on the server run this command:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan db upgrade --config=/etc/ckan/{SITE}/production.ini
+
+replacing `{SITE}` with the name of the site.
+
+Finally, **restart Apache**:
+
+    sudo service apache2 restart
+
+Now load each site in your browser and check that they're all working.
