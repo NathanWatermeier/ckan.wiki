@@ -64,7 +64,10 @@ Follow that if you need further customization of an instance.
 
 ### Running Paster Commands
 
-To run a paster command on a site you have to:
+There's a ckan command at `/usr/bin/ckan` (which is on `$PATH`) that lets you run paster commands without having to give all the options manually, e.g. you can just do `ckan -i ghana db upgrade`.  
+_seanh: But this command seems to run off a copy of ckanbuild at `/home/okfn/build/ckanbuild` that uses its own copy of the ckan source code that's different from the code the sites are running off, so it might be best to avoid using it?_
+
+To run a paster command on a site manually you have to:
 
 1. Use the paster executable from the ckan virtualenv
 2. Pass the `--plugin=ckan` option to paster
@@ -73,3 +76,13 @@ To run a paster command on a site you have to:
 For example:
 
     /usr/lib/ckan/bin/paster --plugin=ckan sysadmin -c /etc/ckan/ghana/production.ini add seanh
+
+ckanext-hosted
+--------------
+
+Some of the sites use a ckanext-hosted extension from a private git repo: <https://github.com/okfn/ckanext-hosted>. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using this extension.
+
+Other CKAN Extensions
+---------------------
+
+Some of the sites have their own extensions, e.g. ckanext-colombia, ckanext-ghana, etc. This extensions are kept in private repos in the okfn organization on github. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using an extension.
