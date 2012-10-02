@@ -1,12 +1,12 @@
-== Where to Find CKAN Releases ==
+== Where We Publish CKAN Releases ==
 
-You can find CKAN releases:
+We publish CKAN releases:
 
-* as [https://github.com/okfn/ckan/tags tags on GitHub], e.g. ckan-1.7.1 etc., you can download the source code for a tag from Github as a .zip or .tar.gz file, or you can clone the git repository and checkout the tag
+* As [https://github.com/okfn/ckan/tags tags on GitHub], e.g. <code>ckan-1.7.1</code> etc., you can download the source code for a tag from Github as a <code>.zip</code> or <code>.tar.gz</code> file, or you can clone the git repository and checkout the tag.
 
-* as Python packages on [http://pypi.python.org/pypi/ckan PyPI]
+* As Python packages on [http://pypi.python.org/pypi/ckan PyPI]
 
-* as Ubuntu packages on [http://apt.ckan.org/ apt.ckan.org]
+* As Ubuntu packages on [http://apt.ckan.org/ apt.ckan.org]
 
 == Changelog ==
 
