@@ -50,7 +50,7 @@ Some of the sites use a ckanext-hosted extension from a private git repo: <https
 
 Some of the sites have their own extensions, e.g. ckanext-colombia, ckanext-ghana, etc. This extensions are kept in private repos in the okfn organization on github. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using an extension.
 
-## Running Paster Commands
+## How to Run Paster Commands
 
 There's a ckan command at `/usr/bin/ckan` (which is on `$PATH`) that lets you run paster commands without having to give all the options manually, e.g. you can just do `ckan -i ghana db upgrade`.  
 _seanh: But this command seems to run off a copy of ckanbuild at `/home/okfn/build/ckanbuild` that uses its own copy of the ckan source code that's different from the code the sites are running off, so it might be best to avoid using it?_
@@ -72,7 +72,7 @@ When something goes wrong (e.g. a site is giving 500 Server Errors) the log file
     /var/log/apache2/{SITE}.error.log
     /var/log/apache2/{SITE}.custom.log
 
-## How To Set Up a New Site
+## How to Set Up a New Site
 
 Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one.
 
@@ -146,3 +146,10 @@ Finally, **restart Apache**:
     sudo service apache2 restart
 
 Now load each site in your browser and check that they're all working.
+
+## How to Disable a Site
+
+    sudo a2dissite {SITE}
+    sudo service apache2 restart
+
+_TODO: Should we do anything more here to disable a site?_
