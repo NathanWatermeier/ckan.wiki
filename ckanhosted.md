@@ -98,7 +98,10 @@ Enable the new site. Back on the front-end server:
 How to Upgrade CKAN
 -------------------
 
-_TODO: Does the db dump command backup the datastore db as well? Does the db upgrade command upgrade the datastore db?_
+_TODO: Does the db dump command backup the datastore db as well?_
+  No.
+_TODO: Does the db upgrade command upgrade the datastore db?_
+  No.  It's not something that's needed currently, but if the datastore requires an upgrade, I imagine it will take care of it itself, much like other extensions that manage their own domain models do (eg - ckanext-harvest).
 
 Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites.
 
