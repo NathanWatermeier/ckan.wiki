@@ -20,43 +20,23 @@ with an external IP address. Communication between the servers is always done ov
 
 - All sites on s082 and s083 use databases on `s085.okserver.org`
   (but check a site's `production.ini` file for the database setting if in doubt)
-- There are two databases, one for the normal CKAN metadata and one for the datastore
-- There are two postgresql database users, a readwrite user who can access both databases
+- There are two databases for each site, one for the site's CKAN metadata with the same name as the
+   site e.g. 'ghana', and one for the site's datastore called e.g. 'ghana-datastore'.
+- Each site has its own database user with the same name as the site e.g. ghana etc.
+  Each site's database user has readwrite access to the site's database and the site's datastore database.
+- There's a single database user called 'datastore' that has readonly access to all of the sites'
+  datastore databases
+
+There are two postgresql database users, a readwrite user who can access both databases
   and a readonly user who can only access the datastore
 
-## Setting Up a New Demo Site
+## ckanext-hosted
 
-Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one.
+Some of the sites use a ckanext-hosted extension from a private git repo: <https://github.com/okfn/ckanext-hosted>. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using this extension.
 
-You will need to:
+## Other CKAN Extensions
 
-Create a new config directory:
-
-    cd /etc/ckan
-    cp -r ./greebo ./${instance-name}
-
-Edit `/etc/ckan/{demo-name}/production.ini`:
-   
-- Remove references to the old site
-- Edit the site description
-
-Copy the apache configuration:
-
-    cd /etc/apache2/sites-available
-    cp ./aerc ./${demo-name}
-
-and edit it appropriately.
-
-Create the new site's database. Login to the database server associated with the frontend box the new instance is being installed on:
-
-    cd ~/ckanbuild/bin
-    ./dbserver createdb ${instance-name}
-
-This will generate a password for you, which you'll need to copy into the new .ini file on the frontend server.
-
-Enable the new site. Back on the front-end server:
-
-    sudo a2ensite ${demo-name}
+Some of the sites have their own extensions, e.g. ckanext-colombia, ckanext-ghana, etc. This extensions are kept in private repos in the okfn organization on github. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using an extension.
 
 ## Running Paster Commands
 
@@ -73,10 +53,44 @@ For example:
 
     /usr/lib/ckan/bin/paster --plugin=ckan sysadmin -c /etc/ckan/ghana/production.ini add seanh
 
-## ckanext-hosted
+## Setting Up a New Demo Site
 
-Some of the sites use a ckanext-hosted extension from a private git repo: <https://github.com/okfn/ckanext-hosted>. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using this extension.
+Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one.
 
-## Other CKAN Extensions
+You will need to:
 
-Some of the sites have their own extensions, e.g. ckanext-colombia, ckanext-ghana, etc. This extensions are kept in private repos in the okfn organization on github. Look in `/etc/ckan/{SITE}/production.ini` to see whether a site is using an extension.
+Create a new config directory:
+
+    cd /etc/ckan
+    cp -r ./greebo ./${demo-name}
+
+Edit `/etc/ckan/{demo-name}/production.ini`:
+   
+- Remove references to the old site
+- Edit the site description
+
+Copy the apache configuration:
+
+    cd /etc/apache2/sites-available
+    cp ./aerc ./${demo-name}
+
+and edit it appropriately.
+
+Create the new site's CKAN metadata database. Login to the database server (see the new site's production.ini file to see what database server it's using):
+
+    cd ~/ckanbuild/bin
+    ./dbserver createdb ${demo-name}
+
+This will generate a password for you, which you'll need to copy into the new production.ini file on the frontend server.
+
+Create the new site's datastore database. There's a script on `s085.okserver.org` for doing this, at `/home/okfn/scratch/create-datastore-database/create-datastore-database.sh`.  
+_seanh: There is a paster command for this, but it isn't working yet so we're using this script._
+
+Enable the new site. Back on the front-end server:
+
+    sudo a2ensite ${demo-name}
+
+Upgrading CKAN
+--------------
+
+_seanh: todo_
