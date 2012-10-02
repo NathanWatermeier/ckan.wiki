@@ -9,6 +9,8 @@
 - Demo sites' CKAN configuration files are in `/etc/ckan/{SITE}/production.ini`,  
   and their Apache config files are in the usual place: `/etc/apache2/sites-available/{SITE}`  
 
+_TODO: Should CKAN and Apache config files be kept in private github repos that are checked out on the server?_
+
 ## The SOLR and PostgreSQL Server
 
 `s085.okserver.org` is currently the SOLR and PostgreSQL server for all CKAN sites on s082 and s083 (but if in doubt check the solr and postgres settings in a site's production.ini file).
