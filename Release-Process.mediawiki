@@ -91,7 +91,13 @@ The mo files are the files that CKAN actually reads when displaying strings to t
 
 ''Once you've registered on Transifex, email me your username and I'll provide permissions on the site.''
 
-14. Merge the release branch back into the master branch. On the master branch, set the version number in <code>ckan/__init__.py</code> to the number for the next CKAN release with an a after it, e.g. 1.3a, and update <code>pip-requirements.txt</code> to point to the master branch not the release branch. Commit the merge and push it to the CKAN project on GitHub.
+14. On the release branch, update the minified versions of the javascript and css files using the paster minify command:
+
+ $ paster --plugin=ckan minify ckan/public/base
+ $ git commit ckan/public/base -m "Update minified js and css files"
+ $ git push    
+
+15. Merge the release branch back into the master branch. On the master branch, set the version number in <code>ckan/__init__.py</code> to the number for the next CKAN release with an a after it, e.g. 1.3a, and update <code>pip-requirements.txt</code> to point to the master branch not the release branch. Commit the merge and push it to the CKAN project on GitHub.
 
 == Doing a proper CKAN release ==
 Once the beta has been tested manually on a live instance for a week you can do a release.   
