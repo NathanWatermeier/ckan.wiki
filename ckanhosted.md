@@ -109,6 +109,51 @@ Enable the new site. Back on the front-end server:
 
     sudo a2ensite ${demo-name}
 
+How to Set a Custom Site Logo
+-----------------------------
+
+There are various ways you could change the site logo in CKAN, by overriding the template file using an extension or extra_template_paths, overriding the logo image file using extra_public_paths, using the `/ckan-admin/config` web page.
+
+It's best if we always do this the same way for ckanhosted sites, so I suggest:
+
+1. Make an extra_public_path and upload the logo file to it, e.g.:
+
+        /etc/ckan/SITE/extra_public_path/SITE_logo.png
+
+2. Set the unix permissions for the new dir and file, extra_public_path should be `rwxr-xr-x` and SITE_logo.png should be `rw-r--r--`.
+
+3. Find the `ckan.site_logo` and `extra_public_paths` in `production.ini` and change them:
+
+        ckan.site_logo = /SITE_logo.png
+        extra_public_paths = %(here)s/extra_public_path
+
+4. Restart Apache:
+
+        sudo service apache2 restart
+
+5. You'll often have to tweak the CSS to get the new logo to look right, e.g. changing the height or background colour of the masthead, see the next section.
+
+How to Set Custom CSS
+---------------------
+
+There are various ways you can change the CSS in CKAN, by overriding the template files using an extension or extra_template_paths, overriding CSS files using extra_public_paths, using the `/ckan-admin/config` web page.
+
+It's best if we always do this the same way for ckanhosted sites, so I suggest:
+
+1. Make an extra_public_path and upload the CSS file to it, e.g.:
+
+        /etc/ckan/SITE/extra_public_path/SITE.css
+
+2. Set the unix permissions for the new dir and file, extra_public_path should be `rwxr-xr-x` and SITE.css should be `rw-r--r--`.
+
+3. Find the `ckan.template_head_end` setting in `production.ini` and change it:
+
+        ckan.template_head_end = <link rel="stylesheet" href="/SITE.css" type="text/css"> 
+
+4. Restart Apache:
+
+        sudo service apache2 restart
+
 How to Upgrade CKAN
 -------------------
 
