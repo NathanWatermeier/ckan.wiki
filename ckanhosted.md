@@ -74,7 +74,7 @@ When something goes wrong (e.g. a site is giving 500 Server Errors) the log file
 
 ## How to Set Up a New Site
 
-Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one.
+Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one. **FIXME**: This is no good as an existing site might have customisations e.g. logo whereas a new site might want the CKAN default. Need a template dir or git repo to start from.
 
 You will need to:
 
