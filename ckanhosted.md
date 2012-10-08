@@ -35,7 +35,8 @@ Each instance has its own solr index, named after the instance name.
 _TODO: Currently datastorer is not working on s082._
 
 [ckanext-datastorer](https://github.com/okfn/ckanext-datastorer) is installed in CKAN's virtualenv.  
-_TODO: Currently it's the `new_datastore` branch of ckanext-datastorer, this should be changed to master once it has been merged._  
+_TODO: Currently it's the `new_datastore` branch of ckanext-datastorer, this should be changed to master since it has been merged in https://github.com/okfn/ckanext-datastorer/commit/c385dd0a2c4f6f3e32cff8979328c48b5d3e8563._  
+
 
 Each site should have `datastorer` in the plugins list in its `production.ini` file.  
 
