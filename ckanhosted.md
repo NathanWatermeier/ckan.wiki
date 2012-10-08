@@ -120,6 +120,7 @@ Back on the frontend server:
 Enable the new site. Back on the front-end server:
 
     sudo a2ensite ${demo-name}
+    sudo service apache2 reload
 
 How to Set a Custom Site Logo
 -----------------------------
