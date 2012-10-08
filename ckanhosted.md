@@ -74,11 +74,11 @@ When something goes wrong (e.g. a site is giving 500 Server Errors) the log file
 
 ## How to Set Up a New Site
 
-Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one. **FIXME**: This is no good as an existing site might have customisations e.g. logo whereas a new site might want the CKAN default. Need a template dir or git repo to start from.
+Since all demo sites are pretty much the same, it's best to use an existing demo site as a template for the new one. **FIXME**: _This is no good as an existing site might have customisations e.g. logo whereas a new site might want the CKAN default. Need a template dir or git repo to start from?_
 
-You will need to:
+### Create Config Files
 
-Create a new config directory:
+Create a new CKAN config directory:
 
     cd /etc/ckan
     cp -r ./greebo ./${demo-name}
@@ -88,22 +88,34 @@ Edit `/etc/ckan/{demo-name}/production.ini`:
 - Remove references to the old site
 - Edit the site description
 
-Copy the apache configuration:
+Copy the Apache configuration:
 
     cd /etc/apache2/sites-available
     cp ./aerc ./${demo-name}
 
 and edit it appropriately.
 
+### Create Database
+
 Create the new site's CKAN metadata database and database user. Login to the database server (see the new site's production.ini file to see what database server it's using):
 
     cd ~/ckanbuild/bin
     ./dbserver createdb ${demo-name}
 
-This will generate a password for you, which you'll need to copy into the new production.ini file on the frontend server.
+This will generate a password for you, which you'll need to copy into the new `production.ini` file on the frontend server.
+
+### Initialise Database
+
+Back on the frontend server:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan db -c /etc/ckan/{SITE}/production.ini init
+
+### Create Datastore Database
 
 Create the new site's datastore database and set the permissions for the database users. There's a script on `s085.okserver.org` for doing this, at `/home/okfn/scratch/create-datastore-database/create-datastore-database.sh`.  
 _seanh: There is a paster command for this, but it isn't working yet so we're using this script._
+
+### Enable Site
 
 Enable the new site. Back on the front-end server:
 
@@ -143,6 +155,13 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
 1. Make an extra_public_path and upload the CSS file to it, e.g.:
 
         /etc/ckan/SITE/extra_public_path/SITE.css
+
+   A common example is to change the height of the masthead to be at least as high as the site's custom 
+   logo:
+
+       .masthead {
+         min-height: 120px;
+       }
 
 2. Set the unix permissions for the new dir and file, extra_public_path should be `rwxr-xr-x` and SITE.css should be `rw-r--r--`.
 
