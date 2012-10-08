@@ -104,16 +104,16 @@ Create the new site's CKAN metadata database and database user. Login to the dat
 
 This will generate a password for you, which you'll need to copy into the new `production.ini` file on the frontend server.
 
-### Initialise Database
-
-Back on the frontend server:
-
-    /usr/lib/ckan/bin/paster --plugin=ckan db -c /etc/ckan/{SITE}/production.ini init
-
 ### Create Datastore Database
 
 Create the new site's datastore database and set the permissions for the database users. There's a script on `s085.okserver.org` for doing this, at `/home/okfn/scratch/create-datastore-database/create-datastore-database.sh`.  
 _seanh: There is a paster command for this, but it isn't working yet so we're using this script._
+
+### Initialise Databases
+
+Back on the frontend server:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan db -c /etc/ckan/{SITE}/production.ini init
 
 ### Enable Site
 
