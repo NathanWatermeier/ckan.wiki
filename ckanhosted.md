@@ -123,6 +123,15 @@ Enable the new site. Back on the front-end server:
     sudo a2ensite ${demo-name}
     sudo service apache2 reload
 
+### Create Admin User
+
+Create a CKAN sysadmin user (called `admin`) and password for the new site:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan sysadmin -c /etc/ckan/{SITE}/production.ini add admin
+
+Email the username and password to the client, and ask them to login and change it.
+
+
 How to Set a Custom Site Logo
 -----------------------------
 
