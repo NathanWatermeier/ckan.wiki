@@ -18,14 +18,14 @@ After rebooting, you can optionally add the ntp package for time syncronization.
 
 === Install and activate the Extra Packages for Enterprise Linux (EPEL) Repository ===
 
- <nowiki>rpm -Uvh http://download.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-7.noarch.rpm</nowiki>
+ rpm -Uvh http://download.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-7.noarch.rpm
 
 === Install required packages ===
 
- <nowiki>yum install xml-commons git subversion mercurial postgresql-server postgresql-devel \
-postgresql python-devel libxslt libxslt-devel libxml2 libxml2-devel python-virtualenv \
-gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk tomcat6 xalan-j2 unzip \
-policycoreutils-python mod_wsgi</nowiki>
+ yum install xml-commons git subversion mercurial postgresql-server postgresql-devel \
+ postgresql python-devel libxslt libxslt-devel libxml2 libxml2-devel python-virtualenv \
+ gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk tomcat6 xalan-j2 unzip \
+ policycoreutils-python mod_wsgi
 
 == Configure PostgreSQL ==
 === Enable PostgreSQL to start on system boot ===
@@ -39,12 +39,12 @@ policycoreutils-python mod_wsgi</nowiki>
 === Modify pg_hba.conf ===
 Edit <code>/var/lib/pgsql/data/pg_hba.conf</code> so it will accept passwords for login while still allowing the local <code>postgres</code> user to manage via <code>ident</code> login.  The relevant changes to <code>pg_hba.conf</code> are as follows:
 
- <nowiki>local	all         postgres                          ident
-local   all         all                               md5
-# IPv4 local connections:
-host    all         all         127.0.0.1/32          md5
-# IPv6 local connections:
-host    all         all         ::1/128               md5</nowiki>
+ local	 all         postgres                          ident
+ local   all         all                               md5
+ # IPv4 local connections:
+ host    all         all         127.0.0.1/32          md5
+ # IPv6 local connections:
+ host    all         all         ::1/128               md5
 
 === Start PostgreSQL ===
  service postgresql start
@@ -79,9 +79,9 @@ Install an isolated Python environment, called <code>pyenv</code>, to host CKAN 
 Activate the newly installed Python environment.
  $ . pyenv/bin/activate
 Download and install the latest version of CKAN.
- <nowiki>(pyenv)$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git#egg=ckan</nowiki>
+ (pyenv)$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git#egg=ckan
 Download and install the necessary Python modules to run CKAN into the isolated Python environment.
- <nowiki>(pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/pip-requirements.txt</nowiki>
+ (pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/pip-requirements.txt
 Deactivate and then activate the isolated Python environment to start using the added modules.
  (pyenv)$ deactivate
  $ . pyenv/bin/activate
@@ -90,22 +90,22 @@ Change to the <code>pyenv/src/ckan</code> directory and create an initial config
  (pyenv)$ cd pyenv/src/ckan
  (pyenv)$ paster make-config ckan development.ini
 Edit the newly created <code>development.ini</code> file, changing the following lines as indicated.
- <nowiki>host = [DNS]
-sqlalchemy.url = postgresql://ckanuser:pass@localhost/ckantest
-ckan.site_url: [DNS]
-ckan.site_id: [DNS]
-ckan.plugins = stats synchronous_search
-solr_url = http://127.0.0.1:8080/solr/ckan-schema-1.4</nowiki>
+ host = [DNS]
+ sqlalchemy.url = postgresql://ckanuser:pass@localhost/ckantest
+ ckan.site_url: [DNS]
+ ckan.site_id: [DNS]
+ ckan.plugins = stats synchronous_search
+ solr_url = http://127.0.0.1:8080/solr/ckan-schema-1.4
 Exit from running as the <code>ckan</code> user.
  $ exit
 == Install Apache SOLR ==
 ''CKAN can not use the latest version of Apache SOLR and requires version 1.4.1.''
 === Download and extract Apache SOLR ===
- <nowiki>curl http://archive.apache.org/dist/lucene/solr/1.4.1/apache-solr-1.4.1.tgz | tar xzf -</nowiki>
+ curl http://archive.apache.org/dist/lucene/solr/1.4.1/apache-solr-1.4.1.tgz | tar xzf -
 === Configure Apache SOLR ===
 Create directories to hold multiple SOLR cores.
- <nowiki>mkdir -p /usr/share/solr/core0 /usr/share/solr/core1 /var/lib/solr/data/core0 \
-/var/lib/solr/data/core1 /etc/solr/core0 /etc/solr/core1</nowiki>
+ mkdir -p /usr/share/solr/core0 /usr/share/solr/core1 /var/lib/solr/data/core0 \
+ /var/lib/solr/data/core1 /etc/solr/core0 /etc/solr/core1
 Copy the Apache SOLR war to the desired location.
  cp apache-solr-1.4.1/dist/apache-solr-1.4.1.war /usr/share/solr
 Copy the example Apache SOLR configuration to the core0 directory.
@@ -126,20 +126,20 @@ Remove the provided schema from the two configured cores and link the schema fil
 == Configure Tomcat 6 ==
 === Create Apache SOLR XML configuration files ===
 Create a new file, called <code>/etc/tomcat6/Catalina/localhost/solr.xml</code>, with the following contents:
- <nowiki><Context docBase="/usr/share/solr/apache-solr-1.4.1.war" debug="0" privileged="true" allowLinking="true" crossContext="true">
+ <Context docBase="/usr/share/solr/apache-solr-1.4.1.war" debug="0" privileged="true" allowLinking="true" crossContext="true">
    <Environment name="solr/home" type="java.lang.String" value="/usr/share/solr" override="true" />
-</Context></nowiki>
+ </Context>
 Create a new file, called <code>/usr/share/solr/solr.xml</code>, with the following contents:
- <nowiki><solr persistent="true" sharedLib="lib">
-    <cores adminPath="/admin/cores">
-        <core name="ckan-schema-1.3" instanceDir="core0">
-            <property name="dataDir" value="/var/lib/solr/data/core0" />
-        </core>
-        <core name="ckan-schema-1.4" instanceDir="core1">
-            <property name="dataDir" value="/var/lib/solr/data/core1" />
-        </core>
-    </cores>
-</solr></nowiki>
+ <solr persistent="true" sharedLib="lib">
+     <cores adminPath="/admin/cores">
+         <core name="ckan-schema-1.3" instanceDir="core0">
+             <property name="dataDir" value="/var/lib/solr/data/core0" />
+         </core>
+         <core name="ckan-schema-1.4" instanceDir="core1">
+             <property name="dataDir" value="/var/lib/solr/data/core1" />
+         </core>
+     </cores>
+ </solr>
 === Set Permissions ===
 Make <code>tomcat</code> the owner of the SOLR directories.
  chown -R tomcat:tomcat /usr/share/solr /var/lib/solr
