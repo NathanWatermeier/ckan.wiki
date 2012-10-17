@@ -1,13 +1,11 @@
 == Install CentOS 6 ==
 === Perform a minimal installation of CentOS 6 ===
-After rebooting, you can optionally strip the installation down even further by removing unnecessary packages.
+After rebooting, you can optionally add the ntp package for time syncronization.
 
- <nowiki>yum erase matahari matahari-lib matahari-agent-lib matahari-broker matahari-host \
-matahari-service matahari-sysconfig matahari-network qpid-cpp-client qpid-cpp-client-ssl \
-qpid-cpp-server-ssl qpid-cpp-server sigar polkit dbus qpid-qmf boost ConsoleKit eggdbus \
-boost-filesystem boost-program-options boost-graph boost-date-time boost-serialization \
-boost-test boost-thread boost-regex boost-wave boost-signals boost-iostreams boost-python \
-ConsoleKit-libs libicu</nowiki>
+ yum install ntp<br />
+ ntpdate -s pool.ntp.org<br />
+ chkconfig ntpd on<br />
+ service ntpd start
 
 === Install and activate the [http://wiki.centos.org/AdditionalResources/Repositories/CR CentOS Continuous Release (CR) Repository] ===
 
@@ -83,8 +81,7 @@ Activate the newly installed Python environment.
 Download and install the latest version of CKAN.
  <nowiki>(pyenv)$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git#egg=ckan</nowiki>
 Download and install the necessary Python modules to run CKAN into the isolated Python environment.
- <nowiki>(pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/requires/lucid_missing.txt \
--r pyenv/src/ckan/requires/lucid_conflict.txt -r pyenv/src/ckan/requires/lucid_present.txt</nowiki>
+ <nowiki>(pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/pip-requirements.txt</nowiki>
 Deactivate and then activate the isolated Python environment to start using the added modules.
  (pyenv)$ deactivate<br />
  $ . pyenv/bin/activate
@@ -104,7 +101,7 @@ Exit from running as the <code>ckan</code> user.
 == Install Apache SOLR ==
 ''CKAN can not use the latest version of Apache SOLR and requires version 1.4.1.''
 === Download and extract Apache SOLR ===
- <nowiki>curl http://www.eng.lsu.edu/mirrors/apache/lucene/solr/1.4.1/apache-solr-1.4.1.tgz | tar xzf -</nowiki>
+ <nowiki>curl http://archive.apache.org/dist/lucene/solr/1.4.1/apache-solr-1.4.1.tgz | tar xzf -</nowiki>
 === Configure Apache SOLR ===
 Create directories to hold multiple SOLR cores.
  <nowiki>mkdir -p /usr/share/solr/core0 /usr/share/solr/core1 /var/lib/solr/data/core0 \
