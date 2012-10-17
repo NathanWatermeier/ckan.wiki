@@ -7,7 +7,7 @@ After rebooting, you can optionally add the ntp package for time syncronization.
  chkconfig ntpd on
  service ntpd start
 
-=== Install and activate the [http://wiki.centos.org/AdditionalResources/Repositories/CR CentOS Continuous Release (CR) Repository] ===
+=== Install and activate the CentOS Continuous Release (CR) Repository ===
 
  yum install centos-release-cr
 
@@ -16,7 +16,7 @@ After rebooting, you can optionally add the ntp package for time syncronization.
  yum update
  shutdown -r now
 
-=== Install and activate the [http://fedoraproject.org/wiki/EPEL Extra Packages for Enterprise Linux (EPEL) Repository] ===
+=== Install and activate the Extra Packages for Enterprise Linux (EPEL) Repository ===
 
  <nowiki>rpm -Uvh http://download.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-7.noarch.rpm</nowiki>
 
