@@ -2,9 +2,9 @@
 === Perform a minimal installation of CentOS 6 ===
 After rebooting, you can optionally add the ntp package for time syncronization.
 
- yum install ntp<br />
- ntpdate -s pool.ntp.org<br />
- chkconfig ntpd on<br />
+ yum install ntp
+ ntpdate -s pool.ntp.org
+ chkconfig ntpd on
  service ntpd start
 
 === Install and activate the [http://wiki.centos.org/AdditionalResources/Repositories/CR CentOS Continuous Release (CR) Repository] ===
@@ -13,7 +13,7 @@ After rebooting, you can optionally add the ntp package for time syncronization.
 
 === Update and reboot your system ===
 
- yum update<br />
+ yum update
  shutdown -r now
 
 === Install and activate the [http://fedoraproject.org/wiki/EPEL Extra Packages for Enterprise Linux (EPEL) Repository] ===
@@ -68,8 +68,8 @@ Open the newly created directory up for read access so that the content will eve
  chmod 755 /usr/local/[DNS]
 === Adjust the SELinux file contexts ===
 Modify the defaults and the current file context of the newly created directory such that it is able to be served out via <code>httpd</code>.
- semanage fcontext --add --ftype -- --type httpd_sys_content_t "/usr/local/[DNS](/.*)?"<br />
- semanage fcontext --add --ftype -d --type httpd_sys_content_t "/usr/local/[DNS](/.*)?"<br />
+ semanage fcontext --add --ftype -- --type httpd_sys_content_t "/usr/local/[DNS](/.*)?"
+ semanage fcontext --add --ftype -d --type httpd_sys_content_t "/usr/local/[DNS](/.*)?"
  restorecon -vR /usr/local/[DNS]
 === Download and install CKAN ===
 Become the <code>ckan</code> user.
@@ -83,11 +83,11 @@ Download and install the latest version of CKAN.
 Download and install the necessary Python modules to run CKAN into the isolated Python environment.
  <nowiki>(pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/pip-requirements.txt</nowiki>
 Deactivate and then activate the isolated Python environment to start using the added modules.
- (pyenv)$ deactivate<br />
+ (pyenv)$ deactivate
  $ . pyenv/bin/activate
 === Initial CKAN Configuration ===
 Change to the <code>pyenv/src/ckan</code> directory and create an initial configuration file.
- (pyenv)$ cd pyenv/src/ckan<br />
+ (pyenv)$ cd pyenv/src/ckan
  (pyenv)$ paster make-config ckan development.ini
 Edit the newly created <code>development.ini</code> file, changing the following lines as indicated.
  <nowiki>host = [DNS]
@@ -115,13 +115,13 @@ Edit the configuration file, <code>/etc/solr/core0/conf/solrconfig.xml</code>, a
 Copy the <code>core0</code> configuration to <code>core1</code>.
  cp -r /etc/solr/core0/conf /etc/solr/core1
 Create a symbolic link between the configurations in <code>/etc</code> and <code>/usr</code>.
- ln -s /etc/solr/core0/conf /usr/share/solr/core0/conf<br />
+ ln -s /etc/solr/core0/conf /usr/share/solr/core0/conf
  ln -s /etc/solr/core1/conf /usr/share/solr/core1/conf
 === Add CKAN Schema to Apache SOLR ===
 Remove the provided schema from the two configured cores and link the schema files in the CKAN source.
- rm -f /etc/solr/core0/conf/schema.xml<br />
- ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-1.3.xml /etc/solr/core0/conf/schema.xml<br />
- rm -f /etc/solr/core1/conf/schema.xml<br />
+ rm -f /etc/solr/core0/conf/schema.xml
+ ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-1.3.xml /etc/solr/core0/conf/schema.xml
+ rm -f /etc/solr/core1/conf/schema.xml
  ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
 == Configure Tomcat 6 ==
 === Create Apache SOLR XML configuration files ===
@@ -152,8 +152,8 @@ Start Tomcat 6.
 ''Now that Apache SOLR is being served via Tomcat 6, the final steps of the CKAN configuration can now be performed''
 === Initialize CKAN Database ===
 Switch back to running as the <code>ckan</code> user, activate the isolated Python environment, and change to the CKAN source directory.
- su -s /bin/bash - ckan<br />
- $ . pyenv/bin/activate<br />
+ su -s /bin/bash - ckan
+ $ . pyenv/bin/activate
  (pyenv)$ cd pyenv/src/ckan
 Initialize the CKAN database.
  (pyenv)$ paster --plugin=ckan db init
@@ -179,8 +179,8 @@ Create a Python script called <code>/usr/local/[DNS]/pyenv/bin/[DNS].py</code> t
 Exit running as the <code>ckan</code> user.
  $ exit
 Make the following directories and modify the permissions such that the <code>apache</code> user can write to them.
- mkdir -p /usr/local/[DNS]/pyenv/src/ckan/data /usr/local/[DNS]/pyenv/src/ckan/sstore /var/log/ckan/[DNS]<br />
- chmod g+w /usr/local/[DNS]/pyenv/src/ckan/data /usr/local/[DNS]/pyenv/src/ckan/sstore /var/log/ckan/[DNS]<br />
+ mkdir -p /usr/local/[DNS]/pyenv/src/ckan/data /usr/local/[DNS]/pyenv/src/ckan/sstore /var/log/ckan/[DNS]
+ chmod g+w /usr/local/[DNS]/pyenv/src/ckan/data /usr/local/[DNS]/pyenv/src/ckan/sstore /var/log/ckan/[DNS]
  chown apache:apache /usr/local/[DNS]/pyenv/src/ckan/data /usr/local/[DNS]/pyenv/src/ckan/sstore /var/log/ckan/[DNS]
 == Configure httpd ==
 === Create Virtual Host ===
