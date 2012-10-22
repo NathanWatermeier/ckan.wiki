@@ -14,7 +14,8 @@ Suggested solution:
    activities will not be sent
 -  _But_, sending an email notification for an activity _does not_ mark the activity as seen on the site,
    when the user logs in to the site it will still say that she has unseen activities, she has to view
-   her activity stream to mark them as seen
+   her activity stream to mark them as seen (but the email will contain a link directly to the page with
+   the activity stream, clicking the link will automatically mark the activities as seen)
 -  If CKAN has sent an email notification for an activity it will not send another notification for the same
    activity, even if the user has not logged in and looked at her dashboard so the activity is still marked
    as unseen on the site. The reason is that it might be annoying if CKAN kept sending repeated 
@@ -41,11 +42,11 @@ Suggested solution:
 -  Add a datetime column to the user model, recording the time they last
    looked at their dashboard activity stream.
 
--  Add a logic/action/get.py function `num_unseen_activities()`, returns the
+-  Add a `logic/action/get.py` function `num_unseen_activities()`, returns the
    number of unseen activities in a user's dashboard by looking for activities
    newer than the time the user last viewed her dashboard.
 
--  Add a logic/action/update.py function that updates the time that the user
+-  Add a `logic/action/update.py` function that updates the time that the user
    last viewed her dashboard. When email notifications have been implemented,
    this function should also delete any unsent notifications.
 
@@ -54,32 +55,24 @@ Suggested solution:
 Email Notifications
 ===================
 
-We want to add email notifications of activity stream activities,
-so that users can receive an email from CKAN when they have new activities in
-their activity stream, rather than having to login to the site to see this.
+We want to add email notifications of activity stream activities, so that users can receive an email from CKAN when they have new activities in their activity stream, rather than having to login to the site to see this.
 
-There also has to be a user preference that turns the email notifications off.
+There also has to be a user preference that turns the email notifications off. Suggest a simple on/off setting nothing more complicated. This probably requires adding a field to the user model to save the setting. The emails should contain a link to this preferences page.
 
 Add a `notifications_outbox` database table and model class.
 
-Add a notification mailer job that consumes rows from this table and emails
-them.
+-  The `create_activity()` logic action function and the activity streams session extension need to add rows to the notifications outbox (these are the only two places where new activities are created). Add one row to the table per activity.
+-  What columns should the unsent_notifications table have? user (id or name of the user to notify), type (the type of notification e.g. activity stream, determines what notification renderer is used to render the email body), content
 
-Implement the mailer job as a paster command and have a cron job call it?
+Add a notification mailer job that consumes rows from the outbox table and emails them:
 
-The notification mailer can then be reused for sending notifications about other things besides activity streams.
-
-The `create_activity()` logic action function and the activity streams session
-extension need to add rows to the notifications outbox (these are the only two
-places where new activities are created).
-
-Don't send one mail per activity, instead send multiple activities in one mail,
-max e.g. one mail per day. This should be configurable. Grouping of
-notifications should be handled by the mailer job.
-
-In the web UI there needs to be a checkbox where people can turn off email
-notifications. The emails themselves should have a link to this page.  
-Maybe also a way for sysadmins to enable/disable emails for people.
+-  After an email is sent successfully, the rows are deleted from the outbox table.
+-  Implement the mailer job as a paster command, and have a cron job call it.
+-  The notification mailer can then be reused for sending notifications about other things besides activity
+   streams.
+-  Don't send one mail per activity, instead send multiple activities in one mail. Each time the mailer job runs it will send at most one email per user. The mailer job will group all rows from the notification table that have the same user into a single email.
+-  The maximum frequency of emails can be configured by the site admin by setting how often the cron job runs.
+-  The mailer job should check if the user has email notifications turned off, if she does just delete all her rows from the unsent notifications table without sending anything.
 
 CKAN already has a Mailer class that sends emails e.g. for password resets,
 organization application emails, see:
@@ -89,23 +82,3 @@ organization application emails, see:
 - ckan/tests/mock_mail_server.py
 - ckan/tests/misc/test_mock_mail_server.py
 - ckan/tests/functional/test_user.py
-
-What columns should the unsent_notifications table have?
-
-- user: id or name of the user to notify
-- type: the type of notification e.g. activity stream, determines what
-  notification renderer is used to render the email body
-- group: a string field used for grouping emails
-
-The group field is used for grouping emails. For example when the mailer job
-runs, e.g. once per day, it will send all notifications with the same user and
-group in one email. So we can have activity stream notifications always get
-sent together in digest emails, but other types of notifications sent in
-separate emails.
-
-Does grouping overlap with grouping activities in the web UI?  
-Seems like two different things.
-
-The job should check if the user has email notifications turned off, if she
-does just delete all her rows from the unsent notifications table without
-sending anything.
