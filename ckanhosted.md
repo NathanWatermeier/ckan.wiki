@@ -116,6 +116,16 @@ Back on the frontend server:
 
     /usr/lib/ckan/bin/paster --plugin=ckan db -c /etc/ckan/{SITE}/production.ini init
 
+### Create FileStore Directory
+
+Create the directory where CKAN's filestore will store uploaded files, and give `www-data` `rwx` permissions:
+
+    sudo mkdir /var/lib/ckan/SITE
+    sudo chown www-data /var/lib/ckan/SITE
+
+(The foolproof way to see where the filestore directory should be created is to look at the `ofs.storage_dir` setting in the site's `production.ini` file, but assuming you started from the template `production.ini` file it should be `/var/lib/ckan/SITE`.)
+
+
 ### Enable Site
 
 Enable the new site. Back on the front-end server:
