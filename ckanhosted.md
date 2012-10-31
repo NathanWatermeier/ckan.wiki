@@ -199,11 +199,14 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
 How to Upgrade CKAN
 -------------------
 
+Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites at once.
+
+
+### Backup the Site's Databases
+
 **TODO**: Backup the datastore db for each site as well. How do we upgrade the datastore DB's if the schema has changed? How do we restore a site's datastore db from backup? (pg_dump, pg_load, but can we make paster commands for this?)
 
-Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites.
-
-First, **backup each site's database**. There is a script that does this:
+Backup each site's database before upgrading. There is a script that does this:
 
     /home/okfn/backup_ckan_databases.py
 
@@ -211,16 +214,33 @@ It looks in `/etc/ckan` for any top-level subdirectories containing a `productio
 
     /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini /etc/ckan/pg_dumps/{SITE}_{DATESTR}.pg_dump
 
-Next, **upgrade the CKAN source code**:
+
+### Upgrade the CKAN Source Code
+
+Now upgrade the CKAN source code:
 
     cd /usr/lib/ckan/src/ckan
     git pull
 
 _TODO: In the future we'll be checking out a release branch instead of just pulling the latest commit from master._
 
-_TODO: Also upgrade any CKAN extensions._
+Run `python setup.py develop` to register any new paster command etc. that have been added by the new upgrade. Be sure to run the copy of python in the virtualenv so it runs with the virtualenv active:
 
-**Migrate each site's database**, for each site on the server run this command:
+    /usr/lib/ckan/bin/python setup.py develop
+
+Since we are running off CKAN's master branch, you need to run `paster minify` to update the minified javascript and CSS files to the latest development versions. Otherwise the site will run with the latest Python code and templates but older versions of the javascript and CSS, and things will look and function wrong. You have to pass a `production.ini` file as an argument to the minify command or it won't run, because it tries to rebuild the SOLR index. But I don't think it matters which site's ini file you pass as I don't think the SOLR index actually needs to be rebuilt at this point:
+
+    /usr/lib/ckan/bin/paster minify -c /etc/ckan/ausgoal/production.ini /usr/lib/ckan/src/ckan/ckan/public/base
+
+This means that we're actually modifying the contents of the CKAN git repo on the server which is really bad. If you cd to `/usr/lib/ckan/src/ckan` and run `git status` you'll see many `*.min.js` and `*.min.css` files have been modified or newly created. _Do not commit these changes to the git repo_. At some point the `git pull` command above will fail because of these changes and we'll have to clean out these changes from the working tree in order to run git pull.
+
+### Upgrade any CKAN Extensions
+
+_TODO_
+
+### Upgrade each Site's Database
+
+Now we have to upgrade each site's database to the new database schema (if the CKAN upgrade we just did has changed the schema). For each site on the server run this command:
 
     /usr/lib/ckan/bin/paster --plugin=ckan db upgrade --config=/etc/ckan/{SITE}/production.ini
 
