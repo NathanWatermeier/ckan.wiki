@@ -251,7 +251,9 @@ Now we have to upgrade each site's database to the new database schema (if the C
 
 replacing `{SITE}` with the name of the site.
 
-Finally, **restart Apache**:
+### Restart Apache
+
+Finally, restart Apache:
 
     sudo service apache2 restart
 
