@@ -203,13 +203,13 @@ How to Upgrade CKAN
 
 Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites.
 
-First, **backup each site's databases**. There is a script that does this:
+First, **backup each site's database**. There is a script that does this:
 
     /home/okfn/backup_ckan_databases.py
 
 It looks in `/etc/ckan` for any top-level subdirectories containing a `production.ini` file. Taking the directory name to be the site name, it runs this command for each site:
 
-    /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini /etc/ckan/{SITE}_{DATESTR}.pg_dump
+    /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini /etc/ckan/pg_dumps/{SITE}_{DATESTR}.pg_dump
 
 Next, **upgrade the CKAN source code**:
 
