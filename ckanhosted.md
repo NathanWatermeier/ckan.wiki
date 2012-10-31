@@ -222,11 +222,16 @@ Now upgrade the CKAN source code:
     cd /usr/lib/ckan/src/ckan
     git pull
 
+If the `git pull` command fails because there are untracked changes to `*.min.js` and/or `*.min.css` files in the working tree (created by the minify command below) then delete these changes from the working copy and run git pull again. _Don't commit the min files to git!_
+
 _TODO: In the future we'll be checking out a release branch instead of just pulling the latest commit from master._
 
 Run `python setup.py develop` to register any new paster command etc. that have been added by the new upgrade. Be sure to run the copy of python in the virtualenv so it runs with the virtualenv active:
 
     /usr/lib/ckan/bin/python setup.py develop
+
+
+### Updated the Minified Files
 
 Since we are running off CKAN's master branch, you need to run `paster minify` to update the minified javascript and CSS files to the latest development versions. Otherwise the site will run with the latest Python code and templates but older versions of the javascript and CSS, and things will look and function wrong. You have to pass a `production.ini` file as an argument to the minify command or it won't run, because it tries to rebuild the SOLR index. But I don't think it matters which site's ini file you pass as I don't think the SOLR index actually needs to be rebuilt at this point:
 
