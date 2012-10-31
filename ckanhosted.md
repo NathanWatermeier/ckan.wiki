@@ -166,6 +166,7 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
 
 5. You'll often have to tweak the CSS to get the new logo to look right, e.g. changing the height or background colour of the masthead, see the next section.
 
+
 How to Set Custom CSS
 ---------------------
 
@@ -194,6 +195,7 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
 
         sudo service apache2 restart
 
+
 How to Upgrade CKAN
 -------------------
 
@@ -201,11 +203,13 @@ How to Upgrade CKAN
 
 Since all the sites on a given server run off a shared copy of the CKAN source code, upgrading CKAN on the server means upgrading all of the sites.
 
-First, **backup each site's databases**. Look in `/etc/ckan` to see what sites are running on the server. For each site run this command:
+First, **backup each site's databases**. There is a script that does this:
 
-    /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini {SITE}_{YYYY-MM-DD}.pg_dump
+    /home/okfn/backup_ckan_databases.py
 
-replacing {SITE} with the name of the site and {YYYY-MM-DD} with the current date.
+It looks in `/etc/ckan` for any top-level subdirectories containing a `production.ini` file. Taking the directory name to be the site name, it runs this command for each site:
+
+    /usr/lib/ckan/bin/paster --plugin=ckan db dump --config=/etc/ckan/{SITE}/production.ini /etc/ckan/{SITE}_{DATESTR}.pg_dump
 
 Next, **upgrade the CKAN source code**:
 
