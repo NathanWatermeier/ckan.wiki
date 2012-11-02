@@ -1,3 +1,5 @@
+Also see [staging.ckanhosted.com](https://github.com/okfn/ckan/wiki/staging.ckanhosted.com)
+
 - Demo sites are installed on `s082.okserver.org` and `s083.okserver.org`
 
 - Each server has multiple sites running off one CKAN installation and one set of CKAN extensions
@@ -10,6 +12,20 @@
   and their Apache config files are in the usual place: `/etc/apache2/sites-available/{SITE}`  
 
 _TODO: Should CKAN and Apache config files be kept in private github repos that are checked out on the server?_
+
+## How to Setup the Frontend and Database Servers
+
+There is some initial setup of the website/frontend server and the solr and database server that only needs to be done once (doesn't need to be repeated each time you boot a new site on the server). I'm not entirely clear on the details of this so maybe someone else can fill this section out a little better. We used [ckanbuild](https://github.com/okfn/ckanbuild) to do the initial setup. I think the main steps are:
+
+-  Run ckanbuild's `dbserver.sh` script on the database server to setup postgres, solr, a firewall, etc. 
+-  Run ckanbuild's `webserver.sh` script on the frontend server to setup apache, nginx, a firewall, etc.
+-  Use ckanbuild to build a Debian package for a CKAN website.
+-  Install the Debian package on the frontend server. Note that we don't actually want to use the CKAN site
+   contained in this package, we'll follow a different process (below) to setup each new site on the server,
+   but we're installing the package because it does some more webserver setup stuff that we need.
+-  Use ckanbuild's `dbserver.sh addweb` command on the database server to add the internal IP address of
+   the frontend server to the firewall, so that the frontend server can access the database server over 
+   their internal network.
 
 ## The SOLR and PostgreSQL Server
 
