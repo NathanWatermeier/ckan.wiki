@@ -1,5 +1,6 @@
 s084.okserver.org is setup to host multiple CKAN staging sites. For example if you want to setup a staging or demo site for a production CKAN site, for a new feature on a development branch, for an extension, etc. The setup is similar to the [*.ckanhosted.com sites on s082](https://github.com/okfn/ckan/wiki/ckanhosted), but where all the sites on s082 share a single CKAN codebase so they can all be easily upgraded at once, each site on s084 has its own copy of CKAN so that they can each run different versions, branches, extensions, etc.
 
+Also see [ckanhosted.com](https://github.com/okfn/ckan/wiki/ckanhosted.com)
 
 How to Setup the Frontend and Database Servers
 ==============================================
