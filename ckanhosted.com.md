@@ -186,13 +186,13 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
 How to Set Custom CSS
 ---------------------
 
-There are various ways you can change the CSS in CKAN, by overriding the template files using an extension or extra_template_paths, overriding CSS files using extra_public_paths, using the `/ckan-admin/config` web page.
+There are various ways you can change the CSS in CKAN: by overriding the template files using an extension or the extra_template_paths ini file setting, by overriding CSS files using extra_public_paths, by providing additional CSS files using template_head_end ini file setting, or by using the `/ckan-admin/config` web page.
 
 It's best if we always do this the same way for ckanhosted sites, so I suggest:
 
-1. Make an extra_public_path and upload the CSS file to it, e.g.:
+1. Login to the site with an admin account.
 
-        /etc/ckan/SITE/extra_public_path/SITE.css
+2. To go `/ckan-admin/config`, and enter custom CSS into the text box.
 
    A common example is to change the height of the masthead to be at least as high as the site's custom 
    logo:
@@ -201,15 +201,9 @@ It's best if we always do this the same way for ckanhosted sites, so I suggest:
          min-height: 120px;
        }
 
-2. Set the unix permissions for the new dir and file, extra_public_path should be `rwxr-xr-x` and SITE.css should be `rw-r--r--`.
+This way means that designers or clients can tweak the CSS themselves without needing ssh access to the server or having to restart Apache.
 
-3. Find the `ckan.template_head_end` setting in `production.ini` and change it:
-
-        ckan.template_head_end = <link rel="stylesheet" href="/SITE.css" type="text/css"> 
-
-4. Restart Apache:
-
-        sudo service apache2 restart
+But note that some sites may have custom CSS in files in their extra_public_paths dirs.
 
 
 How to Upgrade CKAN
