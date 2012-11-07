@@ -193,6 +193,13 @@ runs.
     Returns a list of notifications, probably just dicts with keys 'subject'
     and 'body', that need to be sent to the given user.
 
+    This is where we handle grouping multiple emails into a single digest email
+    and deciding what the subject and body of the email should be.  In the
+    initial implementation always group all activities into one email.  Later
+    we could make it put certain kinds of important activities into their own
+    individual emails with more specific subjects and bodies e.g.  "Rufus
+    Pollock is now following you on datahub.io!"
+
     `since` should be datetime of the last email notification that was
     successfully sent to this user.
 
