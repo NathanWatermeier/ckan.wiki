@@ -180,7 +180,7 @@ organization application emails, see:
 - ckan/tests/functional/test_user.py
 
 
-### "Pull" model imeplementation
+### "Pull" model implementation
 
 This approach avoids having to solve the problem of figuring out at
 `activity_create` time what users an activity is addressed to. But it does mean
