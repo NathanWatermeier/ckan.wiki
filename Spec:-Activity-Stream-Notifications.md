@@ -107,6 +107,10 @@ Email Notifications
 2.  **Sysadmin**: I want to be able to disable or enable email notifications
     for an entire site. (Config file setting and/or setting in database.)
 
+    2a. If email notifications were turned off then a sysadmin turns them on
+    again, do not send users email about activity that happened while email
+    notifications were turned off, only send emails about new activity.
+
 3.  **Sysadmin**: I want to set the maximum frequency emails will be sent out
     at (hourly, daily, weekly...)
 
