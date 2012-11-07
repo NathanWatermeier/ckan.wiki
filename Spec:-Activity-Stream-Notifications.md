@@ -242,4 +242,6 @@ have an email address.
 if `send_notification()` fails? If for example sending an email is failing
 because the user's email address is wrong, we don't want unsent notifications
 to pile up forever so when the user fixes her email address she suddenly gets a
-lot of emails (or one gigantic email).
+lot of emails (or one gigantic email). At the same time if sending fails for
+a temporary reason, we might want to keep the emails and try again later.
+Maybe try up to 3 times.
