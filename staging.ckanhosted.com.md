@@ -110,7 +110,7 @@ Back on s084:
     sudo a2ensite pdeu_staging
     sudo service apache2 reload
 
-You should now be able to browse to `http://pdeu.ckanstaging.com`.
+You should now be able to browse to `http://pdeu.staging.ckanhosted.com`.
 
 
 ## Create a CKAN Admin User
