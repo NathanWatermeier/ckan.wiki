@@ -275,3 +275,7 @@ Now load each site in your browser and check that they're all working.
     sudo service apache2 restart
 
 _TODO: Should we do anything more here to disable a site?_
+
+## How to Add Demo Data to a Site
+
+We have a [script for loading demo data (gold prices, Malawi aid projects, etc.)](https://gist.github.com/4110454). This script is checked out at `/home/okfn/load_demo_data/src/load_demo_data`. See the scripts README for usage.
