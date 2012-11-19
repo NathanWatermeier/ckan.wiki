@@ -121,3 +121,7 @@ You should now be able to browse to `http://pdeu_staging.staging.ckanhosted.com`
 ## Customise the Site
 
 Now you can customise the site by editing its production.ini file, by activating the virtual environment at `/usr/lib/ckan/{SITE}` and installing CKAN extensions and other Python packages in it, and by checking out development branches in the git repo at `/usr/lib/ckan/{SITE}/src/ckan`. You need to restart apache after doing any customisations.
+
+## How to Add Demo Data to a Site
+
+We have a [script for loading demo data (gold prices, Malawi aid projects, etc.)](https://gist.github.com/4110454). This script is checked out at `/home/okfn/load_demo_data/src/load_demo_data`. See the scripts README for usage.
