@@ -278,4 +278,4 @@ _TODO: Should we do anything more here to disable a site?_
 
 ## How to Add Demo Data to a Site
 
-We have a [script for loading demo data (gold prices, Malawi aid projects, etc.)](https://gist.github.com/4126360). This script is checked out at `/home/okfn/load_demo_data/src/load_demo_data`. See the scripts README for usage.
+We have a [script for loading demo data (gold prices, Malawi aid projects, etc.)](https://github.com/okfn/ckan-demo-data). This script is checked out at `/home/okfn/load_demo_data/src/load_demo_data`. See the scripts README for usage.
