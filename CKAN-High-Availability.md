@@ -95,3 +95,10 @@ On the **standby** server:
 
 * Verify that the WAL files are being stored in the `/var/lib/postgresql/9.1/archive` directory (or equivalent).
 * Read the postgres log file to verify that the WAL files are being read.
+
+Backend: Solr
+-------------
+
+Solr replication is described on the [Solr wiki] [6].
+
+[6]: http://wiki.apache.org/solr/SolrReplication
