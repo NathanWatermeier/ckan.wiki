@@ -33,12 +33,6 @@ Backend: PostgreSQL
 
 There are various ways that a PostgreSQL cluster can be configured, see [the PostgreSQL wiki] [1] for a brief overview. Here we are going to describe how to set up two PostgreSQL servers so that one acts as a master and the other is available as a [warm standby] [2] machine. Also see [these] [3] [documents] [4] for reference. The basic idea is that the CKAN instance(s) will all use the same master server. If a failure is detected, the standby server will be brought online and the instance(s) updated to use the new standby server. This process is not automatic, if automatic failover is required then a more complex setup (possibly using a tool like [slony] [5]) will be required. The steps to setup the warm standby configuration are as follows:
 
-[1]: http://wiki.postgresql.org/wiki/Replication,_Clustering,_and_Connection_Pooling
-[2]: http://www.postgresql.org/docs/9.1/static/warm-standby.html
-[3]: http://www.postgresql.org/docs/8.4/static/continuous-archiving.html
-[4]: http://wiki.postgresql.org/wiki/Warm_Standby
-[5]: http://slony.info
-
 On the **master** server:
 
 * As the postgres user, create a new ssh key (with no passphrase). This will be used to connect to the standby server.
@@ -99,6 +93,40 @@ On the **standby** server:
 Backend: Solr
 -------------
 
-Solr replication is described on the [Solr wiki] [6].
+Solr replication is described on the [Solr wiki] [6]. The steps necessary to set up replication using a single-core master server and a single slave server are as follows:
 
+On the **master** server:
+
+* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler on around line 505.
+
+        <requestHandler name="/replication" class="solr.ReplicationHandler">
+            <lst name="master">
+                <str name="replicateAfter">commit</str>
+                <str name="replicateAfter">startup</str>
+            </lst>
+        </requestHandler>  
+
+* Restart Jetty.
+
+On the **slave** server:
+
+* Edit `/etc/solr/conf/solrconfig.xml`, adding a new replication request handler on around line 505.
+
+        <requestHandler name="/replication" class="solr.ReplicationHandler" >
+            <lst name="slave">
+                <!--fully qualified url for the replication handler of master-->
+                <str name="masterUrl"><slave server IP>:<slave server port>/solr/replication</str>
+                                                                                                       
+                <!--Interval in which the slave should poll master. Format is HH:mm:ss-->
+                <str name="pollInterval">00:00:20</str>
+             </lst>
+        </requestHandler>
+
+* Restart Jetty.
+
+[1]: http://wiki.postgresql.org/wiki/Replication,_Clustering,_and_Connection_Pooling
+[2]: http://www.postgresql.org/docs/9.1/static/warm-standby.html
+[3]: http://www.postgresql.org/docs/8.4/static/continuous-archiving.html
+[4]: http://wiki.postgresql.org/wiki/Warm_Standby
+[5]: http://slony.info
 [6]: http://wiki.apache.org/solr/SolrReplication
