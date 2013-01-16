@@ -84,7 +84,7 @@ Shutdown the vm, then from a host shell:
 
 <pre>
 you@host$ vagrant package --output centos62-32.box --base vagrant-centos62-32
-you@host$ vagrant box add centos62-32 package.box
+you@host$ vagrant box add centos62-32 centos62-32.box
 </pre>
 
 You should now have a centos62-32 base box in your vagrant boxes:
