@@ -43,7 +43,7 @@ On the **master** server:
 
 On the **standby** server:
 
-* Copy the newly created public key to the `authorized_users` file of the postgres user on the standby server. In Ubuntu 12.04 this defaults to `/var/lib/postgresql/.ssh/authorized_users`.
+* Copy the newly created public key to the `authorized_keys` file of the postgres user on the standby server. In Ubuntu 12.04 this defaults to `/var/lib/postgresql/.ssh/authorized_users`.
 
 On the **master** server:
 
