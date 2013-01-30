@@ -101,7 +101,7 @@ Back on s084:
     /usr/lib/ckan/pdeu_staging/bin/paster --plugin=ckan db -c /etc/ckan/pdeu_staging/production.ini init
 
 
-## Create the FileStory Directory
+## Create the FileStore Directory
 
     sudo mkdir /var/lib/ckan/pdeu_staging
     sudo chown www-data /var/lib/ckan/pdeu_staging
