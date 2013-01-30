@@ -91,6 +91,8 @@ Run the script on s085, e.g.:
 
     /home/okfn/scratch/create-datastore-database/create-datastore-database.sh pdeu
 
+Back on s084, on the production.ini file use the same user as the previous step for `ckan.datastore.write_url` and the `datastore` user for `ckan.datastore.read_url`.
+
 
 ## Initialise the Site's Databases
 
