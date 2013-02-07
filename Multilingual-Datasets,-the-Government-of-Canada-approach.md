@@ -16,3 +16,8 @@ For our datasets this field will always contain the value: "`eng; CAN|fra; CAN`"
 2. Canadian French versions of translated fields are stored as *original field name* + `_fra`, e.g. `title_fra`, `notes_fra`... contain Canadian French text
 3. tags associated with this dataset will contain *Canadian English tag name* + `|` + *Canadian French tag name*, e.g. "`Economics and Industry|Économie et industrie`"
 
+Some of our "translated fields" are actually URLs, where the different language versions are URLs pointing to information in the correct language.  These are used for linking to the web site for the program responsible for the dataset or for supporting human-readable materials, not for the actual resource URLs.
+
+## Limitations
+
+This approach would allow aggregation of datasets in multiple languages, but tags are problematic because of the way multiple languages are wedged into the same strings.  Storing each language in its own tag vocabulary instead doesn't allow free-form tags or associating different language versions of the same tag.
