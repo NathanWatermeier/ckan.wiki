@@ -1,0 +1,13 @@
+Links to wiki pages about installing different versions of CKAN on different operating systems. If you manage to install a version of CKAN on an operating system not listed here, make your own wiki page and add it to this list. List instructions for newer versions of CKAN above instructions for older versions.
+
+[[How to Install CKAN 2.0 on CentOS 6.3]]
+
+[[How to Install CKAN 1.8 on CentOS 6.2]]
+
+[[Install CKAN 1.8 on Windows.]]
+
+[[How to Install CKAN 1.7 on OS X 10.7 Lion]]
+
+[[How to Install CKAN on an Ubuntu 10.04 Vagrant Virtual Machine]]
+
+[[How to Install CKAN 1.6 on Windows XP Professional]]
