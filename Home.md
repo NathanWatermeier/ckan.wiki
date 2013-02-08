@@ -1,1 +1,5 @@
-Welcome to the ckan wiki! See [Pages](https://github.com/okfn/ckan/wiki/_pages)
+Welcome to the ckan wiki!
+
+Links to wiki pages about installing different versions of CKAN on different operating systems: [[How to Install CKAN]].
+
+For a the complete list of pages, see [Pages](https://github.com/okfn/ckan/wiki/_pages),
