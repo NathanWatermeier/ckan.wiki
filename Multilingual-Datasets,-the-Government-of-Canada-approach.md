@@ -10,11 +10,14 @@ We add a new dataset field: `language`.
 
 This field contains a list of ISO639-2/T three letter language code, ISO3166-1 three letter country code pairs.  The language and country codes are joined with a semicolon and space, and the pairs are joined with a vertical bar.
 
-For our datasets this field will always contain the value: "`eng; CAN|fra; CAN`".  This is interpreted as :
+For our datasets this field will always contain the value: "`eng; CAN | fra; CAN`".  This is interpreted as :
 
 1. the language found in all translated fields is Canadian English, e.g. `title`, `notes`... contain Canadian English text
 2. Canadian French versions of translated fields are stored as *original field name* + `_fra`, e.g. `title_fra`, `notes_fra`... contain Canadian French text
-3. tags associated with this dataset will contain *Canadian English tag name* + `|` + *Canadian French tag name*, e.g. "`Economics and Industry|Économie et industrie`"
+3. tags associated with this dataset will contain *Canadian English tag name* + (two spaces) + *Canadian French tag name*, e.g.
+   ```
+   "Economics and Industry  Économie et industrie"
+   ```
 
 Some of our "translated fields" are actually URLs, where the different language versions are URLs pointing to information in the correct language.  These are used for linking to the web site for the program responsible for the dataset or for supporting human-readable materials, not for the actual resource URLs.
 
