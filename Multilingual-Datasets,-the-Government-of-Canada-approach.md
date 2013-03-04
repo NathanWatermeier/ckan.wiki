@@ -14,9 +14,9 @@ For our datasets this field will always contain the value: "`eng; CAN | fra; CAN
 
 1. the language found in all translated fields is Canadian English, e.g. `title`, `notes`... contain Canadian English text
 2. Canadian French versions of translated fields are stored as *original field name* + `_fra`, e.g. `title_fra`, `notes_fra`... contain Canadian French text
-3. Very few special characters are allowed in tags, and tags will appear separate from their datasets so we use a different approach.  Tags associated with this dataset will contain "`eng`" + (space) + *Canadian English tag name* + (two spaces) + "`fra`" + (space) + *Canadian French tag name*, e.g.
+3. Very few special characters are allowed in tags so we use a different approach.  Tags associated with this dataset will contain *Canadian English tag name* + (two spaces) + *Canadian French tag name*, e.g.
    ```
-   "eng Economics and Industry  fra Économie et industrie"
+   "Economics and Industry  Économie et industrie"
    ```
 
 Some of our "translated fields" are actually URLs, where the different language versions are URLs pointing to information in the correct language.  These are used for linking to the web site for the program responsible for the dataset or for supporting human-readable materials, not for the actual resource URLs.
