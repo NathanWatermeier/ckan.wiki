@@ -20,15 +20,8 @@ We would also want to give portal owners and dataset owners a way to moderate th
 * Add search bar and standardise filters to be across top of page on site-wide index: https://github.com/okfn/ckan/issues/333
 * Add ability to associate datasets to related items. Should be a link and part of the related item info. This would allow related items to be added centrally, but still associate and show up on dataset pages. (https://github.com/okfn/ckan/issues/335 + https://github.com/okfn/ckan/issues/465)
   * Allow editing/deleting of related items from anywhere when you have the auth to do so (i.e. if you are owner of the related item, or sysadmin) https://github.com/okfn/ckan/issues/334
+* Related items associated only to a private dataset should be hidden until dataset is made public
 
 # Questions
 What do we call this feature? Related? Apps and Ideas? Something else?
 What's the MVP to make this useful? Ability to delete / moderate? Site-wide search on related items? Both?
-
-
-
-
-
-
-
-Related items associated only to a private dataset should be hidden until dataset is made public
