@@ -1,6 +1,6 @@
 This is an example of installing CKAN on Windows, as a guide for Window server installs. It uses CKAN 1.6 and a Windows XP Professional machine. 
 
-Contact: David Read david.read@okfn.org
+Contact: David Read on the ckan-dev mailing list
 
 == Python packages == 
 * Install Python: http://www.python.org/ftp/python/2.6.6/ e.g. http://www.python.org/ftp/python/2.6.6/python-2.6.6.msi
