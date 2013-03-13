@@ -154,8 +154,11 @@ file or linking to one?
        data in the datastore.
         |
         V
-    6. "Download" button changes to "Download original file".
-       New "Export" button appears: export current version of data as CSV file.
+    6. "Download" button now downloads the current version of the data from the
+       datastore, exported as a CSV file.
+       A new "Download original file" button appears that downloads the original
+       file from the FileStore (maybe this is hidden behind the download current
+       version button, e.g. in small text or in a dropdown etc
         |
         V
     7. At this point if the user tries to upload a new version of the file,
