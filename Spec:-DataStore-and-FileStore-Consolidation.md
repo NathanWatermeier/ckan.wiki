@@ -136,8 +136,11 @@ file or linking to one?
 Note: this below is pretty much how CKAN currently behaves!
 The only differences are:
 
-1. If user has edited a resource using the Data API, then the download button downloads the current version of the data (exported from the datastore as CSV) and a separate "download original file" button appears
-2. If the user has edited a resource using the Data API and then tries to upload a new version of the resource file, they get a warning saying this will overwrite the data stored in CKAN.
+1.  If user has edited a resource using the Data API, then the download button downloads the current version of the data (exported from the datastore as CSV) and a separate "download original file" button appears
+2.  If the user has edited a resource using the Data API and then tries to upload a new version of the resource file, they get a warning saying this will overwrite the data stored in CKAN.
+
+...
+
     1. User uploads a file                  2. User links to a file
             |                                    |
             V                                    |
