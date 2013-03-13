@@ -1,0 +1,126 @@
+Originally based on this Google doc: <https://docs.google.com/a/okfn.org/document/d/1cBW89bWtT2uMovasxHOHZ9hFcE0Gy612I9JjwPKTG5E/edit>
+
+## Problem
+
+The problems with the DataStore and FileStore in CKAN 2.0 include:
+
+- There's a big _Data API_ button at the top of resource pages that, in almost all cases, is disabled, prompting lots of users to ask _how can I enable this button?_
+- Users don't understand or care about details such as whether their data has been added to the datastore or the filestore or both, users should be protected from this complexity
+- It's possible for the source file (uploaded or linked to) and the corresponding data in the datastore to diverge from eachother, meaning that the data seen in the data preview or data api is different from what you get if you download the file, which is confusing. And then if someone uploads a new copy of the source file it'll overwrite the edits in the datastore!
+- Currently on most (all?) of our sites no resource files are getting pulled into the datastore because we're not deploying the datastorer extension because it's too hard to deploy and maintain, so the datastore API is not available and previews work via the dataproxy which is unreliable.
+- If someone uploads an Excel file containing multiple sheets, only the first sheet goes into the datastore.
+  This needs to be communicated to the user, or the behaviour improved to eg. create a resource for each
+  sheet.
+
+## Decisions
+
+- Whenever there is a source file, i.e. if a file has been uploaded to a CKAN resource or linked-to from a CKAN resource, then the datastore API's editing functions should be disabled, so that the data in the datastore and in the filestore cannot diverge. The only way to update the data will be to upload a new version of the file.
+
+- We will disable data previews for data that is not in the datastore, because the dataproxy is too unreliable. - _Does this mean we'll remove the dataproxy from CKAN entirely?_
+
+- We will move the _Data API_ button on the resource pages to make it much less prominent. Move it to the bottom of the page. Also make it mention all our APIs not just the Data API. Could also indicate here whether the datastore is enabled for the resource. Examples:
+  - http://data.gov.uk/dataset/vat_registered_businesses
+  - http://opendatacommunities.org/datasets/additional-affordable-dwellings
+
+- From the technical side, I think we want to get the datastorer service finished and have all our sites configured to use it. This means that all resource files (linked-to or uploaded ones) will get pushed into the datastore automatically soon after the file is uploaded or updated. In the meantime, we're working on a paster command/cron job to pull them in "manually" (this is much simpler to implement than the datastorer service, but after upload or update files don't get pulled into the datastore until the next time a sysadmin or cron job runs the command). This paster command will probably also come in handy in situations where the more complex datastorer service is not setup or has fallen over for some reason. I'm guessing we're going to throw away the ckanext-datastorer extension and never use it again.
+
+- There was also a _Catalog Only_ option mentioned, where we would deploy a CKAN for someone with no data preview (no preview at all, not even data proxy) and no datastore or datastorer, the resource download link more prominent, resource page much simpler showcasing URL, download link and additional info.
+
+## User Stories
+
+_Mark says he thinks these are common user stories_:
+
+* I am a publisher with a large dataset. I want to easily make a small
+correction to my data so that anyone who uses the data in the future
+gets the correct version.
+
+* I am an experimental scientist. I want data from my field
+instruments to be recorded automatically and incrementally, so my
+calculations which use the data get all the most recent data included.
+
+* I am a local council. I want to publish a dataset of locations of
+street furniture, but include a mechanism for citizens to make/suggest
+corrections or additions, so that the data is as accurate as possible
+for anyone who uses it subsequently. (I probably need to be able to
+approve updates, so that malicious or spam changes are not presented
+to users.)
+
+* I am a researcher/data wrangler/journalist. I want to know which
+version of the data I have and how it has been processed, so that I
+understand the data I am working with.
+
+* I am a researcher/data wrangler/journalist. I want to be sure I have
+the most recent/accurate version of the data so that my results are as
+up-to-date / accurate as possible.
+
+* I work for a data publisher, and have some data in a spreadsheet. I
+want to understand clearly what I need to do to publish my data, so
+that I don't get paralysed by a confusing choice and give up.
+
+Note the common feature of wanting the data to be accurate for *anyone
+who uses it*, which implies that there shouldn't be a particular way
+of accessing the data that gives a wrong or out-of-date version - at
+least, not unless there is a very clear health warning.
+
+
+## Suggested new datastore behaviour
+
+_Note: not everyone agrees with this, it's just a suggestion having to choose between four different types of resource at on the create-resource page may be too confusing, and it may be too hard to clearly and concisely communicate the subtle differences between the different resource types to the user._
+
+_Also note: we could implement 1, 2 and 3 below fairly easily and then leave 4, which seems like it needs much more thought and new UI mockups and implementation, until later._
+
+We'll have 4 different types of resource, user chooses between them at resource-create time, on the new resource page where we currently have three choices _1. Link to a file_, _2. Link to an API_ and _3. Upload a file_, we will now have four choices:
+
+1. Link to a file
+   - Datastorer service will pull file into datastore, so it can be previewed and queried using the 
+     datastore API.
+   - Datastore API will be read-only
+     - Datastore and data preview will not always be up-to-date with source file, if the source file has
+       changed and the datastorer service has not yet updated the datastore.
+       - _How will the datastorer service know when the source file has been updated?_
+     - The only way to update the resource file is to update the source file on the remote site that hosts
+       it, then wait for the datastorer service to update the datastore
+     - _What happens if the source file disappears?_
+        - _Datastorer service deletes the data from the datastore?_
+          - _Does it just delete the data from the datastore, or does it delete the resource itself?_
+            (probably just the data)
+          - _What does the resource page look like after this has happened?_
+
+2. Link to an API
+  - No datastore/r, no preview, download buttons say "API Endpoint" not "Download".
+  - Note: this is currently quite broken, some of the download buttons say "Downlaod" and the preview says
+    "No preview available" and "Resource format not specified". Needs to be clearer that nothing has gone
+    wrong, but API links do not have previews.
+
+3. Upload a file (to the filestore)
+   - As far as datastore/r and preview are concerned, this works exactly like _1. Link to a file_,
+     both in terms of user experience and the implementation in the background
+   - This might be slightly easier than 1 when it comes to updating the datastore after a new version of
+     the source file has been uploaded, because CKAN can ping the datastorer service.
+
+4. Create a pure-datastore resource
+   - _What do we call this in the UI?_
+     - _Import Data?_
+  - In this case there is no source file, so the datastore and preview cannot be out of date
+  - This is the only case where the datastore API's editing functions are enabled
+  - You can add data to the resource using the datastore API, or you can "import" a file into the
+    datastore
+  - If you have imported a file, then you can import a new version of the same file or import a different
+    file, but doing so will wipe out any data currently in the datastore (UI should warn users about this)
+  - The user can still download the file, but in this case what they download is a dump from the datastore
+  - What does the UI for this look like? (Mockups needed)
+
+### More Questions
+
+- What does the create-resource page look like, now that we have these four choices?
+  We need to somehow clearly and concisely show the user what the differences between the four choices are.
+
+- How do we explain to users that datastore queries and previews may not always be up to date with the 
+  source files that they'll get when they click the download button?
+
+  Suggestion: add a note near previews saying something like _Preview and data API use cached data that
+  may be up to X days old, click on download to get the latest direct data source_/
+
+- If CKAN knows that the source file has been updated and it has pinged the datastorer service to update 
+  the datastore, do we want to notify the user on the resource page that an update is pending? Can we 
+  somehow show the status of the update?
