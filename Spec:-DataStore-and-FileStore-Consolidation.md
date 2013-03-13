@@ -16,7 +16,7 @@ The problems with the DataStore and FileStore in CKAN 2.0 include:
 
 - Whenever there is a source file, i.e. if a file has been uploaded to a CKAN resource or linked-to from a CKAN resource, then the datastore API's editing functions should be disabled, so that the data in the datastore and in the filestore cannot diverge. The only way to update the data will be to upload a new version of the file.
 
-- We will disable data previews for data that is not in the datastore, because the dataproxy is too unreliable. - _Does this mean we'll remove the dataproxy from CKAN entirely?_
+- We'll disable data previews for data that is not in the datastore, because the dataproxy is too unreliable. All data previews will work via the datastore. - _Does this mean we'll remove the dataproxy from CKAN entirely?_
 
 - We will move the _Data API_ button on the resource pages to make it much less prominent. Move it to the bottom of the page. Also make it mention all our APIs not just the Data API. Could also indicate here whether the datastore is enabled for the resource. Examples:
   - http://data.gov.uk/dataset/vat_registered_businesses
