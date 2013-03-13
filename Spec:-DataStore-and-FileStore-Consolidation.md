@@ -110,10 +110,6 @@ We'll have 4 different types of resource, user chooses between them at resource-
   - The user can still download the file, but in this case what they download is a dump from the datastore
   - What does the UI for this look like? (Mockups needed)
 
-Are 3 and 4 too similar? 3. User selects a file to upload, CKAN is busy for a bit while it uploads, when it finishes the user gets a resource page with a data preview and a download button. 4. User selects a file to "import", CKAN is busy for a bit while it uploads, when it finishes the user gets a resource page with a data preview and a download button. This seems likely to get many users asking what is the difference these two things seem exactly the same? In fact there are subtle differences, with 3 (or 1) when you click download you download the original file, with 4 you download a dump from the datastore that, depending on the file, may be exactly the same as, completely different to or subtly different to the original file. In 3 (or 1) the datastore API editing functions are disabled in 4 they're enabled. In 3 you can upload a new version of the file later, in 4 if you do this it'll overwrite any edits you did using the datastore API. These seem like fairly subtle distinctions that depend on understanding what the filestore and datastore are.
-
-### More Questions
-
 - What does the create-resource page look like, now that we have these four choices?
   We need to somehow clearly and concisely show the user what the differences between the four choices are.
 
@@ -126,3 +122,66 @@ Are 3 and 4 too similar? 3. User selects a file to upload, CKAN is busy for a bi
 - If CKAN knows that the source file has been updated and it has pinged the datastorer service to update 
   the datastore, do we want to notify the user on the resource page that an update is pending? Can we 
   somehow show the status of the update?
+
+Are 3 and 4 too similar? 3. User selects a file to upload, CKAN is busy for a bit while it uploads, when it finishes the user gets a resource page with a data preview and a download button. 4. User selects a file to "import", CKAN is busy for a bit while it uploads, when it finishes the user gets a resource page with a data preview and a download button. This seems likely to get many users asking what is the difference these two things seem exactly the same? In fact there are subtle differences, with 3 (or 1) when you click download you download the original file, with 4 you download a dump from the datastore that, depending on the file, may be exactly the same as, completely different to or subtly different to the original file. In 3 (or 1) the datastore API editing functions are disabled in 4 they're enabled. In 3 you can upload a new version of the file later, in 4 if you do this it'll overwrite any edits you did using the datastore API. These seem like fairly subtle distinctions that depend on understanding what the filestore and datastore are.
+
+## Alternative Suggestion: FileStore and DataStore as one resource type
+
+Can pure-filestore and pure-datastore resources be consolidated into a single
+resource type from the user's point of view? So that the user does not have to
+choose between uploading a file to the filestore and importing a file into the
+datastore at resource-create time, but can simply choose between uploading a
+file or linking to one?
+
+    1. User uploads a file                  2. User links to a file
+            |                                    |
+            V                                    |
+    2. File goes into CKAN's FileStore           |
+            |                                    |
+            |        ____________________________|
+            |        |
+            V        V
+    3. File goes into CKAN's DataStore.
+       Data preview and data query API (read-only) are enabled.
+       "Download" button to download original file is shown.
+        |
+        V
+    4. At this point, the user can upload a new version of
+       the file and the data in the datastore will be replaced.
+        |
+        V
+    5. User chooses to enable the data update API, and makes some edits to the
+       data in the datastore.
+        |
+        V
+    6. "Download" button changes to "Download original file".
+       New "Export" button appears: export current version of data as CSV file.
+        |
+        V
+    7. At this point if the user tries to upload a new version of the file,
+       they get a warning that the data currently in CKAN will be overwritten
+       with the data from the file, and can choose to continue if they wish.
+
+Notes:
+
+At 2 the user never needs to know about or see the word "FileStore" all they
+know is they can download the file.
+
+At 3 it would be the datastorer service or paster command/cron job that pushes
+the data into the datastore, but again the user never needs to know about this
+or see the word "DataStore".
+
+At 4, maybe it would be nice to one day support versioning of uploaded files in
+the filestore, so that users can preview and download older versions of files.
+
+At 5, maybe the user would have to explicitly click a button that says
+something like "Enable data editing for this resource" or maybe data editing is
+just always enabled and the following changes simply happen automatically after
+the first time the user does a data editing action.
+
+At 5, this is where the user would get the web-based data editor and the data
+versioning and data history viewing, if we ever implement such features. (But for now data editing just means using the datastore update API)
+
+At 7, if we ever implement datastore versioning then after uploading a new
+version of their file and wiping out their data, they could still use the data
+history view to get back the previous version of their data.
