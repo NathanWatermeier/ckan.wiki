@@ -5,7 +5,7 @@ Originally based on this Google doc: <https://docs.google.com/a/okfn.org/documen
 The problems with the DataStore and FileStore in CKAN 2.0 include:
 
 - There's a big _Data API_ button at the top of resource pages that, in almost all cases, is disabled, prompting lots of users to ask _how can I enable this button?_
-- Users don't understand or care about details such as whether their data has been added to the datastore or the filestore or both, users should be protected from this complexity
+- Users don't understand or care about details such as whether their data has been added to the datastore or the filestore or both, users should be protected from this complexity (here "users" probably does not include sysadmins who need to deploy CKAN and therefore need to know about the filestore and the datastore and everything)
 - It's possible for the source file (uploaded or linked to) and the corresponding data in the datastore to diverge from eachother, meaning that the data seen in the data preview or data api is different from what you get if you download the file, which is confusing. And then if someone uploads a new copy of the source file it'll overwrite the edits in the datastore!
 - Currently on most (all?) of our sites no resource files are getting pulled into the datastore because we're not deploying the datastorer extension because it's too hard to deploy and maintain, so the datastore API is not available and previews work via the dataproxy which is unreliable.
 - If someone uploads an Excel file containing multiple sheets, only the first sheet goes into the datastore.
