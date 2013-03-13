@@ -18,7 +18,7 @@ The problems with the DataStore and FileStore in CKAN 2.0 include:
 
 - We'll disable data previews for data that is not in the datastore, because the dataproxy is too unreliable. All data previews will work via the datastore. - _Does this mean we'll remove the dataproxy from CKAN entirely?_
 
-- We will move the _Data API_ button on the resource pages to make it much less prominent. Move it to the bottom of the page. Also make it mention all our APIs not just the Data API. Could also indicate here whether the datastore is enabled for the resource. Examples:
+- We'll move the _Data API_ button on the resource pages to make it much less prominent. Move it to the bottom of the page. Also make it mention all our APIs not just the Data API. Could also indicate here whether the datastore is enabled for the resource. Examples:
   - http://data.gov.uk/dataset/vat_registered_businesses
   - http://opendatacommunities.org/datasets/additional-affordable-dwellings
 
