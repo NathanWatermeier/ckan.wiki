@@ -1,0 +1,8 @@
+CKAN developer hangouts are currently happening on Thursdays at around 10:15 GMT. They're voluntary Skype calls for devs to talk about dev stuff. This wiki page is a place to list things we want to talk about.
+
+
+Next Hangout
+------------
+
+* Validation and conversion of data dicts. What is the right way to do it? When and where should it be done? 
+  A consistent approach is needed. See the discussion on [#622](https://github.com/okfn/ckan/issues/622)
