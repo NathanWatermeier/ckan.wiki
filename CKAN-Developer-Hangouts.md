@@ -6,3 +6,8 @@ Next Hangout
 
 * Validation and conversion of data dicts. What is the right way to do it? When and where should it be done? 
   A consistent approach is needed. See the discussion on [#622](https://github.com/okfn/ckan/issues/622)
+
+  * Related, it really feels like we need much better documentation of validation, the schemas, the 
+    validators, the converters, what you can do with it and how. We get a lot of questions from very
+    confused users trying to implement custom schemas in their I*Form plugins and a lot of the time
+    I don't know the answers.
