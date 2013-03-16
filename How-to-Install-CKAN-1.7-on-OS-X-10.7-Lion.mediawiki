@@ -58,9 +58,9 @@ Then open <code>http://127.0.0.1:8080/</code> in a web browser to check that Jet
 
 You need to switch to the older version of Solr (1.4.1) that CKAN uses (1.4.1 is the nearest still available version of solr to the version provided with Ubuntu 10.04):
 
-brew tap homebrew/versions
-brew install solr14
-brew untap homebrew/versions
+  brew tap homebrew/versions
+  brew install solr14
+  brew untap homebrew/versions
 
 Now you need to set solr's schema.xml file:
 
