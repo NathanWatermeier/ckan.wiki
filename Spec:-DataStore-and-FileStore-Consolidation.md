@@ -219,3 +219,7 @@ The API for the service will roughly look like this:
 ### Datastore dump
 
 Get a full resource as csv. Will be available at `/datastore/dump/<resource_id>` soon.
+
+### Datastore extension
+
+Some additions, especially a paster command to trigger the DataPusher are required. A first version of this can be found at https://github.com/okfn/ckanext-sa/pull/3.
