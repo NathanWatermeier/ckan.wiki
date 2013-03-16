@@ -196,3 +196,26 @@ versioning and data history viewing, if we ever implement such features. (But fo
 At 7, if we ever implement datastore versioning then after uploading a new
 version of their file and wiping out their data, they could still use the data
 history view to get back the previous version of their data.
+
+## Implementation
+
+### [DataPusher](https://github.com/okfn/datapusher)
+
+Service to replace the former datastorer. The service will not accept packages, groups or organizations. This will be implemented in the CKAN extension (potentially the datastore itself).
+
+The API for the service will roughly look like this:
+
+```json
+{
+    "apikey": "my-secret-key",
+    "job_type": "push_to_datastore",
+    "metadata': {
+        "ckan_url": "http://www.ckan.org/",
+        "resource_id": "3b2987d2-e0e8-413c-92f0-7f9bfe148adc"
+    }
+}
+```
+
+### Datastore dump
+
+Get a full resource as csv. Will be available at `/datastore/dump/<resource_id>` soon.
