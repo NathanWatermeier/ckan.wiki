@@ -11,3 +11,5 @@ Next Hangout
     validators, the converters, what you can do with it and how. We get a lot of questions from very
     confused users trying to implement custom schemas in their I*Form plugins and a lot of the time
     I don't know the answers.
+
+* The API is broken with partial updates, eg. when you do a `package_update` and only supply some of the package's fields, some of the unsupplied fields will be left alone while others will be deleted. What should the behaviour with partial updates should be: delete unsupplied fields or not?
