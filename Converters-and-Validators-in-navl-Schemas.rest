@@ -1,0 +1,44 @@
+Converters and Validators are *any* of the following:
+
+1. a `formencode Validator class <http://www.formencode.org/en/latest/Validator.html>`_
+
+   an instance will be created and ``.to_python(value, state=context)`` will be called
+   on it. `formencode.Invalid exceptions <http://www.formencode.org/en/latest/Validator.html#invalid-exceptions>`_
+   raised will add messages to `errors` for that field, and validation will continue.
+
+   The value returned from a formencode validator is discarded, so these may only be used
+   for validation and not for converting values.
+
+2. a formencode Validator instance
+
+   similar to above except this instance will be used.
+
+3. a callable object ``converter(value)``
+
+   commonly used example: ``unicode`` to force the type of data to unicode for ascii (ONLY!) strings
+
+   if a ``ckan.lib.navl.dictization_functions.Invalid`` exception is raised its ``.error``
+   message will be added to the `errors` for that field and validation will continue.
+   
+   The value returned from this callable will replace the value in `converted_data`
+
+4. a callable object ``converter(key, converted_data, errors, context)``
+
+   commonly used example: ``ckan.lib.navl.validators.ignore_missing`` which stops further
+   validation if the field data is missing.
+
+   if a ``ckan.lib.navl.dictization_functions.Invalid`` exception is raised its ``.error``
+   message will be added to the `errors` for that field and validation will continue.
+
+   The return value of this callable is ignored.
+
+5. a callable object ``converter(value, context)``
+
+   commonly used example: ``ckan.lib.navl.validators.convert_int`` which converts value
+   to an integer or raises an ``Invalid`` exception with a helpful error message.
+
+   if a ``ckan.lib.navl.dictization_functions.Invalid`` exception is raised its ``.error``
+   message will be added to the `errors` for that field and validation will continue.
+   The value returned from this callable will replace the value in `converted_data`
+
+   The value returned from this callable will replace the value in `converted_data`
