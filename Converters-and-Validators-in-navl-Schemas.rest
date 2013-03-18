@@ -1,3 +1,9 @@
+Heading Placeholder (hidden by gihub)
+-------------------------------------
+
+Accepted Converter and Validator types
+--------------------------------------
+
 Converters and Validators are *any* of the following:
 
 1. a `formencode Validator class <http://www.formencode.org/en/latest/Validator.html>`_
@@ -42,3 +48,39 @@ Converters and Validators are *any* of the following:
    The value returned from this callable will replace the value in `converted_data`
 
    The value returned from this callable will replace the value in `converted_data`
+
+Parameters Passed to Converters and Validators
+----------------------------------------------
+
+Depending on the Converter or Validator type some of the following parameters will be passed:
+
+value 
+  same as ``converted_data[key]``
+
+key
+  a flattened name of the field being validated, e.g. ``("notes",)``
+
+converted_data
+  a dict with flattened field names as the keys and the field data as values and the
+  special value ``ckan.lib.navl.dictization_functions.missing`` used for fields not provided
+
+  validators/converters passed this dict *MUST* replace values in it themselves
+
+errors
+  a dict with flattened field names as the keys and a list of error messages as the
+  values, initialized to empty lists to start.
+
+  validators/converters passed this dict *may* insert values into it themselves or raise
+  a ``ckan.lib.navl.dictization_functions.Invalid``-derived exception with the error to
+  be added
+
+context
+  a dict containing items such as:
+
+  * 'package' - the dataset being edited
+  * 'pending': True or False  ???
+  * 'message': ''   ???
+  * 'save': True when saving a dataset, else False
+  * 'session': sqlalchemy session object,
+  * 'user': user name as a string, see also the Pylons ``c`` object and ``c.userobj``.
+
