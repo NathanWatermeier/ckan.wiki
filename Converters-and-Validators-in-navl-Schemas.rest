@@ -49,6 +49,13 @@ Converters and Validators are *any* of the following:
 
    The value returned from this callable will replace the value in `converted_data`
 
+Special Exceptions
+------------------
+
+Any converter or validator may raise a ``ckan.lib.navl.dictization_functions.StopOnError``
+to stop the processing of further converters and validators specified for the same field.
+This exception does not cause an error to be added to the `errors`.
+
 Parameters Passed to Converters and Validators
 ----------------------------------------------
 
@@ -83,4 +90,3 @@ context
   * 'save': True when saving a dataset, else False
   * 'session': sqlalchemy session object,
   * 'user': user name as a string, see also the Pylons ``c`` object and ``c.userobj``.
-
