@@ -14,10 +14,10 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
   See the [docs label on github issues](https://github.com/okfn/ckan/issues?labels=docs&page=1&state=open)
 * Fix issues with dynamic config changing and plugin loading, make CKAN testable
 * Write example plugins for each plugin interface, with tests  
-  (this requires all dynamic config changing and plugin loading fixes)
+  (this requires the dynamic config changing and plugin loading fixes)
 * Sort out IGroupForm & IOrganizationForm in the same way we have done with IDatasetForm
 * Sort out the user profile and user dashboard confusion  
-  The fact that we have separate user profile and dashboard pages so confusing. Also it's not reflected in the
+  The fact that we have separate user profile and dashboard pages is confusing. Also it's not reflected in the
   single user edit page that edits both the stuff on the user profile and the stuff on the user dash, and
   creates a "Sean updated their profile" activity even if I only updated some private dash thing (eg. my
   password). There have been various email threads about this. Some people want to merge them
