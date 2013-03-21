@@ -7,6 +7,8 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
 * API functional tests (we have some but they seem to leave a lot to be desired)
 * Remaining documentation tasks
 * Fix issues with dynamic config changing and plugin loading, make CKAN testable
+* Write example plugins for each plugin interface, with tests  
+  (this requires all dynamic config changing and plugin loading fixes)
 * Sort out IGroupForm & IOrganizationForm in the same way we have done with IDatasetForm
 * Sort out the user profile and user dashboard confusion
 * Sort out the activity streams vs history confusion
