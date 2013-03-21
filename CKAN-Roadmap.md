@@ -12,7 +12,8 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
   as the frontend ones
 * Remaining documentation tasks  
   See the [docs label on github issues](https://github.com/okfn/ckan/issues?labels=docs&page=1&state=open)
-* Fix issues with dynamic config changing and plugin loading, make CKAN testable
+* Fix issues with dynamic config changing and plugin loading, make CKAN plugins and configurations easily
+  testable on Travis
 * Write example plugins for each plugin interface, with tests  
   (this requires the dynamic config changing and plugin loading fixes)
 * Sort out IGroupForm & IOrganizationForm in the same way we have done with IDatasetForm
