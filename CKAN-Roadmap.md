@@ -14,3 +14,10 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
 * Sort out the activity streams vs history confusion
 * Sort out the filestore vs datastore confusion
 * Deployment automation (ckanbuild, ansible)
+* Organizations on the front page  
+  This is a small one.
+  Currently CKAN can only show groups on the front page, although showing orgs has been done for
+  certain sites in extensions. Maybe we should add easily showing orgs on the front page to core.
+* Static pages  
+  This seems like a nice, easy feature to implement. A lot of sites seem to want custom static pages
+  which can be done in an extension but is a bit of a pain. Make it doable via the ckan-admin pages.
