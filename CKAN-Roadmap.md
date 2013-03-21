@@ -1,0 +1,14 @@
+CKAN 2.1
+--------
+
+_We haven't yet discussed or decided what we want in 2.1 but here's a bunch of ideas that have been floating around, feel free to add to this:_
+
+* Frontend functional tests
+* API functional tests (we have some but they seem to leave a lot to be desired)
+* Remaining documentation tasks
+* Fix issues with dynamic config changing and plugin loading, make CKAN testable
+* Sort out IGroupForm & IOrganizationForm in the same way we have done with IDatasetForm
+* Sort out the user profile and user dashboard confusion
+* Sort out the activity streams vs history confusion
+* Sort out the filestore vs datastore confusion
+* Deployment automation (ckanbuild, ansible)
