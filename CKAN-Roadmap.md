@@ -8,8 +8,11 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
   and then write them. There are a couple of gists about this: <https://gist.github.com/tobes/5055723>, 
   <https://gist.github.com/tobes/5081840>
 * API functional tests  
-  We have some but they seem to leave a lot to be desired. These probably need rewriting along the same lines
-  as the frontend ones
+  We have some but they seem to leave a lot to be desired, there are API functions that 500, break things,
+  return wrong errors, etc and yet all the tests are passing. These tests probably need rewriting along the
+  same lines as the frontend ones
+  * Related: the API's behaviour is inconsistent and broken wrt partial updates. We need to decide and document
+    how partial updates are supposed to work and then fix the behaviour (and add tests)
 * Remaining documentation tasks  
   See the [docs label on github issues](https://github.com/okfn/ckan/issues?labels=docs&page=1&state=open)
 * Fix issues with dynamic config changing and plugin loading, make CKAN plugins and configurations easily
