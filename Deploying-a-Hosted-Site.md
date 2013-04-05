@@ -116,4 +116,4 @@ To enable the plugin in CKAN, add it to the `plugins` list in your `development.
 
     ckan.plugins = stats json_preview recline_preview datastore edo
 
-You should now be able to run CKAN (`paster serve development.ini`) with your extension enabled. The extension doesn't do anything yet, but CKAN should run without crashing.
+You should now be able to run CKAN (`paster serve development.ini`) with your plugin enabled. The extension doesn't do anything yet, but CKAN should run without crashing.
