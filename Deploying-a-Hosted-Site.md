@@ -105,3 +105,15 @@ An extension can register its own templates and public dirs, and then use these 
         ckanext-edo $ git commit -m "Add templates, public and fanstatic dirs"
         ckanext-edo $ git push
 
+
+## Enable the Plugin
+
+Now that we've created `EdoPlugin` and added it to `ckanext-edo`'s `setup.py` file, we can install the plugin in our virtualenv and use it in CKAN. To install the plugin run:
+
+    ckanext-edo $ python setup.py develop
+
+To enable the plugin in CKAN, add it to the `plugins` list in your `development.ini` file, eg:
+
+    ckan.plugins = stats json_preview recline_preview datastore edo
+
+You should now be able to run CKAN (`paster serve development.ini`) with your extension enabled. The extension doesn't do anything yet, but CKAN should run without crashing.
