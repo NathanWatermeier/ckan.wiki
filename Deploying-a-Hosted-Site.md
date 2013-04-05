@@ -56,3 +56,52 @@ Each site has a `ckanext-SITE` extension (where `SITE` is the ID of the site) in
         $ git commit -m "Initial commit"
 
 * Create a new public repo named `ckaneext-edo` in the OKFN organization on GitHub, and follow the instructions on GitHub to push the `ckanext-edo` repo on your machine to the new github repo.
+
+## Add Custom Templates and Public Dirs
+
+An extension can register its own templates and public dirs, and then use these to add new template and public files or to override files in CKAN.
+
+* Create a file `ckanext-edo/ckanext/edo/plugin.py` with an `EdoPlugin` class that implements the `IConfigurer` interface and registers the extension's public and templates dirs:
+
+        import ckan.plugins as plugins
+        import ckan.plugins.toolkit as tk
+
+
+        class EdoPlugin(plugins.SingletonPlugin):
+            plugins.implements(plugins.IConfigurer)
+
+            def update_config(self, config):
+
+                # Add this plugin's templates dir to CKAN's extra_template_paths, so
+                # that CKAN will use this plugin's custom templates.
+                tk.add_template_directory(config, 'templates')
+
+                # Add this plugin's templates dir to CKAN's extra_template_paths, so
+                # that CKAN will use this plugin's custom templates.
+                tk.add_public_directory(config, 'public')
+
+                # Add this plugin's fanstatic dir.
+                tk.add_resource('fanstatic', 'ckanext-datagm')
+
+* Add `EdoPlugin` to the entry points in `ckanext-edo`'s `setup.py` file:
+
+        entry_points='''
+        [ckan.plugins]
+        edo=ckanext.edo.plugin:EdoPlugin
+        ''',
+
+* Create the `templates`, `public` and `fanstatic` dirs. Here we add empty `.gitignore` files to the dirs to allow the empty dirs to be committed to git:
+
+        ckanext-edo $ mkdir ckanext/edo/templates
+        ckanext-edo $ touch ckanext/edo/templates/.gitignore
+        ckanext-edo $ mkdir ckanext/edo/public
+        ckanext-edo $ touch ckanext/edo/public/.gitignore
+        ckanext-edo $ mkdir ckanext/edo/fanstatic
+        ckanext-edo $ touch ckanext/edo/fanstatic/.gitignore
+
+* Commit everything to git and push it to githiub:
+
+        ckanext-edo $ git add .
+        ckanext-edo $ git commit -m "Add templates, public and fanstatic dirs"
+        ckanext-edo $ git push
+
