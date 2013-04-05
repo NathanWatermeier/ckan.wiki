@@ -36,24 +36,23 @@ Each site has a `ckanext-SITE` extension (where `SITE` is the ID of the site) in
 
   See CKAN's [writing extensions docs](http://docs.ckan.org/en/latest/writing-extensions.html).
 
-* `cd` into the extension's root dir (eg. `ckanext-edo`), initialise a git repo in this dir, and add and commit 
-  everything.
+* `cd` into the extension's root dir (eg. `ckanext-edo`) and initialise a git repo in this dir:
 
         $ cd /path/to/ckanext-edo
         $ git init
 
   Use a `.gitignore` file in the extension's root dir to avoid committing certain unwanted files: 
 
-      *.pyc
-      *~
-      *.swp
-      *.swo
-      .DS_Store
-      ckanext_edo.egg-info/*
+        *.pyc
+        *~
+        *.swp
+        *.swo
+        .DS_Store
+        ckanext_edo.egg-info/*
 
   Now commit the gitignore file and all unignored files:
 
-      $ git add .
-      $ git commit -m "Initial commit"
+        $ git add .
+        $ git commit -m "Initial commit"
 
 * Create a new public repo named `ckaneext-edo` in the OKFN organization on GitHub, and follow the instructions on GitHub to push the `ckanext-edo` repo on your machine to the new github repo.
