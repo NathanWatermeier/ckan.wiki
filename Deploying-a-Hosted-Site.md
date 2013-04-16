@@ -48,7 +48,7 @@ Each site has a `ckanext-SITE` extension (where `SITE` is the ID of the site) in
         *.swp
         *.swo
         .DS_Store
-        ckanext_edo.egg-info/*
+        *.egg-info/*
 
   Now commit the gitignore file and all unignored files:
 
