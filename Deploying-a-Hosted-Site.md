@@ -117,3 +117,37 @@ To enable the plugin in CKAN, add it to the `plugins` list in your `development.
     ckan.plugins = stats json_preview recline_preview datastore edo
 
 You should now be able to run CKAN (`paster serve development.ini`) with your plugin enabled. The extension doesn't do anything yet, but CKAN should run without crashing.
+
+## Deploying the Site
+
+The normal process to have one webserver which runs Apache and Nginx, and a dbserver which runs Solr and PostgreSQL.  The following process is expected to be run after the bootstrap process which should install all the necessary packages.
+
+### Setting up the webserver
+
+Deployments are owned by the `okfn` user on the server. If you're logged in as a different user, switch to `okfn` user with
+
+    sudo su okfn
+
+Create the directories for the code, configuration, and the filestore.
+
+    sudo mkdir -p /etc/ckan/edo
+    sudo mkdir -p /usr/lib/ckan/edo
+    sudo mkdir -p /var/lib/ckan/edo
+    sudo chown okfn /etc/ckan/edo
+    sudo chown okfn /usr/lib/ckan/edo
+    sudo chown www-data /var/lib/ckan/edo
+
+Setup a virtualenv in /usr/lib/ckan/edo
+
+    virtualenv .
+
+Install ckan and switch to the correct branch
+
+    pip install -e git://github.com/okfn/ckan.git#egg=ckan
+    cd src/ckan
+    git branch release-v2.0
+
+Install the ckan-edo  extension (and other extensions that need to be installed).
+
+    pip install -e git://github.com/okfn/ckanext-edo.git#egg=ckanext_edo
+
