@@ -81,6 +81,20 @@ history view to get back the previous version of their data.
 
 We need to prevent the data in the datastore and filestore from ever diverging if there are simultaneous edits. When a user creates a new resource by uploadiing a file, don't activate the datastore until after the file has finished uploading and all the data from the file has been successfully pushed into the datastore. When a user updates an existing resource by uploading a new copy of the file, as soon as they accept the "this will overwrite data in CKAN" warning and start uploading the file the datastore's editing functions should be temporarily disabled, and not enabled again until the file has finished uploading and all the data from the file has been successfully pushed into the datastore. What do we do when a file upload successfully, but pulling the data from the file into the datastore fails? In this case it seems to me that we should disable the datastore (both read and write) for that resource and show an error.
 
+## Possible interface for creating a new resource
+
+The new resource page could contain two possible ways create a resource. The original file that bay have been uploaded or imported will not be accessible from CKAN and is not needed any more.
+
+In the first case the file will be stored in CKAN and not anywhere else. In the second case the file will not be stored in CKAN and the DataStore is only used for previews. 
+
+Hierarchy for the resources
+
+* Import into CKAN
+  * Upload File
+  * Link to file to be imported into the DataStore
+* External resource
+  * Link to API
+  * Link to file
 
 ## Decisions
 
