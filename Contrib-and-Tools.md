@@ -19,9 +19,6 @@ This extension allows data of Google Refine projects to be uploaded to CKAN Stor
 ## [Embeddable Dataset Count Widget](http://okfnlabs.org/ckanjs/widgets/count/)
 Simple group count widget in pure javascript for embedding in other websites.
 
-## Embeddable Dataset Listing Widget
-http://okfnlabs.org/ckanjs/widgets/search/
-
 ## [SPARQL Endpoint Status Checker](http://labs.mondeca.com/sparqlEndpointsStatus/index.html)
 Status of SPARQL endpoints in [the DataHub](http://thedatahub.org/).
 
