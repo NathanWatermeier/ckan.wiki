@@ -65,7 +65,7 @@ Install Python and other dependencies:
  sudo -u postgres createuser -S -D -R -P ckanuser
  pass
  pass
- sudo -u postgres createdb -O ckanuser ckantest -E utf-8
+ sudo -u postgres createdb -O ckanuser ckan_dev -E utf-8
 
 === Launch CKAN ===
 
