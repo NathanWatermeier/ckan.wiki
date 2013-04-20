@@ -140,13 +140,13 @@ Add these lines:
  CustomLog /var/log/apache2/[yoursite.com].custom.log combined
 
 Make directories:
- cd /home/ubuntu/public_html/[yoursite.com]/pyenv/src/ckan/
+ cd ~/public_html/[yoursite.com]/pyenv/src/ckan/
  mkdir data sstore
  chmod g+w -R data sstore
  sudo chgrp -R www-data data sstore
 
 Update development.ini to use the right log files:
- sudo nano development.ini
+ sudo nano ~/public_html/[yoursite.com]/development.ini
 
 Change
  args = ("ckan.log", "a", 20000000, 9)
