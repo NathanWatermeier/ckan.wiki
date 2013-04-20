@@ -105,7 +105,7 @@ Update the following lines:
  paster --plugin=ckan db init
 
 === Create wsgi file ===
- cd /home/ubuntu/public_html/[yoursite.com]/pyenv/bin
+ cd ~/public_html/[yoursite.com]/pyenv/bin
  sudo nano mothership.py
 
 Put this in the file:
