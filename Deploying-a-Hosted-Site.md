@@ -137,9 +137,10 @@ Create the directories for the code, configuration, and the filestore.
     sudo chown okfn /usr/lib/ckan/edo
     sudo chown www-data /var/lib/ckan/edo
 
-Setup a virtualenv in /usr/lib/ckan/edo
+Setup a virtualenv in /usr/lib/ckan/edo and activate it
 
     virtualenv .
+    source bin/activate
 
 Install ckan and switch to the correct branch
 
@@ -150,4 +151,12 @@ Install ckan and switch to the correct branch
 Install the ckan-edo  extension (and other extensions that need to be installed).
 
     pip install -e git://github.com/okfn/ckanext-edo.git#egg=ckanext_edo
+
+Create a configuration file with 
+
+    paster make-config ckan /etc/ckan/edo/production.ini
+
+Edit the config file appropriately. Will need to come back to this once the database is set up.
+
+Create an apache.wsgi using `https://github.com/okfn/ckanbuild/blob/master/etc/ckan/apache.wsgi` as a template. Correct `activate_this` to `os.path.join('/usr/lib/ckan/edo/bin/activate_this.py')`
 
