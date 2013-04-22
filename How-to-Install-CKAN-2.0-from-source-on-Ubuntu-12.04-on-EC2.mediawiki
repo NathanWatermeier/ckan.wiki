@@ -146,7 +146,7 @@ Make directories:
  sudo chgrp -R www-data data sstore
 
 Update development.ini to use the right log files:
- sudo nano ~/public_html/[yoursite.com]/development.ini
+ sudo nano ~/public_html/[yoursite.com]/pyenv/src/ckan/development.ini
 
 Change
  args = ("ckan.log", "a", 20000000, 9)
