@@ -102,6 +102,7 @@ Update the following lines:
 
 === Load CKAN Database ===
  . pyenv/bin/activate
+ cd ~/public_html/[yoursite.com]/pyenv/src/ckan/
  paster --plugin=ckan db init
 
 === Create wsgi file ===
