@@ -158,5 +158,22 @@ Create a configuration file with
 
 Edit the config file appropriately. Will need to come back to this once the database is set up.
 
-Create an apache.wsgi using `https://github.com/okfn/ckanbuild/blob/master/etc/ckan/apache.wsgi` as a template. Correct `activate_this` to `os.path.join('/usr/lib/ckan/edo/bin/activate_this.py')`
+Create  /etc/ckan/edo/apache.wsgi using `https://github.com/okfn/ckanbuild/blob/master/etc/ckan/apache.wsgi` as a template. Correct `activate_this` to `os.path.join('/usr/lib/ckan/edo/bin/activate_this.py')`
+
+### Setting up the dbserver
+
+The right packages should be installed on the machine already as part of the ansible process.
+
+Clone ckanbuild
+
+    git clone https://github.com/okfn/ckanbuild.git
+
+Create the database. A password will be prompted, use that to set the password of the edo user.
+
+     cd ckanbuild/bin
+     ./dbserver.sh createdb edo
+
+Edit the configuration on the webserver to add access to the postgresql db just created.
+
+### Setting up the DataStore
 
