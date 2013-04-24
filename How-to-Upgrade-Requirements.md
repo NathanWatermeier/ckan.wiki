@@ -1,3 +1,5 @@
+**Work in progress**
+
 ## Install the doc dependencies:
 
 `pip install -e .[docs]`
