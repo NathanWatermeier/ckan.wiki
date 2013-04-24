@@ -24,7 +24,7 @@ The requirements for the documentation have to be in a separate file so that rea
 
 3. Then install the required packages form the `setup.py` file with `pip install -e .`.
 
-4. In order to check, whether there is a newer version, you can run `pip-review --interactive`. For more information, see http://nvie.com/posts/pin-your-packages/.
+4. **OPTIONAL:** In order to check, whether there is a newer version, you can install `pip-tools` run `pip-review --interactive`. For more information, see http://nvie.com/posts/pin-your-packages/.
 
 5. Once all the dependencies are installed, run CKAN and make sure that everything works as expected.
 
