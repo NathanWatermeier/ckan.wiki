@@ -10,7 +10,11 @@ In the CKAN root directory, run `pip install -r requirements.txt`.
 
 ## Developers
 
-First, install the requirements as you would do for a production environment. There are some additional requirements for testing and building the docs which can be installed with `pip install -e .[dev]`.
+First, install the requirements as you would do for a production environment. There are some additional requirements for testing and building the docs which can be installed with `pip install -e .[dev]` and `pip install -r docs-requirements.txt`.
+
+## Docs
+
+The requirements for the documentation have to be in a separate file so that readthedocs can install them. The requirements are in `docs-requirements.txt`.
 
 # Update requirements
 
