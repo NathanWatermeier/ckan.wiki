@@ -4,10 +4,10 @@ Shows the current branch and commit of an source install CKAN instance.  For dev
 [ckanext-stats](https://github.com/okfn/ckanext-stats)
 Statistics (and visuals) about the datasets in a CKAN instance.
 
-[ckanext-apps](https://github.com/okfn/ckanext-apps]
+[ckanext-apps](https://github.com/okfn/ckanext-apps)
 Apps and ideas catalogue extension for CKAN.
 
-[ckanext-disqus](https://github.com/okfn/ckanext-disqus]
+[ckanext-disqus](https://github.com/okfn/ckanext-disqus)
 Allows users to comment on dataset pages with Disqus.
 
 [ckanext-follower](https://github.com/okfn/ckanext-follower)
