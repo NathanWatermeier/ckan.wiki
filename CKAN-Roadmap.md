@@ -41,3 +41,4 @@ _We haven't yet discussed or decided what we want in 2.1 but here's a bunch of i
   This seems like a nice, easy feature to implement. A lot of sites seem to want custom static pages
   which can be done in an extension (eg. [ckanext-sa](https://github.com/okfn/ckanext-sa)),
   but is a bit of a pain. Make it doable via the web interface, ckan-admin pages.
+* Various i18n improvements: Use Transifex properly, improve check_po_files.py, i18n best practices docs for developers and translators (see Stefan's email to ckan-dev) (there's a couple of github issues about this)
