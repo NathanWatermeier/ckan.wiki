@@ -61,7 +61,7 @@ path in the site's virtualenv, e.g.:
     activate_this = os.path.join('/usr/lib/ckan/pdeu_staging/bin/activate_this.py')
 
 In production.ini, set `ckan.site_id`, `ofs.storage_dir`, `sqlalchemy.url`,
-`ckan.datastore.write_url`, `ckan.datastore.read_url`, `CKAN.site_title` and
+`ckan.datastore.write_url`, `ckan.datastore.read_url`, `ckan.site_title` and
 `ckan.site_url`.
 
 
