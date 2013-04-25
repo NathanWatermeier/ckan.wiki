@@ -25,3 +25,7 @@ A list of tools and libraries for the CKAN API:
 
 - [Google Refine CKAN Extension](http://ckan.org/2011/07/05/google-refine-extension-for-ckan/): Google 
   Refine client which allows you to get and push data to and from a CKAN instance using Google Refine.
+
+- [ckanapi](https://github.com/open-data/ckanapi): simple wrapper around the CKAN action API.
+  Raises exceptions on errors and works locally (from a plugin) or remote in a very similar way.
+  Also supports use with paste.fixture.TestApp for simpler tests.
