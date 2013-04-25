@@ -30,3 +30,7 @@ Consolidated handling of RDF export and import for CKAN.
 
 [ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
 A plugin / WSGI middleware for combining CKAN with a Wordpress site.
+
+[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
+CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew)
+for improved accessibility and mobile-friendliness.
