@@ -34,3 +34,21 @@ A plugin / WSGI middleware for combining CKAN with a Wordpress site.
 [ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
 CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew)
 for improved accessibility and mobile-friendliness.
+
+## Non-OKFN extensions
+
+### data.gov.uk 
+
+[ckanext-datapreview](https://github.com/datagovuk/ckanext-datapreview)
+A tabular data previewer that runs as part of CKAN and uses local archived data where it is available.
+
+[ckanext-dgu](https://github.com/datagovuk/ckanext-dgu)
+The core data.gov.uk extension for theme and modifications of package schema etc.
+
+[ckanext-ga-report](https://github.com/datagovuk/ckanext-ga-report)
+A graphical view of the collected google-analytics data as shown at [data.gov.uk site usage](http://data.gov.uk/data/site-usage)
+
+[ckanext-issue](https://github.com/datagovuk/ckanext-issues)
+A modification of the original OKFN ckanext-issues that allows reporting of data issues against resources and datasets.
+
+
