@@ -18,5 +18,8 @@ Consolidated handling of RDF export and import for CKAN.
 [ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
 A plugin / WSGI middleware for combining CKAN with a Wordpress site.
 
+[ckanext-harvest](https://github.com/okfn/ckanext-harvest)
+Allows to import metadata from other CKAN instances and provides a framework for building other harvesters.
+
 [ckanext-spatial](https://github.com/okfn/ckanext-spatial)
 Adds geospatial capabilities to CKAN datasets, including a spatial search API.
