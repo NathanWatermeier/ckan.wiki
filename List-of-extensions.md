@@ -1,5 +1,8 @@
 **This is a list of External Ckan Extensions**
 
+## Supported Extensions
+These extensions are currently supported by the CKAN developers
+
 [ckanext-repo](https://github.com/okfn/ckanext-repo)
 Shows the current branch and commit of an source install CKAN instance.  For developers only.
 
@@ -12,14 +15,18 @@ Integrates Google Analytics data into CKAN. Gives download stats on dataset page
 [ckanext-qa](https://github.com/okfn/ckanext-qa)
 Provides link checker, 5 stars of openness and other Quality Assurance features.
 
-[ckanext-rdf](https://github.com/okfn/ckanext-rdf)
-Consolidated handling of RDF export and import for CKAN.
-
-[ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
-A plugin / WSGI middleware for combining CKAN with a Wordpress site.
-
 [ckanext-harvest](https://github.com/okfn/ckanext-harvest)
 Allows to import metadata from other CKAN instances and provides a framework for building other harvesters.
 
 [ckanext-spatial](https://github.com/okfn/ckanext-spatial)
 Adds geospatial capabilities to CKAN datasets, including a spatial search API.
+
+## Unsupported Extensions
+These extensions are not supported by the CKAN developers
+
+
+[ckanext-rdf](https://github.com/okfn/ckanext-rdf)
+Consolidated handling of RDF export and import for CKAN.
+
+[ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
+A plugin / WSGI middleware for combining CKAN with a Wordpress site.
