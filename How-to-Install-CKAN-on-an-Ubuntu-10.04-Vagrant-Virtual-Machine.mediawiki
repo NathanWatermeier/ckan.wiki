@@ -54,4 +54,4 @@ Then disconnect from your virtual machine (ctrl-d) and connect to it again (<cod
 
 5. Follow the [http://docs.ckan.org//en/latest/install-from-source.html Ubuntu 10.04 Source Install Instructions] in your virtual box.
 
-6. If you're running CKAN in your virtual machine and you want to visit the CKAN web interface using the web browser on your host machine, then you'll have to setup port forwarding. Follow the [http://vagrantup.com/docs/getting-started/ports.html port forwarding instructions on the Vagrant website].
+6. If you're running CKAN in your virtual machine and you want to visit the CKAN web interface using the web browser on your host machine, then you'll have to setup port forwarding. Follow the [http://docs.vagrantup.com/v2/networking/forwarded_ports.html port forwarding instructions on the Vagrant website].
