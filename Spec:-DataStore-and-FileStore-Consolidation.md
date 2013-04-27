@@ -155,7 +155,7 @@ The API for the service will roughly look like this:
 
 ```json
 {
-    "apikey": "my-secret-key",
+    "api_key": "my-secret-key",
     "job_type": "push_to_datastore",
     "metadata": {
         "ckan_url": "http://www.ckan.org/",
