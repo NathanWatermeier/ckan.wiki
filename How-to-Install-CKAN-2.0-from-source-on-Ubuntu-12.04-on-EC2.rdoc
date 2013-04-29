@@ -1,5 +1,5 @@
-== Setup EC2 ==
-=== Create Your Instance ===
+== Setup EC2
+=== Create Your Instance
 
 * Note: To use the default Amazon EC2 Public DNS, replace "[yoursite.com]" with anything you like.
 
@@ -9,7 +9,7 @@ Create a new security group with 0.0.0.0 permissions on ports 22, 80, and 5000.
 
 Download the resulting key.pem file to your local machine.
 
-=== Connect to Your Instance ===
+=== Connect to Your Instance
 
  cd /directory/with/your.pem
  chmod 0600 "your.pem"
@@ -23,8 +23,8 @@ SSH to your instance
 If you don't want to add your key, use the following to connect to your instance:
  ssh -i your.pem ubuntu@XX-XXX-XXX-XXXX.compute-1.amazonaws.com
 
-== Setup Apache ==
-=== Install Apache ===
+== Setup Apache
+=== Install Apache
 Once SSHed into your instance:
  sudo aptitude update
  sudo aptitude install apache2 libapache2-mod-wsgi
@@ -38,7 +38,7 @@ Include the following line in this servername.conf file:
 Restart Apache
  sudo service apache2 restart
 
-=== Create website folder ===
+=== Create website folder
 Create a folder for your CKAN website:
 
  cd ~
@@ -47,7 +47,7 @@ Create a folder for your CKAN website:
  sudo chmod -R a+rX ~/public_html
  sudo chmod a+rx ~
 
-=== Install CKAN and Dependencies ===
+=== Install CKAN and Dependencies
 Install Python and other dependencies:
 
  sudo apt-get install python-dev postgresql libpq-dev python-pip python-virtualenv git-core solr-jetty openjdk-6-jdk python-pastescript
@@ -60,19 +60,19 @@ Install Python and other dependencies:
  deactivate
  . pyenv/bin/activate
 
-=== Create CKAN Users ===
+=== Create CKAN Users
 
  sudo -u postgres createuser -S -D -R -P ckanuser
  pass
  pass
  sudo -u postgres createdb -O ckanuser ckan_dev -E utf-8
 
-=== Launch CKAN ===
+=== Launch CKAN
 
  cd pyenv/src/ckan
  paster make-config ckan development.ini
 
-=== Configure CKAN ===
+=== Configure CKAN
 
  sudo nano development.ini
 
@@ -85,7 +85,7 @@ Update the following lines:
 Exit the pyenv environment
  deactivate
 
-=== Configure Jetty ===
+=== Configure Jetty
  sudo nano /etc/default/jetty
 
 Update the following lines:
@@ -100,12 +100,12 @@ Update the following lines:
  sudo /etc/init.d/jetty stop
  sudo /etc/init.d/jetty start
 
-=== Load CKAN Database ===
+=== Load CKAN Database
  . pyenv/bin/activate
  cd ~/public_html/[yoursite.com]/pyenv/src/ckan/
  paster --plugin=ckan db init
 
-=== Create wsgi file ===
+=== Create wsgi file
  cd ~/public_html/[yoursite.com]/pyenv/bin
  sudo nano mothership.py
 
@@ -123,7 +123,7 @@ Put this in the file:
  fileConfig(config_filepath)
  application = loadapp('config:%s' % config_filepath)
 
-=== Enable Site in Apache ===
+=== Enable Site in Apache
 
  cd /etc/apache2/sites-available
 
@@ -158,7 +158,7 @@ Actually make these directories:
  sudo mkdir -p /var/log/ckan/[yoursite.com]
  sudo chown www-data /var/log/ckan/[yoursite.com]
 
-== Launch! ==
+== Launch!
 
 Enable your custom domain (do NOT do this if you are using the default DNS):
  sudo a2ensite [yoursite.com]
@@ -166,7 +166,7 @@ Enable your custom domain (do NOT do this if you are using the default DNS):
 Restart Apache:
  sudo /etc/init.d/apache2 restart
 
-== Add An Admin ==
+== Add An Admin
  sudo -s
  cd ~/public_html/[yoursite.com]
  . pyenv/bin/activate
