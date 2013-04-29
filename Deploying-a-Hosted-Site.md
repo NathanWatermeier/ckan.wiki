@@ -152,6 +152,10 @@ Install the ckan-edo  extension (and other extensions that need to be installed)
 
     pip install -e git://github.com/okfn/ckanext-edo.git#egg=ckanext_edo
 
+Install CKAN's dependencies into the virtualenv:
+
+    pip install -r /usr/lib/ckan/edo/src/ckan/pip-requirements.txt
+
 Create a configuration file with 
 
     paster make-config ckan /etc/ckan/edo/production.ini
