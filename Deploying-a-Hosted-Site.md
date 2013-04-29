@@ -139,7 +139,7 @@ Create the directories for the code, configuration, and the filestore.
 
 Setup a virtualenv in /usr/lib/ckan/edo and activate it
 
-    virtualenv /usr/lib/ckan/edo
+    virtualenv --no-site-packages /usr/lib/ckan/edo
     source /usr/lib/ckan/edo/bin/activate
 
 Install ckan and switch to the correct branch
