@@ -170,5 +170,6 @@ Restart Apache:
  sudo -s
  cd ~/public_html/[yoursite.com]
  . pyenv/bin/activate
+ cd pyenv/src/ckan
  paster user add admin email=admin@example.com
  paster sysadmin add admin 
