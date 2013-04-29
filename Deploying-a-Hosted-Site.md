@@ -145,7 +145,7 @@ Setup a virtualenv in /usr/lib/ckan/edo and activate it
 Install ckan and switch to the correct branch
 
     pip install -e git://github.com/okfn/ckan.git#egg=ckan
-    cd src/ckan
+    cd /usr/lib/ckan/edo/src/ckan
     git branch release-v2.0
 
 Install the ckan-edo  extension (and other extensions that need to be installed).
