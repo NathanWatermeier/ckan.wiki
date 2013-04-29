@@ -165,3 +165,10 @@ Enable your custom domain (do NOT do this if you are using the default DNS):
 
 Restart Apache:
  sudo /etc/init.d/apache2 restart
+
+== Add An Admin ==
+ sudo -s
+ cd ~/public_html/[yoursite.com]
+ . pyenv/bin/activate
+ paster user add admin email=admin@example.com
+ paster sysadmin add admin 
