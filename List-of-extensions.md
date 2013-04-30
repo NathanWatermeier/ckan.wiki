@@ -31,10 +31,6 @@ Consolidated handling of RDF export and import for CKAN.
 [ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
 A plugin / WSGI middleware for combining CKAN with a Wordpress site.
 
-[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
-CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew)
-for improved accessibility and mobile-friendliness.
-
 ## Non-OKFN extensions
 
 ### data.gov.uk 
@@ -51,4 +47,14 @@ A graphical view of the collected google-analytics data as shown at [data.gov.uk
 [ckanext-issue](https://github.com/datagovuk/ckanext-issues)
 A modification of the original OKFN ckanext-issues that allows reporting of data issues against resources and datasets.
 
+### data.gc.ca
 
+[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
+CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew)
+for improved accessibility and mobile-friendliness.
+
+[ckanext-datatable](https://github.com/open-data/ckanext-datatable)
+An implementation of CKAN's IResourcePreview interface that uses the WET datatables
+
+[ckanext-canada](https://github.com/open-data/ckanext-canada)
+Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada
