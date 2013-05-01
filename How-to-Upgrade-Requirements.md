@@ -14,7 +14,7 @@ First, install the requirements as you would do for a production environment. Th
 
 # Upgrading requirements
 
-Inside a virtualenv with only CKAN dependencies, do:
+Inside a virtualenv with only CKAN dependencies (created using `mkvirtualenv --no-site-packages --distribute venv`), do:
 
 1. Run `pip-review --interactive` and choose which dependencies you'd like to upgrade (only one at a time);
 
