@@ -1,5 +1,29 @@
 This paragraph seems to be necessary to make the heading below display
 
+# Contents
+
+* [**Introduction**](https://github.com/okfn/ckan/wiki/User-guide#introduction)
+* [What is CKAN?](https://github.com/okfn/ckan/wiki/User-guide#what-is-ckan)
+* [Datasets and resources](https://github.com/okfn/ckan/wiki/User-guide#datasets-and-resources)
+* [Users, Organizations and authorisation](https://github.com/okfn/ckan/wiki/User-guide#users-organizations-and-authorisation)
+* [Important note](https://github.com/okfn/ckan/wiki/User-guide#important-note)
+* [**Using CKAN**](https://github.com/okfn/ckan/wiki/User-guide#using-ckan)
+* [Registering and logging in](https://github.com/okfn/ckan/wiki/User-guide#registering-and-logging-in)
+* [Features for publishers](https://github.com/okfn/ckan/wiki/User-guide#features-for-publishers)
+* [*Adding a new dataset*](https://github.com/okfn/ckan/wiki/User-guide#adding-a-new-dataset)
+* [*Editing a dataset*](https://github.com/okfn/ckan/wiki/User-guide#editing-a-dataset)
+* [*Adding, deleting and editing resources*](https://github.com/okfn/ckan/wiki/User-guide#adding-deleting-and-editing-resources)
+* [*Deleting a dataset*](https://github.com/okfn/ckan/wiki/User-guide#deleting-a-dataset)
+* [*Creating an Organization*](https://github.com/okfn/ckan/wiki/User-guide#creating-an-organization)
+* [*Managing an Organization*](https://github.com/okfn/ckan/wiki/User-guide#managing-an-organization)
+* [Finding data](https://github.com/okfn/ckan/wiki/User-guide#finding-data)
+* [*Searching the site*](https://github.com/okfn/ckan/wiki/User-guide#searching-the-site)
+* [*Searching within an Organization*](https://github.com/okfn/ckan/wiki/User-guide#searching-within-an-organization)
+* [*Exploring datasets*](https://github.com/okfn/ckan/wiki/User-guide#exploring-datasets)
+* [Personalisation](https://github.com/okfn/ckan/wiki/User-guide#personalisation)
+* [*Managing your news feed*](https://github.com/okfn/ckan/wiki/User-guide#managing-your-news-feed)
+* [*Managing your user profile*](https://github.com/okfn/ckan/wiki/User-guide#managing-your-user-profile)
+
 #INTRODUCTION
 
 ## What is CKAN?
