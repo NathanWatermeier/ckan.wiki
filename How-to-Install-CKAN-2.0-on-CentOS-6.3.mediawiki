@@ -78,8 +78,8 @@ Install an isolated Python environment, called <code>pyenv</code>, to host CKAN 
  $ virtualenv pyenv
 Activate the newly installed Python environment.
  $ . pyenv/bin/activate
-Download and install the latest version of CKAN.
- (pyenv)$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git#egg=ckan
+Download and install version 2.0 of CKAN.
+ (pyenv)$ pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.0#egg=ckan
 Download and install the necessary Python modules to run CKAN into the isolated Python environment.
  (pyenv)$ pip install --ignore-installed -r pyenv/src/ckan/pip-requirements.txt
 Deactivate and then activate the isolated Python environment to start using the added modules.
@@ -92,10 +92,10 @@ Change to the <code>pyenv/src/ckan</code> directory and create an initial config
 Edit the newly created <code>development.ini</code> file, changing the following lines as indicated.
  host = [DNS]
  sqlalchemy.url = postgresql://ckanuser:pass@localhost/ckantest
- ckan.site_url: [DNS]
- ckan.site_id: [DNS]
+ ckan.site_url = [DNS]
+ ckan.site_id = [DNS]
  ckan.plugins = stats synchronous_search
- solr_url = http://127.0.0.1:8080/solr/ckan-schema-1.4
+ solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
 Exit from running as the <code>ckan</code> user.
  $ exit
 == Install Apache SOLR ==
@@ -120,7 +120,7 @@ Create a symbolic link between the configurations in <code>/etc</code> and <code
 === Add CKAN Schema to Apache SOLR ===
 Remove the provided schema from the two configured cores and link the schema files in the CKAN source.
  rm -f /etc/solr/core0/conf/schema.xml
- ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-1.3.xml /etc/solr/core0/conf/schema.xml
+ ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-2.0.xml /etc/solr/core0/conf/schema.xml
  rm -f /etc/solr/core1/conf/schema.xml
  ln -s /usr/local/[DNS]/pyenv/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
 == Configure Tomcat 6 ==
@@ -132,7 +132,7 @@ Create a new file, called <code>/etc/tomcat6/Catalina/localhost/solr.xml</code>,
 Create a new file, called <code>/usr/share/solr/solr.xml</code>, with the following contents:
  <solr persistent="true" sharedLib="lib">
      <cores adminPath="/admin/cores">
-         <core name="ckan-schema-1.3" instanceDir="core0">
+         <core name="ckan-schema-2.0" instanceDir="core0">
              <property name="dataDir" value="/var/lib/solr/data/core0" />
          </core>
          <core name="ckan-schema-1.4" instanceDir="core1">
