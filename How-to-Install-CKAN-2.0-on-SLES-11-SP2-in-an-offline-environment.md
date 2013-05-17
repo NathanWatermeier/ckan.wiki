@@ -48,3 +48,28 @@ Now you can download the dependency list, create a testing environment and then 
     pip install --download packages -r all-pip-requirements.txt
 
 You have to make sure that the all-pip-requirements.txt file does not contain editable resources (startin with -e).
+
+Zip the `packages` directory and move it, the `virtualenv-1.9.1.tar.gz` and the [CKAN 2.0 release](https://github.com/okfn/ckan/archive/ckan-2.0.zip) to your offline target machine.
+
+Extract the virtualenv and setup a new virtual environment
+
+    tar -xvf virtualenv-1.9.1.tar.gz
+    python virtualenv.py --no-site-packages --distribute ckanenv
+    source ckanenv/bin/activate
+
+Extract ckan-2.0.zip to a `ckan` directory and extract the packages zip file to a `packages` directory.
+Then again apply a small change to the dependency file of CKAN to make if offline installable.
+
+    sed "s_-e git+https://github.com/okfn/vdm.git@vdm-0.11#egg=vdm_vdm==0.11_" ckan/pip-requirements.txt > requirements.txt
+
+Then install the dependencies of the requirements file while pointing to the packages directory:
+
+    pip install -r requirements.txt --no-index --find-links=packages
+
+Go to the ckan directory and execute
+
+    python setup.py develop
+
+Now your virtualenv is containing a complete CKAN installation with dependencies.
+
+You can continue with the [usual installation steps](http://docs.ckan.org/en/ckan-2.0/install-from-source.html#create-a-ckan-config-file).
