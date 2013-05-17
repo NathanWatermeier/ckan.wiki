@@ -1,10 +1,10 @@
 This guide will explain how to install CKAN on SLES 11 SP2. Additional challenge: no internet access.
 
-== Deployment goal ==
+## Deployment goal
 
 Apache will serve CKAN via WSGI. CKAN will run with Python 2.6 and connect to a PostgreSQL Server 9.1. A Tomcat 6 server will host a Solr 3.6 for search. The installation of PostgreSQL server will not be covered by this document.
 
-== Required packages SLES 11 SP2 ==
+## Required packages SLES 11 SP2
 
 Install the following packages from the standard SLES repository:
 `apache`, `tomcat6`, `python`, `libpq5`, `gcc`.
@@ -15,7 +15,7 @@ Install the following packages from the standard SLES repository:
 Additionally we need the `mod_wsgi` module for Apache. This is not available from the SLES repositories. [Download and install the RPM from the SuSE RPM index.](software.opensuse.org/search?lang=en&p=2&q=mod_wsgi)
 
 
-=== Create a database for CKAN ===
+## Create a database for CKAN
 Become the <code>postgres</code> user.
  su - postgres
 Create a PostgreSQL database user named <code>ckanuser</code> with a password of <code>pass</code>.
@@ -25,7 +25,7 @@ Create a PostgreSQL database named <code>ckantest</code> with <code>ckanuser</co
 Exit the <code>postgres</code> user environment.
  $ exit
 
-== Install CKAN ==
+## Install CKAN
 
 In order to install CKAN in an offline environment you will first need to collect all required packages on a machine with internet access.
 
