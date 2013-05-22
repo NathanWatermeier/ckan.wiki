@@ -1,3 +1,8 @@
+
+'''Warning''': this page is deprecated and has been superseded by this one:
+http://docs.ckan.org/en/latest/release-process.html
+
+
 == Where We Publish CKAN Releases ==
 
 We publish CKAN releases:
