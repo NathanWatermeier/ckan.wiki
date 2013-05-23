@@ -83,18 +83,29 @@ We need to prevent the data in the datastore and filestore from ever diverging i
 
 ## Possible interface for creating a new resource
 
-The new resource page could contain two possible ways create a resource. The original file that bay have been uploaded or imported will not be accessible from CKAN and is not needed any more.
+The new resource page could contain two possible ways create a resource. The original file that may have been uploaded or imported will not be accessible from CKAN and is not needed any more.
 
 In the first case the file will be stored in CKAN and not anywhere else. In the second case the file will not be stored in CKAN and the DataStore is only used for previews. 
 
-Hierarchy for the resources
+**Choice for uploader**
 
-* Import into CKAN
-  * Upload File
+* Store the data in the CKAN datastore
+  * Create an empty resource
+  * Upload file to be imported into the DataStore
   * Link to file to be imported into the DataStore
-* External resource
+* Store the data in the file
+  * Upload file
   * Link to API
   * Link to file
+
+
+**Alternative**
+
+Create a resource and enable the read/write capabilities later, which would delete the original file.
+
+**Another**
+
+Create a resource as a read-only resource. Enable the read-write mode through the API.
 
 ## Decisions
 
