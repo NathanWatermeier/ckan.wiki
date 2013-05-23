@@ -36,8 +36,7 @@ The only difference is that resources are in a *read-only* mode by default. The 
         V
     5. At this point, the user can upload a new version of                 10. User creates a *read-write* 
        the file and the data in the datastore will be replaced.                enabled resource through the
-       The datastore will also be replaced if the URL changes                  the API without a URL.
-       or a cron job triggered the datapusher.                                           |
+        |                                                                      the API without a URL.
         |                                                                                |
         V                                                                                |
     6. User chooses to enable the *data update API*/ *read-write mode*.     <-------------
@@ -66,6 +65,15 @@ is not available.
 
 At 5, maybe it would be nice to one day support versioning of uploaded files in
 the filestore, so that users can preview and download older versions of files.
+
+- The datapusher is triggered (and overwrites the data in the datastore) whenever
+* A resource is created
+* The URL of a resource is changed
+* A cron job triggered the datapusher
+* A user triggered the datapusher through paster
+* A user pressed the "reload data" button on a resource
+
+It should **not** be triggered for *read-write* enabled resources.
 
 At 6, maybe the user would have to explicitly click a button that says
 something like "Enable data editing for this resource" or maybe data editing is
