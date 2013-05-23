@@ -1,7 +1,5 @@
 Originally based on this Google doc: <https://docs.google.com/a/okfn.org/document/d/1cBW89bWtT2uMovasxHOHZ9hFcE0Gy612I9JjwPKTG5E/edit>
 
-Related pull requests: #628
-
 ## Problem
 
 The problems with the DataStore and FileStore in CKAN 2.0 include:
