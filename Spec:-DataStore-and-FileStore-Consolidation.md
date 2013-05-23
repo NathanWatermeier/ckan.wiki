@@ -16,10 +16,7 @@ The problems with the DataStore and FileStore in CKAN 2.0 include:
 ## Decision
 
 Note: this below is pretty much how CKAN currently behaves!
-The only differences are:
-
-1.  If user has edited a resource using the Data API, then the download button downloads the current version of the data (exported from the datastore as CSV) and a separate "download original file" button appears
-2.  If the user has edited a resource using the Data API and then tries to upload a new version of the resource file, they get a warning saying this will overwrite the data stored in CKAN.
+The only difference is that resources are in a *read-only* mode by default. The *read-write* mode has to be enabled explicitly.
 
 ...
 
