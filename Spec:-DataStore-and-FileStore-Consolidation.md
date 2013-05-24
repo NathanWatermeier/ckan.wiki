@@ -28,7 +28,7 @@ The only difference is that resources are in a *read-only* mode by default. The 
             |        ____________________________|                                    |
             |        |                                                                |
             V        V                                                                v
-    4. File goes into CKAN's DataStore.                                    9. Only link to file, don't import
+    4. File goes into CKAN's DataStore.                                    9. Only link to API, don't import
        Data preview and data query API (read-only) are enabled.               anything, disable preview. 
        "Download" button to download original file is shown.
        The datastore resource is *read-only*.
