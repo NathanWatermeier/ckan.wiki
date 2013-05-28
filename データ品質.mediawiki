@@ -1,6 +1,6 @@
 (翻訳中:higa4)
 
-**注意:** このページの以前のバージョンからのテキストは、現在 [http://wiki.ckan.org/Talk:Data_Quality discussion] ページに移動しています。
+'''注意:''' このページの以前のバージョンからのテキストは、現在 [http://wiki.ckan.org/Talk:Data_Quality discussion] ページに移動しています。
 
 
 CKAN におけるデータのためのデータ品質と品質保証 (QA) の手続きと情報(通常はリソースごとのカプセル化に従う)。
