@@ -165,7 +165,7 @@ The API for the service will roughly look like this:
 
 ### Datastore dump
 
-Get a full resource as csv. Will be available at `/datastore/dump/<resource_id>` soon. Pull request is at https://github.com/okfn/ckan/pull/628.
+Get a full resource as csv. Dumps are available at `/datastore/dump/<resource_id>`.
 
 ### Datastore extension
 
