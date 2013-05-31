@@ -87,7 +87,7 @@ you@host$ vagrant package --output centos62-32.box --base vagrant-centos62-32
 you@host$ vagrant box add centos62-32 centos62-32.box
 </pre>
 
-Be sure the machine named after `--base` is a machine listed displayed in your Virtual Box. If you are creating a new vagrant box from an existing vagrant box, the name may be something like `CentOS-6.4-x86_64-v20130309`
+Be sure the machine named after `--base` is a machine listed displayed in your Virtual Box. If you are creating a new vagrant box from an existing vagrant box, the name may be something like `<dirname>_1369964062`
 
 You should now have a centos62-32 base box in your vagrant boxes:
 
