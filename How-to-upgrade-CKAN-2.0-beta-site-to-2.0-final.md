@@ -4,15 +4,21 @@ you'll have files lying around from the paster-front-end-build command
 the final release version. This is what I've been doing (this will
 delete any modifications or untracked files you have in the ckan dir):
 
-```. /usr/lib/ckan/MY_SITE/bin/activate
+```
+. /usr/lib/ckan/MY_SITE/bin/activate
 cd /usr/lib/ckan/MY_SITE/src/ckan
 git clean -dfx
 git reset --hard
 git checkout release-v2.0
-git pull```
+git pull
+```
 
 (At this point also pull the latest commits from any extensions, either
 the master or release-v2.0 branch depending on the extension.)
 
-```python setup.py develop
-sudo service apache2 reload```
+```
+python setup.py develop
+sudo service apache2 reload
+```
+
+(Content written by https://github.com/seanh)
