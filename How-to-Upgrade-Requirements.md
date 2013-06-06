@@ -20,8 +20,8 @@ Inside a virtualenv with only CKAN dependencies (created using `mkvirtualenv --n
 
 2. Run the tests and check if everything works well;
 
-3. If everything went OK, run `pip-dump` to save the new dependencies' versions into our `*-requirements.txt` files;
+3. Run `pip-dump` to save the new dependencies' versions into our `*requirements.txt` files;
 
-4. Review the changes and make sure everything is OK. Sometimes `pip-dump` adds CKAN itself as a requirement;
+4. Review the changes and make sure everything is OK. Make sure you understand every dependency change;
 
 5. Double-check if a new version doesn't conflicts with whatever is in `setup.py`, and upgrade the versions there as well.
