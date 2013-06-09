@@ -8,4 +8,6 @@
 - remove the `position: absolute;` from the `#toolbarViewerLeft` and `#toolbarViewerRight`
     since it causes issues in webkit
 - upgrade the html, don't forget to keep the `data-module`
-- try to work out the remaining issues (Sorry, it's not that easy).
+- try to work out the remaining issues (Sorry, it's not that easy)
+
+Example commit: 850ffd72d4cc196c120b1b61f57611870f9c85f5
