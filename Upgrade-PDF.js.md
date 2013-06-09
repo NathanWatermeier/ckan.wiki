@@ -1,5 +1,5 @@
 - replace pdf.js file
-- remove the kDefaultURL from the viewer.js
+- remove the `DEFAULT_URL` from the viewer.js and all its usages
 - move all content from
     `document.addEventListener('DOMContentLoaded', function webViewerLoad(evt){...})`
     to the function `loadPdfJsView` in the viewer.js
