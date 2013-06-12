@@ -7,7 +7,8 @@ Install and activate the CentOS Continuous Release (CR) Repository
 
 Update and reboot your system
 
-    yum update shutdown -r now
+    yum update
+    shutdown -r now
 
 Install and activate the Extra Packages for Enterprise Linux (EPEL)
 Repository
