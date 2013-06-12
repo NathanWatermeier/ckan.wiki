@@ -243,7 +243,7 @@ You should still be in the python virtualenv for this step, if not, do the follo
 
 ## 9. Create a WSGI file
 
-Create your site’s WSGI script file /etc/ckan/default/apache.wsgi with the following contents:
+Create your site’s WSGI script file `/etc/ckan/default/apache.wsgi` with the following contents:
 
     import os
     activate_this = os.path.join('/usr/lib/ckan/default/bin/activate_this.py')
