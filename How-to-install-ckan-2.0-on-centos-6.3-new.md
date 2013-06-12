@@ -113,9 +113,7 @@ Create a new PostgreSQL database, called ckan_default, owned by the database use
 
     createdb -O ckan_default ckan_default -E utf-8
 
-Exit the `postgres` user environment.
-
-    exit
+Exit the `postgres` user environment with Ctrl + D or `exit`
 
 ## 4. Create a CKAN Configuration
 
