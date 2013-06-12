@@ -257,6 +257,8 @@ Create your site’s WSGI script file `/etc/ckan/default/apache.wsgi` with the f
 
 The modwsgi Apache module will redirect requests to your web server to this WSGI script file. The script file then handles those requests by directing them on to your CKAN instance (after first configuring the Python environment for CKAN to run in).
 
+Exit the ckan user with Ctrl + D or `exit`.
+
 ## 10. Create the Apache config file
 
 Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`, with the following contents:
