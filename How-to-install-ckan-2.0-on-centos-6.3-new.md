@@ -219,7 +219,7 @@ Switch back to running as the `ckan` user, activate the isolated Python environm
 
 Initialize the CKAN database.
 
-paster db init -c /etc/ckan/default/production.ini
+    paster db init -c /etc/ckan/default/production.ini
 
 You should see **Initialising DB: SUCCESS**.
 
