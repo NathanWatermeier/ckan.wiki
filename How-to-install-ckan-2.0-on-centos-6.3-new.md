@@ -125,7 +125,7 @@ Switch back to root user and create a directory to contain the site’s config f
 Switch to `ckan` user and create a CKAN config file:
 
     su -s /bin/bash - ckan
-    . /default/bin/activate
+    . default/bin/activate
     cd /usr/lib/ckan/default/src/ckan
     paster make-config ckan /etc/ckan/default/production.ini
 
