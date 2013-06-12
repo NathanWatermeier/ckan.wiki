@@ -284,8 +284,6 @@ Replace default.*ckanhosted.com* and *www.default.ckanhosted.com* with the domai
 
 This tells the Apache modwsgi module to redirect any requests to the web server to the WSGI script that you created above. Your WSGI script in turn directs the requests to your CKAN instance.
 
-Exit running as the `ckan` user and make the following directories and modify the permissions such that the `apache` user can write to them. 
-
 ## 11. Configure Apache
 
 Enable httpd to make network connections
