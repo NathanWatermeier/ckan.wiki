@@ -276,8 +276,8 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
 
         WSGIProcessGroup ckan_default
 
-        ErrorLog /var/log/apache2/ckan_default.error.log
-        CustomLog /var/log/apache2/ckan_default.custom.log combined
+        ErrorLog /var/log/httpd/ckan_default.error.log
+        CustomLog /var/log/httpd/ckan_default.custom.log combined
     </VirtualHost>
 
 Replace default.*ckanhosted.com* and *www.default.ckanhosted.com* with the domain name for your site.
