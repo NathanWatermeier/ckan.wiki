@@ -13,7 +13,8 @@ Update and reboot your system
 Install and activate the Extra Packages for Enterprise Linux (EPEL)
 Repository
 
-    rpm -Uvh http://download.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-7.noarch.rpm
+    yum install wget
+    rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 
 Install the packages
 
