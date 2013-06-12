@@ -263,6 +263,7 @@ Exit the ckan user with Ctrl + D or `exit`.
 
 Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`, with the following contents:
 
+    WSGISocketPrefix /var/run/wsgi
     <VirtualHost 0.0.0.0:80>
         ServerName default.ckanhosted.com
         ServerAlias www.default.ckanhosted.com
