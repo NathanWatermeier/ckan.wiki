@@ -234,7 +234,7 @@ _Note_: Setting up the DataStore is optional.
 You should still be in the python virtualenv for this step, if not, do the following:
 
     su -s /bin/bash - ckan
-    default/bin/activate
+    . default/bin/activate
     cd default/src/ckan
 
 `who.ini` (the Repoze.who configuration file) needs to be accessible in the same directory as your CKAN config file, so create a symlink to it:
