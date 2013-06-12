@@ -186,12 +186,12 @@ Create a new file, called `/etc/tomcat6/Catalina/localhost/solr.xml`, with the f
 
 Create a new file, called `/usr/share/solr/solr.xml`, with the following contents:
 
-<solr persistent="true" sharedLib="lib">
-    <cores adminPath="/admin/cores">
-        <core name ="ckan-schema-2.0" instanceDir="core0"> <property name="dataDir" value="/var/lib/solr/data/core0" /></core>
-        <core name="ckan-schema-1.4" instanceDir="core1"> <property name="dataDir" value="/var/lib/solr/data/core1" /></core>
-    </cores>
-</solr>
+    <solr persistent="true" sharedLib="lib">
+        <cores adminPath="/admin/cores">
+            <core name ="ckan-schema-2.0" instanceDir="core0"> <property name="dataDir" value="/var/lib/solr/data/core0" /></core>
+            <core name="ckan-schema-1.4" instanceDir="core1"> <property name="dataDir" value="/var/lib/solr/data/core1" /></core>
+        </cores>
+    </solr>
 
 ### Set Permissions
 
