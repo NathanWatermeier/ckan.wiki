@@ -135,9 +135,7 @@ Edit the development.ini file in a text editor, changing the following options:
     ckan.site_id = default
     solr_url = http://127.0.0.1:8080/solr/ckan-schema-2.0
 
-Exit from running as the `ckan` user.
-
-    exit
+Exit from running as the `ckan` user with Ctrl + D or `exit`.
 
 ## 5. Setup Apache SOLR
 
