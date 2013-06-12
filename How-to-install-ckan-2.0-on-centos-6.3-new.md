@@ -10,10 +10,13 @@ Update and reboot your system
     yum update
     shutdown -r now
 
+Install wget and policycoreutils-python, which we'll need later.
+
+    yum install wget policycoreutils-python
+
 Install and activate the Extra Packages for Enterprise Linux (EPEL)
 Repository
-
-    yum install wget
+ 
     rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 
 Install the packages
