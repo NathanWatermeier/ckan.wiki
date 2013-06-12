@@ -259,7 +259,7 @@ The modwsgi Apache module will redirect requests to your web server to this WSGI
 
 ## 10. Create the Apache config file
 
-Create your site’s Apache config file at /etc/httpd/conf.d/ckan_default.conf, with the following contents:
+Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`, with the following contents:
 
     <VirtualHost 0.0.0.0:80>
         ServerName default.ckanhosted.com
