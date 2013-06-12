@@ -214,7 +214,7 @@ Start Tomcat 6
 Switch back to running as the `ckan` user, activate the isolated Python environment, and change to the CKAN source directory.
 
     su -s /bin/bash - ckan
-    default/bin/activate
+    . default/bin/activate
     cd default/src/ckan
 
 Initialize the CKAN database.
