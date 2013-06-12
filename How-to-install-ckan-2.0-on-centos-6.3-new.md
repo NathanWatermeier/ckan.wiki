@@ -95,15 +95,18 @@ Start PostgreSQL
 
     service postgresql start
 
+Switch to postgres user
+
+    su - postgres
+
 List existing databases:
 
-    sudo -u postgres psql -l
+    psql -l
 
 Check that the encoding of databases is UTF8, if not internationalisation may be a problem. Since changing the encoding of PostgreSQL may mean deleting existing databases, it is suggested that this is fixed before continuing with the CKAN install.
 
 Next you’ll need to create a database user if one doesn’t already exist. Create a new PostgreSQL database user called ckan_default, and enter a password for the user when prompted. You’ll need this password later
 
-    su - postgres
     createuser -S -D -R -P ckan_default
 
 Create a new PostgreSQL database, called ckan_default, owned by the database user you just created.
