@@ -1,19 +1,31 @@
 There are two methods to install CKAN on Azure using the [images available on VM Depot](http://vmdepot.msopentech.com/List/Index?search=ckan&sort=Date): through the management interface and using the command line tool.  These instructions cover both.
 
-# Through the Azure command line tool
+## Through the Azure command line tool
 
 1. Install the command line tool. Details on how to set it up [can be found here](http://www.windowsazure.com/en-us/manage/linux/other-resources/command-line-tools/).
+
 2. Search for [CKAN in VM Depot](http://vmdepot.msopentech.com/List/Index?sort=Featured&search=ckan).
+
 3. Click on the deployment script link next to the CKAN 2.0 DB VM located under the star ratings and select a region you want CKAN deployed in.  A script to run will appear.
-![Azure VM Depot deployment script](http://ckan.org/files/2013/06/001-deployment-script.png)
+
+ ![Azure VM Depot deployment script](http://ckan.org/files/2013/06/001-deployment-script.png)
+
 4. Copy the script and fill in the gaps.  For example:
-`azure vm create ckantest -o vmdepot-1398-1-32 -l "West Europe" user pass`
+
+ `azure vm create ckantest -o vmdepot-1398-1-32 -l "West Europe" user pass`
+
  This creates a new vm with DNS_PREFIX ckantest.  Run this script.
+
 5. Now click on the deployment script for CKAN 2.0 DB VM as in point 2 and select the same region as before.
+
 6. Copy this script making sure you use the same DNS_PREFIX as before.  Also importantly add a -c flag to the command this connect this vm to the previous one.  For example:
-`azure vm create ckantest -o vmdepot-1397-2-32 -l "West Europe" user pass -c`
-`azure vm endpoint create-multiple ckantest 80:80`
+
+ `azure vm create ckantest -o vmdepot-1397-2-32 -l "West Europe" user pass -c`
+
+ `azure vm endpoint create-multiple ckantest 80:80`
+
  The second part of this script opens up port 80 to the outside world.  So run both of these.
+
 7. CKAN should be availiable at <DNS_PREFIX>.cloudapp.net i.e ckantest.cloudapp.net
 
 Through the Management Portal Interface
