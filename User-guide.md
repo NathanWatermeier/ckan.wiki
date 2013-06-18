@@ -1,4 +1,7 @@
-This paragraph seems to be necessary to make the heading below display
+This user guide covers using CKAN's web interface to organise, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented [elsewhere][api-doc]. A CKAN site administrator can also use a range of configuration options using the site's 'config' file, documented [here][config-doc].
+
+[api-doc]: http://docs.ckan.org/en/latest/api.html
+[config-doc]: http://docs.ckan.org/en/latest/configuration.html
 
 # Contents
 
@@ -30,9 +33,7 @@ This paragraph seems to be necessary to make the heading below display
 
 CKAN is a tool for managing and publishing collections of data. It is used by national and local governments, research institutions, and other organisations who collect a lot of data.
 
-Once your data is published, users can use its rich search features to browse and find the data they need, and preview it using maps, graphs and tables - whether they are developers, journalists, researchers, NGOs, citizens, or even your own staff.
-
-This user guide covers using CKAN's web interface to organise, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented elsewhere. A CKAN site administrator can also use a range of configuration options using the site's 'config' file. These options are documented in the file itself.
+Once your data is published, users can use its faceted search features to browse and find the data they need, and preview it using maps, graphs and tables - whether they are developers, journalists, researchers, NGOs, citizens, or even your own staff.
 
 
 ## Datasets and resources
@@ -41,7 +42,7 @@ For CKAN purposes, data is published in units called 'datasets'. A dataset is a 
 
 A dataset contains two things:
 
-* a rich collection of information or 'metadata' about the data. For example, the title and publisher, date, what formats it is available in, what licence it is released under, etc.
+* information or 'metadata' about the data. For example, the title and publisher, date, what formats it is available in, what licence it is released under, etc.
 
 * a number of 'resources', which hold the data itself. CKAN does not mind what format the data is in. A resource can be a CSV or Excel spreadsheet, XML file, PDF document, image file, linked data in RDF format, or anything else (for example, an API endpoint). CKAN can store the resource internally, or store it simply as a link, the resource itself being elsewhere on the web. A dataset can contain one or more resources (exceptionally, it can even contain zero resources). For example, different resources might contain the data for different years, or they might contain the same data in different formats.
 
@@ -70,7 +71,7 @@ To create a user ID, use the 'register' link at the top of any page. CKAN will a
 
 * username - choose a username using only letters, numbers, - and _ characters. For example, "jbloggs" or "joe_bloggs93".
 * full name - to be displayed on your user profile
-* e-mail address - this will not be visible to anyone except you
+* e-mail address - this will not be visible to other users
 * password - enter the same password in both boxes
 
 If there are problems with any of the fields, CKAN will tell you the problem and enable you to correct it. When the fields are filled in correctly, CKAN will create your user account and automatically log you in.
