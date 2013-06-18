@@ -27,10 +27,8 @@ Contents
 * `Managing your news feed`_
 * `Managing your user profile`_
 
-Introduction
-============
 What is CKAN?
--------------
+=============
 CKAN is a tool for making open data websites. (Think of a content management system like WordPress - but for data, instead of pages and blog posts.) It helps you manage and publish collections of data. It is used by national and local governments, research institutions, and other organisations who collect a lot of data.
 
 Once your data is published, users can use its faceted search features to browse and find the data they need, and preview it using maps, graphs and tables - whether they are developers, journalists, researchers, NGOs, citizens, or even your own staff.
@@ -63,7 +61,7 @@ Important note
 The user guide covers all the main features of the web user interface (UI). In practice, depending on how the site is configured, some of these functions may be slightly different or unavailable. For example, in an official CKAN instance in a production setting, the site administrator will probably have made it impossible for users to create new Organizations via the UI. You can try out all the features described at demo.ckan.org.
 
 
-USING CKAN
+Using CKAN
 ==========
 Registering and logging in
 --------------------------
