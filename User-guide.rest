@@ -3,29 +3,7 @@ This user guide covers using CKAN's web interface to organise, publish and find 
 .. _elsewhere: http://docs.ckan.org/en/latest/api.html
 .. _here: http://docs.ckan.org/en/latest/configuration.html
 
-Contents
-========
-
-* `What is CKAN?`_
-* `Datasets and resources`_
-* `Users, Organizations and authorisation`_
-* `Important note`_
-* `Using CKAN`_
-* `Registering and logging in`_
-* `Features for publishers`_
-* `Adding a new dataset`_
-* `Editing a dataset`_
-* `Adding, deleting and editing resources`_
-* `Deleting a dataset`_
-* `Creating an Organization`_
-* `Managing an Organization`_
-* `Finding data`_
-* `Searching the site`_
-* `Searching within an Organization`_
-* `Exploring datasets`_
-* `Personalisation`_
-* `Managing your news feed`_
-* `Managing your user profile`_
+.. contents::
 
 What is CKAN?
 =============
