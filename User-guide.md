@@ -31,7 +31,7 @@ This user guide covers using CKAN's web interface to organise, publish and find 
 
 ## What is CKAN?
 
-CKAN is a tool for managing and publishing collections of data. It is used by national and local governments, research institutions, and other organisations who collect a lot of data.
+CKAN is a tool for making open data websites. (Think of a content management system like WordPress - but for data, instead of pages and blog posts.) It helps you manage and publish collections of data. It is used by national and local governments, research institutions, and other organisations who collect a lot of data.
 
 Once your data is published, users can use its faceted search features to browse and find the data they need, and preview it using maps, graphs and tables - whether they are developers, journalists, researchers, NGOs, citizens, or even your own staff.
 
