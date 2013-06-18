@@ -53,7 +53,7 @@ Switch to the `ckan` user.
 
 Install an isolated Python environment, called `default`, to host CKAN from.
 
-    virtualenv default
+    virtualenv --no-site-packages default
 
 Activate the newly installed Python environment.
 
