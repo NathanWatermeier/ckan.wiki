@@ -5,5 +5,5 @@ Ideas for improving current data explorer functionality:
 * Sharing / commenting / markup on data views
 * View in full screen option
 
-* More preview types: GeoJSON
+* More preview types: GeoJSON (part done already!)
 * Integration with other front end libraries (other than Recline)
