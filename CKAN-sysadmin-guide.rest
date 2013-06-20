@@ -1,4 +1,4 @@
-This guide covers the administration features of CKAN 2.0, such as managing users and datasets. These features are available to a user with sysadmin rights. The guide assumes familiarity with the `CKAN User Guide <guide>`_. 
+This guide covers the administration features of CKAN 2.0, such as managing users and datasets. These features are available via the web user interface to a user with sysadmin rights. The guide assumes familiarity with the `CKAN User Guide <guide>`_. 
 
 .. _guide: https://github.com/okfn/ckan/wiki/User-guide
 
