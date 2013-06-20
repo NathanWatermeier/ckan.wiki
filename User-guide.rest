@@ -16,29 +16,28 @@ Once your data is published, users can use its faceted search features to browse
 ----------------------
 Datasets and resources
 ----------------------
-For CKAN purposes, data is published in units called 'datasets'. A dataset is a parcel of data - for example, it could be the crime statistics for a region, the spending figures for a government department, or temperature readings from various weather stations. When users search for data, the search results they see will be individual datasets.
+For CKAN purposes, data is published in units called "datasets". A dataset is a parcel of data - for example, it could be the crime statistics for a region, the spending figures for a government department, or temperature readings from various weather stations. When users search for data, the search results they see will be individual datasets.
 
 A dataset contains two things:
 
-* information or 'metadata' about the data. For example, the title and publisher, date, what formats it is available in, what licence it is released under, etc.
+* information or "metadata" about the data. For example, the title and publisher, date, what formats it is available in, what licence it is released under, etc.
 
-* a number of 'resources', which hold the data itself. CKAN does not mind what format the data is in. A resource can be a CSV or Excel spreadsheet, XML file, PDF document, image file, linked data in RDF format, etc. CKAN can store the resource internally, or store it simply as a link, the resource itself being elsewhere on the web. A dataset can contain one or more resources. For example, different resources might contain the data for different years, or they might contain the same data in different formats.
+* a number of "resources", which hold the data itself. CKAN does not mind what format the data is in. A resource can be a CSV or Excel spreadsheet, XML file, PDF document, image file, linked data in RDF format, etc. CKAN can store the resource internally, or store it simply as a link, the resource itself being elsewhere on the web. A dataset can contain one or more resources. For example, different resources might contain the data for different years, or they might contain the same data in different formats.
 
 --------------------------------------
 Users, Organizations and authorization
 --------------------------------------
 CKAN users can register user accounts and log in. Normally (depending on the site setup), login is not needed to search for and find data, but is needed for all publishing functions: datasets can be created, edited, etc by users with the appropriate permissions.
 
-Normally, each dataset is owned by an 'Organization'. A CKAN instance can have any number of Organizations. For example, if CKAN is being used as a data portal by a national government, the Organizations might be different government departments, each of which publishes data. Each Organization can have its own workflow and authorizations, allowing it to manage its own publishing process.
+Normally, each dataset is owned by an "Organization". A CKAN instance can have any number of Organizations. For example, if CKAN is being used as a data portal by a national government, the Organizations might be different government departments, each of which publishes data. Each Organization can have its own workflow and authorizations, allowing it to manage its own publishing process.
 
 An Organization's administrators can add add individual users to the Organization, with different roles depending on the level of authorization needed. A user in an Organization can create a dataset owned by that Organization. In the default setup, this dataset is initially private, and visible only to other users in the Organization. When it is ready for publication, it can be published at the press of a button. This may require a higher authorization level within the Organization.
 
 Datasets cannot normally be created except within Organizations. It is possible, however, to set up CKAN to allow datasets not owned by any Organization. Such datasets can be edited by any logged-in user, creating the possibility of a wiki-like datahub.
 
---------------
-Important note
---------------
-The user guide covers all the main features of the web user interface (UI). In practice, depending on how the site is configured, some of these functions may be slightly different or unavailable. For example, in an official CKAN instance in a production setting, the site administrator will probably have made it impossible for users to create new Organizations via the UI. You can try out all the features described at demo.ckan.org.
+.. note::
+
+The user guide covers all the main features of the web user interface (UI). In practice, depending on how the site is configured, some of these functions may be slightly different or unavailable. For example, in an official CKAN instance in a production setting, the site administrator will probably have made it impossible for users to create new Organizations via the UI. You can try out all the features described at ``http://demo.ckan.org``.
 
 ==========
 Using CKAN
@@ -46,12 +45,12 @@ Using CKAN
 --------------------------
 Registering and logging in
 --------------------------
-To create a user ID, use the 'register' link at the top of any page. CKAN will ask for the following:
+To create a user ID, use the "Register" link at the top of any page. CKAN will ask for the following:
 
-* username - choose a username using only letters, numbers, - and _ characters. For example, "jbloggs" or "joe_bloggs93".
-* full name - to be displayed on your user profile
-* e-mail address - this will not be visible to other users
-* password - enter the same password in both boxes
+* Username - choose a username using only letters, numbers, - and _ characters. For example, "jbloggs" or "joe_bloggs93".
+* Full name - to be displayed on your user profile
+* E-mail address - this will not be visible to other users
+* Password - enter the same password in both boxes
 
 If there are problems with any of the fields, CKAN will tell you the problem and enable you to correct it. When the fields are filled in correctly, CKAN will create your user account and automatically log you in.
 
@@ -65,11 +64,14 @@ Features for publishers
 
 Adding a new dataset
 ====================
-Note: You may need to be a member of an Organization in order to add and edit datsets. See the section "Adding an Organization" below. On demo.ckan.org, you can add a dataset without being in an Organization, but dataset features relating to authorization and Organizations will not be available.
+
+..note::
+
+You may need to be a member of an Organization in order to add and edit datsets. See the section "Adding an Organization" below. On demo.ckan.org, you can add a dataset without being in an Organization, but dataset features relating to authorization and Organizations will not be available.
 
 **Step 1**. You can access CKAN's "Create dataset" screen in two ways.
 
-(a) Select the 'Datasets' link at the top of any page. From this, above the search box, select the "Add Dataset" button.
+(a) Select the "Datasets" link at the top of any page. From this, above the search box, select the "Add Dataset" button.
 
 (b) Alternatively, select the "Organizations" link at the top of a page. Now select the page for the Organization that should own your new dataset. Provided that you are a member of this Organization, you can now select the "Add Dataset" button above the search box.
 
@@ -154,7 +156,9 @@ Deleting a dataset
 
 **Step 3**. CKAN displays a confirmation dialog box. To complete deletion of the dataset, select "Confirm".
 
-**Note**: The "Deleted" dataset is not completely deleted. It is hidden, so it does not show up in any searches, etc. However, by visiting the URL for the dataset's page, it can still be seen (by users with appropriate authorization), and 'undeleted' if necessary. If it is important to completely delete the dataset, contact your site administrator.
+.. note::
+
+The "Deleted" dataset is not completely deleted. It is hidden, so it does not show up in any searches, etc. However, by visiting the URL for the dataset's page, it can still be seen (by users with appropriate authorization), and "undeleted" if necessary. If it is important to completely delete the dataset, contact your site administrator.
 
 
 Creating an Organization
@@ -175,7 +179,9 @@ To create an organization:
 
 You can now change the access privileges to the organization for other users - see "Managing an Organization" below. You can also create datasets owned by the Organization; see "Adding a dataset" above.
 
-Note: depending on how CKAN is set up, you may not be authorized to create new Organizations. In this case, if you need a new Organization, you will need to contact your site administrator.
+.. note::
+
+Depending on how CKAN is set up, you may not be authorized to create new Organizations. In this case, if you need a new Organization, you will need to contact your site administrator.
 
 
 Managing an Organization
