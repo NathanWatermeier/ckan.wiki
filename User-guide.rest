@@ -1,4 +1,4 @@
-This user guide covers using CKAN's web interface to organize, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented elsewhere_. A CKAN site administrator can also use a range of configuration options using the site's 'config' file, documented here_.
+This user guide covers using CKAN's web interface to organize, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented elsewhere_. A CKAN site administrator can also use a range of configuration options using the site's "config" file, documented here_.
 
 .. _elsewhere: http://docs.ckan.org/en/latest/api.html
 .. _here: http://docs.ckan.org/en/latest/configuration.html
