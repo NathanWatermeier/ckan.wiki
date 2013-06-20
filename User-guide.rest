@@ -55,7 +55,10 @@ To create a user ID, use the 'register' link at the top of any page. CKAN will a
 
 If there are problems with any of the fields, CKAN will tell you the problem and enable you to correct it. When the fields are filled in correctly, CKAN will create your user account and automatically log you in.
 
-Note: it is perfectly possible to have more than one user account attached to the same e-mail address. For this reason, choose a username you will remember, as you will need it when logging in.
+.. note::
+ 
+It is perfectly possible to have more than one user account attached to the same e-mail address. For this reason, choose a username you will remember, as you will need it when logging in.
+
 -----------------------
 Features for publishers
 -----------------------
