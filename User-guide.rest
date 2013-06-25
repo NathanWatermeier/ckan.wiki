@@ -1,7 +1,6 @@
-This user guide covers using CKAN's web interface to organize, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented elsewhere_. A CKAN site administrator can also use a range of configuration options using the site's "config" file, documented here_.
+This user guide covers using CKAN's web interface to organize, publish and find data. CKAN also has a powerful API (machine interface), which makes it easy to develop extensions and links with other information systems. The API is documented `elsewhere <http://docs.ckan.org/en/latest/api.html>`_. 
 
-.. _elsewhere: http://docs.ckan.org/en/latest/api.html
-.. _here: http://docs.ckan.org/en/latest/configuration.html
+Some web UI features relating to site administration are available only to users with sysadmin status, and are documented in a `separate guide <https://github.com/okfn/ckan/wiki/CKAN-sysadmin-guide>`_.
 
 .. contents::
 
@@ -72,7 +71,7 @@ Features for publishers
 Adding a new dataset
 ====================
 
-..note::
+.. note::
 
 You may need to be a member of an Organization in order to add and edit datsets. See the section "Adding an Organization" below. On demo.ckan.org, you can add a dataset without being in an Organization, but dataset features relating to authorization and Organizations will not be available.
 
