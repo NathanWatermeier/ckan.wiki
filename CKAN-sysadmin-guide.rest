@@ -2,6 +2,9 @@ This guide covers the administration features of CKAN 2.0, such as managing user
 
 .. _guide: https://github.com/okfn/ckan/wiki/User-guide
 
+Certain administration tasks are not available through the web UI but need access to the server where CKAN is installed. These include the range of configuration options using the site's "config" file, documented `here <http://docs.ckan.org/en/ckan-2.0/configuration.html>`_, and those available via `CKAN Paster commands <http://docs.ckan.org/en/ckan-2.0/paster.html>`_.
+
+
 .. warning::
 
 A sysadmin user can access and edit any Organizations, view and change user details, and permanently delete datasets. You should carefully consider who has access to a sysadmin account on your CKAN system.
