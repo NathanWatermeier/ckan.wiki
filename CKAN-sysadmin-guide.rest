@@ -14,9 +14,7 @@ A sysadmin user can access and edit any Organizations, view and change user deta
 ===========================
 Creating a sysadmin account
 ===========================
-Normally, a sysadmin account is created as part of the process of setting up CKAN. If one does not already exist, you will need to create a sysadmin user, or give sysadmin rights to an existing user. To do this requires access to the server; see `here`_ for details. If another organization is hosting CKAN, you will need to ask them to create a sysadmin user.
-
-.. _here: http://docs.ckan.org/en/ckan-2.0/paster.html
+Normally, a sysadmin account is created as part of the process of setting up CKAN. If one does not already exist, you will need to create a sysadmin user, or give sysadmin rights to an existing user. To do this requires access to the server; see `here <http://docs.ckan.org/en/ckan-2.0/paster.html>`_ for details. If another organization is hosting CKAN, you will need to ask them to create a sysadmin user.
 
 Adding more sysadmin accounts is done in the same way. It cannot be done via the web UI.
 
