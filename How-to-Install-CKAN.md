@@ -12,9 +12,11 @@ Links to wiki pages about installing different versions of CKAN on different ope
 [[How to install CKAN 2.0 on Azure from VM Depot]]
 
 ### CKAN 1.8 and older
+[[How To Install CKAN 1.8 on Ubuntu 10.04]]
+
 [[How to Install CKAN 1.8 on CentOS 6.2]]
 
-[[Install CKAN 1.8 on Windows.]]
+[[How to Install CKAN 1.8 on Windows]]
 
 [[How to Install CKAN 1.7 on OS X 10.7 Lion]]
 
