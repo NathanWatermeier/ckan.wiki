@@ -4,3 +4,4 @@ Please include a title, description and some use cases. For larger features, it 
 
 ### Suggestions:
 * make the API multilanguage too, especially for the metadata - from Philipp Küng (@philippkueng)
+* Provide a field during install(?) to enter a URL under which portal provider will offer the source code of their CKAN instance to fulfill requirements of AGPL, clause 13. (Marcus Dapp @digisus, 2013-06-28)
