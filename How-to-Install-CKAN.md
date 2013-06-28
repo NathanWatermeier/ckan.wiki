@@ -3,7 +3,12 @@ Links to wiki pages about installing different versions of CKAN on different ope
 ### CKAN 2.0
 [[How to Install CKAN 2.0 from source on Ubuntu 12.04 on EC2]]
 
+[[How to Install CKAN 2.0 on SLES 11 SP2 in an offline environment]]
+
 [[How to Install CKAN 2.0 on CentOS 6.3]]
+[[How to install CKAN 2.0 on CentOS 6.3 (new)]]
+
+[[How to install CKAN 2.0 on Azure from VM Depot]]
 
 ### CKAN 1.8 and older
 [[How to Install CKAN 1.8 on CentOS 6.2]]
