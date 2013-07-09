@@ -8,3 +8,7 @@ Please include a title, description and some use cases. For larger features, it 
 * Option for disabling avatars
 * CUSTOMISABLE ORGANISATION LABEL/TERMINOLOGY: the ability to rename "Organisation" with your own word (label) - functionality of organisations (or whatever they were labelled) would stay the same. For an institutional repository (ie a single organisation in the usual sense) a different terminology would likely be more intuitive to our researchers i.e. in our use case the whole research institute is the 'Organisation', but we might like to use 'Research Team' or some other word(s) in place of the CKAN generic 'Organisation'.
 * Parse an extended void file for gathering all dataset (meta) data instead of manual updates using forms. This feature would allow a provider to manually paste in a link to a void file once. CKAN would then import all recognized meta data into CKAN and automatically update this depending on the stated update frequency of the file. (Especially desired for the datahub.io)  
+* Provide a bit more help when looking at the resources in a dataset:
+ * Require names for resources.
+ * Require resources names within a dataset to be distinct.
+ * When creating a new resource, suggest a default name by munging the file name or last part of the URL path, e.g. "crime-stats-xml".
