@@ -12,3 +12,4 @@ Please include a title, description and some use cases. For larger features, it 
  * Require names for resources.
  * Require resource names within a dataset to be distinct.
  * When creating a new resource, suggest a default name by munging the file name or last part of the URL path, e.g. "crime-stats-xml".
+* Remove "extras" fields from Org creation screen. It's very obscure to need extra key-value pairs. If a particular field is needed in this instance, change the metadata schema and add it to the form. Org creators should not be inventing their own fields.
