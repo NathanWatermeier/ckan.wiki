@@ -10,5 +10,5 @@ Please include a title, description and some use cases. For larger features, it 
 * Parse an extended void file for gathering all dataset (meta) data instead of manual updates using forms. This feature would allow a provider to manually paste in a link to a void file once. CKAN would then import all recognized meta data into CKAN and automatically update this depending on the stated update frequency of the file. (Especially desired for the datahub.io)  
 * Provide a bit more help when looking at the resources in a dataset:
  * Require names for resources.
- * Require resources names within a dataset to be distinct.
+ * Require resource names within a dataset to be distinct.
  * When creating a new resource, suggest a default name by munging the file name or last part of the URL path, e.g. "crime-stats-xml".
