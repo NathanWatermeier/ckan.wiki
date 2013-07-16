@@ -1,0 +1,18 @@
+The homepage of CKAN instances should be more customizable as looking at all the instances that are running CKAN [1] there are some common modules that appear on them that aren't in CKAN core.
+
+I would like to suggest that everything in the main content area of the homepage is tweakable and each item that appears on the page should be a module. Here's a list of possible modules and possible configuration options for these modules:
+
+* **Carousel** (as this would act as the current top left featured area). Config: Should be an list of items each with: title, description and image
+* **Search** (as current homepage) Config: should it show quick facet items by `x` (`x` being tags, resource type, etc)
+* **Group** Config: shows 1 group with `x` datasets ordered by `y` (`y` being popular, alpha, recent, tagged with, etc)
+* **Organization** See: Group (previous item)
+* **Datasets** Config: shows `x` datasets ordered by `y` (`y` being popular, alpha, recent, tagged with, etc)
+* **Counts** Config: simple counts of (all configurable): total datasets, by facets (e.g. type)
+* **Tags** Config: tags with counts of useage order by `x` (`x` being total, featured, etc)
+* **Related items** Config: Show `x` related items ordered by `y` (`y` being alpha, recent, etc)
+
+Each module should be able to be placed in content bands and each band can have 2 different layout modes (one column at 100% and two columns at 50%). Said content bands should have a configurable background color / image.
+
+By default the homepage should be configured like so: 2 bands (1 band with header image and 50/50 layout with carousel and search modules in each column and 1 band with blank background and 50/50 layout with a count and featured group modules)
+
+[1] http://ckan.org/instances
