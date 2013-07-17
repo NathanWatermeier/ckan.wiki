@@ -16,3 +16,5 @@ Each module should be able to be placed in content bands and each band can have 
 By default the homepage should be configured like so: 2 bands (1 band with header image and 50/50 layout with carousel and search modules in each column and 1 band with blank background and 50/50 layout with a count and featured group modules)
 
 [1] http://ckan.org/instances
+
+I think this is wrong.  The front page should be configured by using template helper functions and 'extra features' like above should be addable via extensions.  Anything else is a retrograde step in the ckan way of how things should be done.  controllers need to have stuff removed not added to and the same with config options - these should be minimised - TD
