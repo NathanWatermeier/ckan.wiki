@@ -18,3 +18,5 @@ By default the homepage should be configured like so: 2 bands (1 band with heade
 [1] http://ckan.org/instances
 
 I think this is wrong.  The front page should be configured by using template helper functions and 'extra features' like above should be addable via extensions.  Anything else is a retrograde step in the ckan way of how things should be done.  controllers need to have stuff removed not added to and the same with config options - these should be minimised - TD
+
+Perfect... I'm fine with just having so that CKAN core just has better template blocks on the homepage and then do the rest with a extension that extends the core templates. As long as the UI for changing the homepage is simple (e.g. it can be done via the sysadmin panel) - JM
