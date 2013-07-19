@@ -1,7 +1,8 @@
 **This is a list of External Ckan Extensions**
 
-## Supported Extensions
-These extensions are currently supported by the CKAN developers
+## Extensions supported by Core CKAN Developer Team
+
+These extensions are currently supported by the core CKAN developer team.
 
 [ckanext-repo](https://github.com/okfn/ckanext-repo)
 Shows the current branch and commit of an source install CKAN instance.  For developers only.
@@ -22,16 +23,14 @@ Allows to import metadata from other CKAN instances and provides a framework for
 Adds geospatial capabilities to CKAN datasets, including a spatial search API.
 
 ## Unsupported Extensions
-These extensions are not supported by the CKAN developers
 
+These extensions may work fine but are not currently supported by the CKAN core developer team.
 
 [ckanext-rdf](https://github.com/okfn/ckanext-rdf)
 Consolidated handling of RDF export and import for CKAN.
 
 [ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
 A plugin / WSGI middleware for combining CKAN with a Wordpress site.
-
-## Non-OKFN extensions
 
 ### data.gov.uk 
 
