@@ -1,4 +1,4 @@
-**This is a list of External Ckan Extensions**
+**This is a list of "external" CKAN Extensions - that is extensions which are *not* [built-in extensions (which are shipped with CKAN iself)](http://docs.ckan.org/en/master/extensions.html).**
 
 ## Extensions supported by Core CKAN Developer Team
 
