@@ -1,6 +1,4 @@
-This guide covers the administration features of CKAN 2.0, such as managing users and datasets. These features are available via the web user interface to a user with sysadmin rights. The guide assumes familiarity with the `CKAN User Guide <guide>`_. 
-
-.. _guide: https://github.com/okfn/ckan/wiki/User-guide
+This guide covers the administration features of CKAN 2.0, such as managing users and datasets. These features are available via the web user interface to a user with sysadmin rights. The guide assumes familiarity with the `CKAN User Guide <https://github.com/okfn/ckan/wiki/User-guide>`_. 
 
 Certain administration tasks are not available through the web UI but need access to the server where CKAN is installed. These include the range of configuration options using the site's "config" file, documented `here <http://docs.ckan.org/en/ckan-2.0/configuration.html>`_, and those available via `CKAN Paster commands <http://docs.ckan.org/en/ckan-2.0/paster.html>`_.
 
@@ -44,7 +42,7 @@ Managing Organizations and datasets
 ===================================
 A sysadmin user has full access to user accounts, organizations and datasets. For example, you have access to every Organization as if you were a member of that Organization. Thus most management operations are done in exactly the same way as in the normal web interface.
 
-For example, to add or delete users to an Organization, change a user's role in the Organization, delete the Organization or edit its description, etc, visit the Organization's home page. You will see the 'Admin' button as if you were a member of the Organization. You can use this to perform all Organization admin functions. For details, see the `CKAN User Guide <guide>`_.
+For example, to add or delete users to an Organization, change a user's role in the Organization, delete the Organization or edit its description, etc, visit the Organization's home page. You will see the 'Admin' button as if you were a member of the Organization. You can use this to perform all Organization admin functions. For details, see the `CKAN User Guide <https://github.com/okfn/ckan/wiki/User-guide>`_.
 
 Similarly, to edit, update or delete a dataset, go to the dataset page and use the 'Edit' button. As an admin user you can see all datasets including those that are private to an Organization. They will show up when doing a dataset search.
 
