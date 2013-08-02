@@ -198,7 +198,9 @@ And `'type': None` (implies default - 'package') is inserted (for example) befor
  'log_message': u'Created new dataset.',
 }
 ```
+
 ### Database
+
 package:
 ```
 id: 'e3f0339e-e548-42e3-a194-2f5b09fe3c2d'
@@ -275,7 +277,8 @@ state: 'active'
 }
 ```
 
-### package_show
+## package_show
+
 If you call package_show on the API (`/api/action/package_show?id=openstreetmap`) then you get:
 * usual API fields 'success' and 'help' with the package in 'result'
 * 'license_title', 'license_url' and 'isopen' added, based on license_id
