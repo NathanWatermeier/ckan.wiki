@@ -391,3 +391,5 @@ If you call package_show on the API (`/api/action/package_show?id=openstreetmap`
    }
 }
 ```
+* If you do `context['for_edit'] = True` then you don't get tracking_summary.
+* If you do `context['for_view'] = True` then it will call IPackageController.before_view
