@@ -11,7 +11,7 @@ UnicodeMultiDict(
     ('url', u''),
     ('license_id', u'odc-pddl'),
     ('notes', u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.'),
-    ('tag_string', u''),
+    ('tag_string', u' 'map, geo spatial'),
     ('add-resource-url', u''),
     ('add-resource-url', u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'),
     ('resources__0__name', u'Planet dump'),
@@ -32,8 +32,8 @@ UnicodeMultiDict(
     ('maintainer', u''), 
     ('maintainer_email', u''), 
     ('version', u''), 
-    ('extras__0__key', u''), 
-    ('extras__0__value', u''), 
+    ('extras__0__key', u'location'), 
+    ('extras__0__value', u'uk'), 
     ('extras__1__key', u''), 
     ('extras__1__value', u''), 
     ('extras__2__key', u''), 
@@ -55,7 +55,7 @@ UnicodeMultiDict(
  ('url',): u'',
  ('license_id',): u'odc-pddl',
  ('notes',): u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
- ('tag_string',): u'',
+ ('tag_string',): u'map, geo spatial',
  ('add-resource-url',): [u'',
                          u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'],
  ('resources', 0, 'KEY'): u'VALUE',
@@ -98,7 +98,7 @@ UnicodeMultiDict(
  'url': u'',
  'license_id': u'odc-pddl',
  'notes': u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
- 'tag_string': u'',
+ 'tag_string': u'map, geo spatial',
  'add-resource-url': [u'',
                       u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'],
  'resources': [{'KEY': u'VALUE',
@@ -197,4 +197,45 @@ And `'type': None` (implies default - 'package') is inserted (for example) befor
  'version': u''
  'log_message': u'Created new dataset.',
 }
+```
+### Database
+package:
+```
+id: 'e3f0339e-e548-42e3-a194-2f5b09fe3c2d'
+name: 'openstreetmap'
+title: 'OpenStreetMap'
+version: ''
+url: ''
+notes: 'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.'
+license_id: 'odc-pddl'
+revision_id: 'bc088d17-7826-4d75-afb7-eea464704daf'
+author: '' author_email: '' maintainer: '' maintainer_email: ''
+state: 'active'
+type: ''
+```
+resource:
+```
+id: 'd5a3ca4b-10b7-401d-8152-f7e69a818582'
+resource_group_id: '3ea44f6e-ac7d-4fcf-8a82-0da1e72a6898'
+name: 'Planet dump'
+url: 'ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'
+format: 'OSM'
+description: 'Full dump of the planet'
+extras: {"KEY": "VALUE"}
+position: 0
+revision_id: 'c2b583aa-1ab6-4e33-80f6-da29a78ffe63'
+hash: ''
+state: 'active'
+resource_type: 'file'
+mimetype: '' mimetype_inner: '' size: Null last_modified: Null cache_url: '' cache_last_updated: Null webstore_url: '' webstore_last_updated: ''
+created: 2013-08-02 20:57:06.359635
+```
+package_extra:
+```
+id: '43f3cbb8-f7f2-428d-b998-11a51aafd985'
+package_id: 'e3f0339e-e548-42e3-a194-2f5b09fe3c2d'
+key: 'location'
+value: "uk"
+revision_id: 'c2b583aa-1ab6-4e33-80f6-da29a78ffe63'
+state: 'active'
 ```
