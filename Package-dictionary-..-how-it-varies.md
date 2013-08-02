@@ -4,7 +4,8 @@ Here we follow the package in its various formats, from form submission to stori
 ### Form submission (new dataset)
 * Parameters are serialized
 * `add-resource-url` is only in the CKAN 1.7.1 form because you first say what sort of resource it is
-```    
+
+```
 UnicodeMultiDict(
    [('title', u'OpenStreetMap'),
     ('name', u'openstreetmap'),
@@ -48,6 +49,7 @@ UnicodeMultiDict(
 ### Tuplized (package controller)
 * Dictionary
 * Keyed by a tuple containing the index and whether it is key or value, to make it easier to group them in the next 'unflatten' stage.
+
 ```
 {
  ('title',): u'OpenStreetMap',
@@ -91,6 +93,7 @@ UnicodeMultiDict(
 
 ### unflattened (package controller)
 * converts to lists of dicts: extras, resources
+
 ```
 {
  'title': u'OpenStreetMap',
@@ -130,6 +133,7 @@ UnicodeMultiDict(
 
 ### Cleaned (package controller)
 * Removes blank values
+
 ```
 {
  'title': u'OpenStreetMap',
@@ -165,9 +169,10 @@ UnicodeMultiDict(
 ```
 And `'type': None` (implies default - 'package') is inserted (for example) before sending to `package_create`.
 
-### validated (package_create)
+### Validated (package_create)
 * 'validate' also does various little transforms, like converting `tag_string` to `tags`. These are all defined in the schema. Default schema is ckan.logic.schema.default_create_package_schema
 * `add-resource-url` and 'save' are removed finally
+
 ```
 {
  'title': u'OpenStreetMap',
@@ -199,9 +204,10 @@ And `'type': None` (implies default - 'package') is inserted (for example) befor
 }
 ```
 
-### Database
+## Database
 
 package:
+
 ```
 id: 'e3f0339e-e548-42e3-a194-2f5b09fe3c2d'
 name: 'openstreetmap'
@@ -215,7 +221,9 @@ author: '' author_email: '' maintainer: '' maintainer_email: ''
 state: 'active'
 type: ''
 ```
+
 resource:
+
 ```
 id: 'd5a3ca4b-10b7-401d-8152-f7e69a818582'
 resource_group_id: '3ea44f6e-ac7d-4fcf-8a82-0da1e72a6898'
@@ -232,7 +240,9 @@ resource_type: 'file'
 mimetype: '' mimetype_inner: '' size: Null last_modified: Null cache_url: '' cache_last_updated: Null webstore_url: '' webstore_last_updated: ''
 created: 2013-08-02 20:57:06.359635
 ```
+
 package_extra:
+
 ```
 id: '43f3cbb8-f7f2-428d-b998-11a51aafd985'
 package_id: 'e3f0339e-e548-42e3-a194-2f5b09fe3c2d'
@@ -243,8 +253,10 @@ state: 'active'
 ```
 
 ### Non-validating form
+
 * If the validation stage has errors, then the form is to be redrawn with the previously submitted values in the boxes. This is the package dict which is passed to the template, which is the same as the Cleaned Dict above.
 ```
+
 {
  'title': u'OpenStreetMap',
  'name': u'openstreetmap',
@@ -284,6 +296,7 @@ If you call package_show on the API (`/api/action/package_show?id=openstreetmap`
 * 'license_title', 'license_url' and 'isopen' added, based on license_id
 * resources now have 'position', 'tracking_summary'
 * 'relationships_as_object', 'relationships_as_subject', 'id', 'state', 'tracking_summary', 'revision_timestamp' added
+
 ```
 {
    "success" : true,
