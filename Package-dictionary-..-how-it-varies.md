@@ -1,3 +1,6 @@
+## Form to database
+Here we follow the package in its various formats, from form submission to storing it in the database.
+
 ### Form submission (new dataset)
 * Parameters are serialized
 
@@ -42,7 +45,7 @@ UnicodeMultiDict(
    ])
 ```
 
-### Tuplized (form submission)
+### Tuplized
 * Dictionary
 * Keyed by a tuple containing the index and whether it is key or value, to make it easier to group them in the next 'unflatten' stage.
 ```
@@ -124,3 +127,42 @@ UnicodeMultiDict(
  'save': u'Add Dataset',
 }
 ```
+
+### Cleaned
+* Removes blank values
+```
+{
+ 'title': u'OpenStreetMap',
+ 'name': u'openstreetmap',
+ 'url': u'',
+ 'license_id': u'odc-pddl',
+ 'notes': u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
+ 'tag_string': u'',
+ 'add-resource-url': [u'',
+                      u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'],
+ 'resources': [{'KEY': u'VALUE',
+                'description': u'Full dump of the planet',
+                'format': u'OSM',
+                'hash': u'',
+                'id': u'',
+                'last_modified': u'',
+                'mimetype': u'',
+                'mimetype_inner': u'',
+                'name': u'Planet dump',
+                'resource_type': u'file',
+                'size': u'234555',
+                'url': u'ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2',
+                'webstore_url': u''}],
+ 'author': u'',
+ 'author_email': u'',
+ 'maintainer': u'',
+ 'maintainer_email': u'',
+ 'version': u''
+ 'extras': [],
+ 'log_message': u'Created new dataset.',
+ 'save': u'Add Dataset',
+}
+```
+And `'type': 'package'` is inserted (for example) before sending to `package_create`.
+
+### package_create
