@@ -191,7 +191,7 @@ And `'type': None` (implies default - 'package') is inserted (for example) befor
                 'mimetype_inner': u'',
                 'name': u'Planet dump',
                 'resource_type': u'file',
-                'size': None,
+                'size': 234555,
                 'url': u'ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2',
                 'webstore_url': u''}],
  'author': u'',
@@ -237,7 +237,8 @@ revision_id: 'c2b583aa-1ab6-4e33-80f6-da29a78ffe63'
 hash: ''
 state: 'active'
 resource_type: 'file'
-mimetype: '' mimetype_inner: '' size: Null last_modified: Null cache_url: '' cache_last_updated: Null webstore_url: '' webstore_last_updated: ''
+size: 234555
+mimetype: '' mimetype_inner: '' last_modified: Null cache_url: '' cache_last_updated: Null webstore_url: '' webstore_last_updated: ''
 created: 2013-08-02 20:57:06.359635
 ```
 
@@ -274,7 +275,7 @@ state: 'active'
                 'mimetype_inner': u'',
                 'name': u'Planet dump',
                 'resource_type': u'api',
-                'size': u'',
+                'size': 234555,
                 'url': u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2',
                 'webstore_url': u''}],
  'author': u'',
@@ -331,7 +332,7 @@ If you call package_show on the API (`/api/action/package_show?id=openstreetmap`
          {
             "position" : 0,
             "state" : "active",
-            "size" : null,
+            "size" : 234555,
             "cache_last_updated" : null,
             "url" : "http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2",
             "id" : "c83244dd-2089-4f2b-8a8e-50b0c04ff7bd",
