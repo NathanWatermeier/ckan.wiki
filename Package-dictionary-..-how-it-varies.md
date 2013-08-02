@@ -3,7 +3,7 @@ Here we follow the package in its various formats, from form submission to stori
 
 ### Form submission (new dataset)
 * Parameters are serialized
-
+* `add-resource-url` is only in the CKAN 1.7.1 form because you first say what sort of resource it is
 ```    
 UnicodeMultiDict(
    [('title', u'OpenStreetMap'),
@@ -45,7 +45,7 @@ UnicodeMultiDict(
    ])
 ```
 
-### Tuplized
+### Tuplized (package controller)
 * Dictionary
 * Keyed by a tuple containing the index and whether it is key or value, to make it easier to group them in the next 'unflatten' stage.
 ```
@@ -76,8 +76,8 @@ UnicodeMultiDict(
  ('maintainer',): u'',
  ('maintainer_email',): u'',
  ('version',): u''
- ('extras', 0, 'key'): u'',
- ('extras', 0, 'value'): u'',
+ ('extras', 0, 'key'): u'location',
+ ('extras', 0, 'value'): u'uk',
  ('extras', 1, 'key'): u'',
  ('extras', 1, 'value'): u'',
  ('extras', 2, 'key'): u'',
@@ -89,7 +89,7 @@ UnicodeMultiDict(
 }
 ```
 
-### unflattened
+### unflattened (package controller)
 * converts to lists of dicts: extras, resources
 ```
 {
@@ -119,7 +119,7 @@ UnicodeMultiDict(
  'maintainer': u'',
  'maintainer_email': u'',
  'version': u''
- 'extras': [{'key': u'', 'value': u''},
+ 'extras': [{'key': u'location', 'value': u'uk'},
             {'key': u'', 'value': u''},
             {'key': u'', 'value': u''},
             {'key': u'', 'value': u''}],
@@ -128,7 +128,7 @@ UnicodeMultiDict(
 }
 ```
 
-### Cleaned
+### Cleaned (package controller)
 * Removes blank values
 ```
 {
@@ -137,7 +137,7 @@ UnicodeMultiDict(
  'url': u'',
  'license_id': u'odc-pddl',
  'notes': u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
- 'tag_string': u'',
+ 'tag_string': u'map, geo spatial',
  'add-resource-url': [u'',
                       u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2'],
  'resources': [{'KEY': u'VALUE',
@@ -158,11 +158,43 @@ UnicodeMultiDict(
  'maintainer': u'',
  'maintainer_email': u'',
  'version': u''
- 'extras': [],
+ 'extras': [{'key': u'location', 'value': u'uk'}],
  'log_message': u'Created new dataset.',
  'save': u'Add Dataset',
 }
 ```
-And `'type': 'package'` is inserted (for example) before sending to `package_create`.
+And `'type': None` (implies default - 'package') is inserted (for example) before sending to `package_create`.
 
-### package_create
+### validated (package_create)
+* 'validate' also does various little transforms, like converting `tag_string` to `tags`
+* `add-resource-url` and 'save' are removed finally
+```
+{
+ 'title': u'OpenStreetMap',
+ 'name': u'openstreetmap',
+ 'url': u'',
+ 'license_id': u'odc-pddl',
+ 'notes': u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
+ 'tag_string': u'map, geo spatial',
+ 'tags': [{'name': u'map'}, {'name': u'geo spatial'}],
+ 'resources': [{'KEY': u'VALUE',
+                'description': u'Full dump of the planet',
+                'format': u'OSM',
+                'hash': u'',
+                'last_modified': None,
+                'mimetype': u'',
+                'mimetype_inner': u'',
+                'name': u'Planet dump',
+                'resource_type': u'file',
+                'size': None,
+                'url': u'ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2',
+                'webstore_url': u''}],
+ 'author': u'',
+ 'author_email': u'',
+ 'maintainer': u'',
+ 'maintainer_email': u'',
+ 'extras': [{'key': u'location', 'value': u'uk'}],
+ 'version': u''
+ 'log_message': u'Created new dataset.',
+}
+```
