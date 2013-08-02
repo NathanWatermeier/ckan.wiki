@@ -166,7 +166,7 @@ UnicodeMultiDict(
 And `'type': None` (implies default - 'package') is inserted (for example) before sending to `package_create`.
 
 ### validated (package_create)
-* 'validate' also does various little transforms, like converting `tag_string` to `tags`
+* 'validate' also does various little transforms, like converting `tag_string` to `tags`. These are all defined in the schema. Default schema is ckan.logic.schema.default_create_package_schema
 * `add-resource-url` and 'save' are removed finally
 ```
 {
@@ -238,4 +238,139 @@ key: 'location'
 value: "uk"
 revision_id: 'c2b583aa-1ab6-4e33-80f6-da29a78ffe63'
 state: 'active'
+```
+
+### Non-validating form
+* If the validation stage has errors, then the form is to be redrawn with the previously submitted values in the boxes. This is the package dict which is passed to the template, which is the same as the Cleaned Dict above.
+```
+{
+ 'title': u'OpenStreetMap',
+ 'name': u'openstreetmap',
+ 'url': u'',
+ 'license_id': u'odc-pddl',
+ 'notes': u'OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.',
+ 'tag_string': u'map, geo spatial',
+ 'add-resource-url': [u'', u''],
+ 'resources': [{'description': u'Full dump of the planet',
+                'format': u'OSM',
+                'hash': u'',
+                'id': u'',
+                'last_modified': u'',
+                'mimetype': u'',
+                'mimetype_inner': u'',
+                'name': u'Planet dump',
+                'resource_type': u'api',
+                'size': u'',
+                'url': u'http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2',
+                'webstore_url': u''}],
+ 'author': u'',
+ 'author_email': u'',
+ 'maintainer': u'',
+ 'maintainer_email': u'',
+ 'version': u''
+ 'extras': [{'key': u'location', 'value': u'uk'}],
+ 'log_message': u'Created new dataset.',
+ 'save': u'Add Dataset',
+ 'type': None,
+}
+```
+
+### package_show
+If you call package_show on the API (`/api/action/package_show?id=openstreetmap`) then you get:
+* usual API fields 'success' and 'help' with the package in 'result'
+* 'license_title', 'license_url' and 'isopen' added, based on license_id
+* resources now have 'position', 'tracking_summary'
+* 'relationships_as_object', 'relationships_as_subject', 'id', 'state', 'tracking_summary', 'revision_timestamp' added
+```
+{
+   "success" : true,
+   "help" : null,
+   "result" : {
+      "title" : "OpenStreetMap",
+      "name" : "openstreetmap",
+      "url" : "",
+      "license_id" : "odc-pddl",
+      "license_url" : "http://www.opendefinition.org/licenses/odc-pddl"
+      "license_title" : "Open Data Commons Public Domain Dedication and Licence (PDDL)",
+      "notes" : "OpenStreetMap (OSM) is aimed at creating and providing free geographic data such as street maps to anyone who wants them. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.",
+      "tags" : [
+         {
+            "name" : "geo spatial",
+            "display_name" : "geo spatial",
+            "id" : "5bbb3684-e8a2-47a2-b61c-3991239d1927",
+            "revision_timestamp" : "2013-08-02T20:44:41.421427",
+            "vocabulary_id" : null,
+            "state" : "active"
+         },
+         {
+            "name" : "map",
+            "display_name" : "map",
+            "id" : "5b97bbba-02bb-4416-aa7f-453336e96218",
+            "revision_timestamp" : "2013-08-02T20:44:41.421427",
+            "vocabulary_id" : null,
+            "state" : "active"
+         }
+      ],
+      "resources" : [
+         {
+            "position" : 0,
+            "state" : "active",
+            "size" : null,
+            "cache_last_updated" : null,
+            "url" : "http://ftp://ftp.spline.de/pub/openstreetmap/planet/planet-latest.osm.bz2",
+            "id" : "c83244dd-2089-4f2b-8a8e-50b0c04ff7bd",
+            "resource_type" : "api",
+            "revision_timestamp" : "2013-08-02T20:36:35.453823",
+            "tracking_summary" : {
+               "recent" : 0,
+               "total" : 0
+            },
+            "resource_group_id" : "aa82bbce-e84b-462b-b366-cbda6682c57c",
+            "webstore_last_updated" : null,
+            "cache_url" : null,
+            "last_modified" : null,
+            "name" : "Planet dump",
+            "description" : "Full dump of the planet",
+            "revision_id" : "6ca47e2d-04e0-4a95-b472-45e999cdc716",
+            "created" : "2013-08-02T21:36:35.491343",
+            "hash" : "",
+            "format" : "OSM",
+            "webstore_url" : "",
+            "mimetype_inner" : "",
+            "mimetype" : ""
+         }
+      ],
+      "author" : "",
+      "author_email" : "",
+      "maintainer" : "",
+      "maintainer_email" : "",
+      "version" : "",
+      "extras" : [
+         {
+            "key" : "location",
+            "value" : "\"uk\"",
+            "id" : "dff97ec1-66eb-4167-9fef-b30296b0fa7e",
+            "revision_id" : "9833f60b-5038-42ea-b20f-14976c0e64f9",
+            "revision_timestamp" : "2013-08-02T20:44:41.421427",
+            "package_id" : "57323b25-af96-484c-b5ba-2714257042e8",
+            "state" : "active"
+         }
+      ],
+      "isopen" : true,
+      "groups" : [],
+      "id" : "57323b25-af96-484c-b5ba-2714257042e8",
+      "tracking_summary" : {
+         "recent" : 0,
+         "total" : 0
+      },
+      "revision_timestamp" : "2013-08-02T20:36:35.453823",
+      "revision_id" : "6ca47e2d-04e0-4a95-b472-45e999cdc716",
+      "relationships_as_subject" : [],
+      "relationships_as_object" : [],
+      "metadata_modified" : "2013-08-02T20:36:35.453823",
+      "type" : null,
+      "metadata_created" : "2013-08-02T20:36:35.453823",
+      "state" : "active",
+   }
+}
 ```
