@@ -22,6 +22,9 @@ Allows to import metadata from other CKAN instances and provides a framework for
 [ckanext-spatial](https://github.com/okfn/ckanext-spatial)
 Adds geospatial capabilities to CKAN datasets, including a spatial search API.
 
+[ckanext-htsql](https://github.com/okfn/ckanext-htsql)
+Adds [HTSQL](http://htsql.org/) support to the datastore API.
+
 ## Unsupported Extensions
 
 These extensions may work fine but are not currently supported by the CKAN core developer team.
