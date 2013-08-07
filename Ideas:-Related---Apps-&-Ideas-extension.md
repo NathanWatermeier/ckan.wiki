@@ -22,6 +22,10 @@ We would also want to give portal owners and dataset owners a way to moderate th
   * Allow editing/deleting of related items from anywhere when you have the auth to do so (i.e. if you are owner of the related item, or sysadmin) https://github.com/okfn/ckan/issues/334
 * Related items associated only to a private dataset should be hidden until dataset is made public
 
+### Bugs and current problems
+* No way to moderate related items. Currently only the user who added the related item can delete it. Organization admins/editors (or dataset "owners") should at least be able to delete related items added to their datasets.
+* Current user flow for both adding, editing and deleting datasets needs work.
+
 ## Questions
 What do we call this feature? Related? Apps and Ideas? Something else?
 What's the MVP to make this useful? Ability to delete / moderate? Site-wide search on related items? Both?
