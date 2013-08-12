@@ -133,6 +133,7 @@ UnicodeMultiDict(
 
 ### Cleaned (package controller)
 * Removes blank values
+* This is the format of the package returned by package_show if `context{'validate': False}` which is the one used by `ckan.lib.search:SynchronousSearchPlugin` for SOLR indexing.
 
 ```
 {
