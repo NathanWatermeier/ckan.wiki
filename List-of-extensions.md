@@ -60,3 +60,20 @@ An implementation of CKAN's IResourcePreview interface that uses the WET datatab
 
 [ckanext-canada](https://github.com/open-data/ckanext-canada)
 Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada
+
+### [KATA project](http://www.csc.fi/english/csc/news/news/KATA_pilot/)
+
+[ckanext-oaipmh](https://github.com/kata-csc/ckanext-oaipmh)
+Harvests datasets from an OAI-PMH data source, and presents an OAI-PMH interface to CKAN datasets and resources.
+
+[ckanext-ddi](https://github.com/kata-csc/ckanext-ddi)
+Extension to the CKAN harvester to parse and ingest DDI2/3 metadata.
+
+[ckanext-shibboleth](https://github.com/kata-csc/ckanext-shibboleth)
+Shibboleth identification plugin.
+
+[ckanext-urn](https://github.com/kata-csc/ckanext-urn)
+Automatically generates an ID from an URN source for a Resource data type.
+
+[ckanext-irods](https://github.com/kata-csc/ckanext-irods)
+Import information from a collection in iRODS.
