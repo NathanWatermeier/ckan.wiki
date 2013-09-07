@@ -1,6 +1,3 @@
-Heading Placeholder (hidden by gihub)
--------------------------------------
-
 Accepted Converter and Validator types
 --------------------------------------
 
