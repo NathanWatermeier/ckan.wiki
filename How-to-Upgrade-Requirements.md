@@ -18,8 +18,10 @@ Inside a virtualenv with only CKAN dependencies (created using `mkvirtualenv --n
 
 1. Install the requirements from the file with unpinned versions using: `pip install -r requirements.in`;
 
-2. Run the tests and check if everything works well;
+2. Install CKAN with `python setup.py develop`;
 
-3. Run `pip freeze > requirements.txt` to save the new dependency versions;
+3. Run the tests and check if everything works well;
 
-4. Review the changes and make sure everything is OK. Make sure you understand every dependency change;
+4. Run `pip freeze > requirements.txt` to save the new dependency versions;
+
+5. Review the changes and make sure everything is OK. Make sure you understand every dependency change
