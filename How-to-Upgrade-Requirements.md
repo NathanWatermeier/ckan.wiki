@@ -24,4 +24,6 @@ Inside a virtualenv with only CKAN dependencies (created using `mkvirtualenv --n
 
 4. Run `pip freeze > requirements.txt` to save the new dependency versions;
 
-5. Review the changes and make sure everything is OK. Make sure you understand every dependency change
+5. Remove the CKAN dependency line;
+
+6. Review the changes and make sure everything is OK. Make sure you understand every dependency change
