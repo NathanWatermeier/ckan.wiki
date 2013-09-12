@@ -20,10 +20,12 @@ Inside a virtualenv with only CKAN dependencies (created using `mkvirtualenv --n
 
 2. Install CKAN with `python setup.py develop`;
 
-3. Run the tests and check if everything works well;
+3. Run `pip freeze > requirements.txt` to save the new dependency versions;
 
-4. Run `pip freeze > requirements.txt` to save the new dependency versions;
+4. Install the development requirements using `pip install -r dev-requirements.txt`. We didn't install it before `pip-freeze` so they don't get mixed up into `requirements.txt`;
 
-5. Remove the CKAN dependency line;
+5. Run the tests and check if everything works well. If not, either fix the problem, or pinpoint what new dependency version broke our tests, find an older version that still works, and add it to `requirements.in`. Recreate your virtualenv and go back to step 1;
 
-6. Review the changes and make sure everything is OK. Make sure you understand every dependency change
+6. Remove the CKAN dependency line;
+
+7. Review the changes and make sure everything is OK. Make sure you understand every dependency change
