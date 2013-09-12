@@ -84,6 +84,8 @@ You can search by any part of the user profile, including their e-mail address. 
 
 On their user profile, you will see an "Edit" button. CKAN displays the user settings page. You can change any settings for the user, including their username, name and password.
 
+.. image:: http://farm3.staticflickr.com/2859/9728870203_764d22fbda.jpg
+
 .. note::
 
 At present, it is not possible to delete users.
