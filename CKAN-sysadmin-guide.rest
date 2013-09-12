@@ -29,13 +29,15 @@ Here you can edit the following.
 
 **Site tag line**: This is not used in CKAN's current default themes, but may be used in future.
 
-**Site tag logo**: a URL for the site logo, used in the header of every page of CKAN.
+**Site tag logo**: a URL for the site logo, used at the head of every page of CKAN.
 
 **About**: Text that appears on the "about" page, ``http://<my-ckan-url>/about``. You can use `Markdown`_ here. If it is left empty, a standard text describing CKAN will appear.
 
 .. _Markdown: http://daringfireball.net/projects/markdown/basics
 
 **Intro text**: This text appears prominently on the home page of your site.
+
+**Custom CSS**: For simple style changes, you can add CSS code here which will be added to the ``<head>`` of every page.
 
 ===================================
 Managing Organizations and datasets
