@@ -21,6 +21,8 @@ Customizing look and feel
 =========================
 Some simple customizations to customize the 'look and feel' of your CKAN site are available via the UI, at ``http://<my-ckan-url>/ckan-admin/config/``.
 
+.. image:: http://farm6.staticflickr.com/5487/9731703724_ddaaba24e4.jpg
+
 Here you can edit the following.
 
 **Site title**: This title is used in the HTML <title> of pages served by CKAN (which may be displayed on your browser's title bar). For example if your site title is "CKAN Demo", the home page is called "Welcome - CKAN Demo". The site title is also used in a few other places, e.g. in the alt-text of the main site logo.
@@ -53,6 +55,7 @@ Moving a dataset between Organizations
 --------------------------------------
 To move a dataset between Organizations, visit the dataset's Edit page. Choose the appropriate entry from the "Organization" drop-down list, and press "Save".
 
+.. image:: http://farm8.staticflickr.com/7341/9731703624_bdf1712191.jpg
 
 =============================
 Permanently deleting datasets
