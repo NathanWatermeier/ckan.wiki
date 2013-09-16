@@ -1,0 +1,7 @@
+We have a public CKAN Roadmap on Trello: https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests! CKAN is open source and there are lots of ways to get involved:
+
+* **Prioritise features**: see something you want? Vote it up (by clicking on the card and pressing the ‘vote’ button) on the Roadmap Trello card.
+* **Specify implementation**: comment on a feature card with requirements, edge cases to consider or related work that exists.
+* **Contribute code**: Are you a coder working on something like one of these features? Let us know! Add a comment to the card, and e-mail the [dev list](http://lists.okfn.org/mailman/listinfo/ckan-dev).
+* **Sponsor**: See a feature listed you’d really like in CKAN, but don’t have the skills to implement yourself? You can sponsor the feature by paying for the developer time needed to create it. Just, write to info[at]ckan.org or using our [contact form](http://ckan.org/contact/).
+* **Suggest**: Is there some great feature that you can’t see on the roadmap? Add it to our [github wiki page](https://github.com/okfn/ckan/wiki/Ideas:-new-feature-requests-&-ideas) and kickstart a discussion on the [discussion list](http://ckan.org/developers/mailing-lists/).
