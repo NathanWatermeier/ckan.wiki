@@ -17,7 +17,7 @@ We are structuring and opening up CKAN development and governance. We really nee
 
 To do:
 * Set up a committer/reviewer mailing list
-* Clear information on how to become a core committer (process TBC but by nominee/vote of existing members based on visible contributions)
+* Clear information on how to become a core committer (process TBC - maybe provisional status - review not merge first, then official... by nominee/vote of existing members based on visible contributions)
 * Code guidelines (tests, documentation, how to write consistent code)
 * Monthly open product meetings
 * Weekly pull request review meetings
