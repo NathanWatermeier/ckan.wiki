@@ -1,4 +1,4 @@
-**This is a list of "external" CKAN Extensions - that is extensions which are *not* [built-in extensions (which are shipped with CKAN iself)](http://docs.ckan.org/en/master/extensions.html).**
+**This is a list of "external" CKAN Extensions - that is extensions which are *not* [built-in extensions (which are shipped with CKAN itself)](http://docs.ckan.org/en/master/extensions.html).**
 
 ## Extensions supported by Core CKAN Developer Team
 
@@ -29,19 +29,25 @@ Adds [HTSQL](http://htsql.org/) support to the datastore API.
 
 These extensions may work fine but are not currently supported by the CKAN core developer team.
 
+[ckanext-dcat](https://github.com/okfn/ckanext-dcat)
+(Work in progress!) Extension that allows CKAN to expose and consume metadata from other catalogs using documents serialized using DCAT.
+
 [ckanext-rdf](https://github.com/okfn/ckanext-rdf)
 Consolidated handling of RDF export and import for CKAN.
 
 [ckanext-wordpresser](https://github.com/okfn/ckanext-wordpresser)
 A plugin / WSGI middleware for combining CKAN with a Wordpress site.
 
-### data.gov.uk 
+[socrata-harvester](https://github.com/socrata/socrata-harvester)
+A harvester to allow CKAN directories to keep in sync with a Socrata store.
+
+[ckanext-sparql](https://github.com/georgepm/ckanext-sparql)
+Puts a Sparql Interface Form in a CKAN instance.
+
+### data.gov.uk
 
 [ckanext-datapreview](https://github.com/datagovuk/ckanext-datapreview)
 A tabular data previewer that runs as part of CKAN and uses local archived data where it is available.
-
-[ckanext-dgu](https://github.com/datagovuk/ckanext-dgu)
-The core data.gov.uk extension for theme and modifications of package schema etc.
 
 [ckanext-ga-report](https://github.com/datagovuk/ckanext-ga-report)
 A graphical view of the collected google-analytics data as shown at [data.gov.uk site usage](http://data.gov.uk/data/site-usage)
@@ -49,17 +55,24 @@ A graphical view of the collected google-analytics data as shown at [data.gov.uk
 [ckanext-issue](https://github.com/datagovuk/ckanext-issues)
 A modification of the original OKFN ckanext-issues that allows reporting of data issues against resources and datasets.
 
+[ckanext-os](https://github.com/datagovuk/ckanext-os)
+Spatial widgets developed in mainly by Ordnance Survey (CKAN extension) to search by drawing a box on a map and a Spatial Ingester to automatically transfer spatial files to Geoserver to provide GIS APIs
+
+[ckanext-hierarchy](https://github.com/datagovuk/ckanext-hierarchy)
+Organization hierarchy for CKAN
+
+### opendata.admin.ch
+
+[ckanext-noregistration](https://github.com/ogdch/ckanext-noregistration)
+Plugin to disable user registration on a CKAN instance
+
+
 ### data.gc.ca
 
-[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
-CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew)
-for improved accessibility and mobile-friendliness.
-
 [ckanext-datatable](https://github.com/open-data/ckanext-datatable)
-An implementation of CKAN's IResourcePreview interface that uses the WET datatables
+An implementation of CKAN's IResourcePreview interface that uses the WET datatables for data.gc.ca
 
-[ckanext-canada](https://github.com/open-data/ckanext-canada)
-Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada
+
 
 ### [KATA project](http://www.csc.fi/english/csc/news/news/KATA_pilot/)
 
@@ -77,3 +90,26 @@ Automatically generates an ID from an URN source for a Resource data type.
 
 [ckanext-irods](https://github.com/kata-csc/ckanext-irods)
 Import information from a collection in iRODS.
+
+## Customisation Extensions
+
+These extensions modify CKAN to meet the requirements of specific installations by changing the layout or metadata schema.
+There may be some features in these that are applicable to your installation or they can just serve as inspiration for what is possible.
+
+[ckanext-dgu](https://github.com/datagovuk/ckanext-dgu)
+The core data.gov.uk extension for theme and modifications of package schema etc. Includes Drupal authentication and integration.
+
+[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
+CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew) for improved accessibility and mobile-friendliness.
+
+[ckanext-canada](https://github.com/open-data/ckanext-canada)
+Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada including Forms and Validation for GoC Metadata Schema (in progress) and tips for Batch import of data
+
+[ckanext-ogdch](https://github.com/ogdch/ckanext-ogdch)
+CKAN templates and translations for opendata.admin.ch
+
+[ckanext-ecportal](https://github.com/okfn/ckanext-ecportal)
+CKAN extension for the European Union Open Data Portal including word cloud
+
+[ckanext-datahub](https://github.com/okfn/ckanext-datahub)
+This plugin provides customisation of CKAN for The DataHub.
