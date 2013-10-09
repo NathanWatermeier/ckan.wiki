@@ -19,14 +19,13 @@ Example (API version 2):
 
 Example (API version 3):
 
-‘curl -v http://test.ckan.net/api/action/package_relationship_create -d 
+curl -v http://test.ckan.net/api/action/package_relationship_create -d 
 '{ 
   “subject”:”id-or-name-of-datasource”,
   “object”: “id-or-name-of-second-datasource”,
   “type”: “RELATIONSHIP-TYPE”,
   “comment” : “Some comments about this relationship” 
- }' -H “Authorization YOUR-API-KEY-HERE"”
-’
+ }' -H “Authorization YOUR-API-KEY-HERE"
 
 = Examples =
 
