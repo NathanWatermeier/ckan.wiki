@@ -13,9 +13,19 @@ The relationship can be on of the following (based on API documentation at http:
 
 = Creating a relationship =
 
-Example:
+Example (API version 2):
 
  curl -v http://test.ckan.net/api/rest/dataset/testing/derives_from/osm -d '{"subject":"testing", "object":"osm", "type":"derives_from", "comment":"test"}' -H "Authorization: YOUR-API-KEY-HERE"
+
+Example (API version 3):
+
+curl -v http://test.ckan.net/api/action/package_relationship_create -d 
+‘{ 
+  “subject”:”id-or-name-of-datasource”,
+  “object”: “id-or-name-of-second-datasource”,
+  “type”: “RELATIONSHIP-TYPE”,
+  “comment” : “Some comments about this relationship” 
+ }’ -H “Authorization YOUR-API-KEY-HERE"”
 
 = Examples =
 
