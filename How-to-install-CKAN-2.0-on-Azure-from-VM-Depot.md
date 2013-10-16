@@ -6,7 +6,7 @@ There are two methods to install CKAN on Azure using the [images available on VM
 
 2. Search for [CKAN in VM Depot](http://vmdepot.msopentech.com/List/Index?sort=Featured&search=ckan).
 
-3. Click on the deployment script link next to the CKAN 2.0 WEB VM located under the star ratings and select a region you want CKAN deployed to.  A script to run will appear.
+3. Click on the deployment script link next to the CKAN 2.0 DB VM located under the star ratings and select a region you want CKAN deployed to.  A script to run will appear.
 
  ![Azure VM Depot deployment script](http://ckan.org/files/2013/06/001-deployment-script.png)
 
@@ -16,7 +16,7 @@ There are two methods to install CKAN on Azure using the [images available on VM
 
  This creates a new VM with DNS_PREFIX ckantest.  Run this script.
 
-5. Now click on the deployment script for CKAN 2.0 DB VM as in point 3 and select the same region as before.
+5. Now click on the deployment script for CKAN 2.0 Web VM as in point 3 and select the same region as before.
 
 6. Copy this script, making sure you use the same DNS_PREFIX as before.  Also **importantly** add a **-c** flag to the command to connect this VM to the previous one.  For example:
 
@@ -38,11 +38,11 @@ There are two methods to install CKAN on Azure using the [images available on VM
 
 3. Click on BROWSE VM DEPOT at the bottom.
 
-4. Find CKAN 2.0 WEB in the library and follow the instructions to install it in the region of your choice.   It will take some time to download this image to your local storage.
+4. Find CKAN 2.0 DB in the library and follow the instructions to install it in the region of your choice.   It will take some time to download this image to your local storage.
 
  ![Azure VM Depot choose VM image](http://ckan.org/files/2013/06/02-choose-image.png)
 
-5. While downloading, you should follow step 4 again but this time select CKAN 2.0 DB.   Make sure you select the same region for both of them when asked.
+5. While downloading, you should follow step 4 again but this time select CKAN 2.0 WEB.   Make sure you select the same region for both of them when asked.
 
 6. Once downloaded make sure you register both VMs by clicking on the register button at the bottom.
 
