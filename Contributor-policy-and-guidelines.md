@@ -1,0 +1,86 @@
+We want the governance and core development of CKAN to reflect this. Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html) our documentation and test infrastructure to support this. We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
+
+Now, we would like to increase the number of CKAN project core contributors - so are detailing how to get involved. Being a core contributor means taking responsibility for the quality and consistency of CKAN - ensuring things are well documented and tested, coming to the developer meetings and helping review pull requests.
+
+We are introducing two major new elements:
+
+1. A ckan **contributor mailing list** for product discussion where new features, changes to infrastructure and other CKAN development discussion will take place (no troubleshooting advice).
+2. **Module Owners**: a set of people who are responsible for specific areas of CKAN and will act as the gatekeepers for merging in new code to their area.
+
+Below we describe the process for becoming a core contributor, what that involves, how to help with pull requests and how core contributors work with module owners (as well as how to become a module owner!).
+
+## Core Contributors
+A core contributor to CKAN is just that - an experienced CKAN developer who contributes back to the main CKAN repository.
+
+### Core contributor perks
+* Come to pull requests/dev meetings on Tuesday’s and Thursday’s - currently done via skype at 12 noon BST
+* Help triage tickets
+* Get a vote on controversial core changes
+* Review pull requests and ideally work closely with a module owner
+* Can become a module owner
+
+### How to become a core contributor
+* Fairly open access - show willingness and active involvement
+* Must care about the CKAN project
+* Sign up to product discussion and ckan dev mailing lists
+* Willingness to contribute and understand the project, read the docs, code guidelines etc.
+* Willing to attend review/dev meetings at least once a fortnight
+* Follow pull request guidelines (if doing code changes)
+* Willingness to review pull requests (see pull request guidelines)
+
+### Current core contributors
+
+* Nigel Babu - [nigelbabu](https://github.com/nigelbabu)
+* Vitor Baptista - [vitorbaptista](https://github.com/vitorbaptista)
+* Irina Bolychevsky - [shevski](https://github.com/shevski)
+* John Glover - [johnglover](https://github.com/johnglover)
+* Sean Hammond - [seanh](https://github.com/seanh)
+* John Martin - [johnmartin](https://github.com/johnmartin)
+* Adrià Mercader - [amercader](https://github.com/amercader)
+* Dominic Moritz - [domoritz](https://github.com/domoritz)
+* David Raznick - [kindly](https://github.com/kindly)
+* Joe Tsoi - [joetsoi](https://github.com/joetsoi)
+
+
+## Module Owners
+Module Owners take responsibility for a particular area of the code. Only module owners should be merging new code into CKAN core.
+
+### What does it mean to be a module owner
+* Responsible for merging in pull requests for the area of code they are responsible.
+* Help advise core contributors in making pull requests or reviewing them for their area.
+* Essentially, have to sign off any code related (substantially) to their area of work with the exception of testing and documentation which any owner can merge unless there are significant structural changes.
+* Insignificant changes or bug fixes to other areas can be merged in by any of the module owners. When in doubt, please contact relevant owner(s) about the change.
+* Any very complicated cross areas need to be looked into by lead dev.
+* Anything that falls out of sections can be reviewed by any module owner. 
+
+### How to become a module Owner
+* Show consistent interest and specialist knowledge for a particular area.
+* Have a lot of your code already reviewed and merged in that area.
+* Get agreement by the other module owners (with special vote by the current module owner). 
+
+### Current Module Owners
+* Lead dev (swapped amongst the module owners)
+* Data model - David Raznick
+* Search - temporarily David Raznick (new applicants welcome)
+* Docs  - Sean Hammond
+* Tests  - temporary Sean Hammond (new applicants welcome)
+* Harvesting  - Adrià Mercader
+* UI & templates - John Martin
+* Spatial  - Adrià Mercader
+* API, logic layer, API consistency - (please apply)
+* Datastore - temporary David Raznick (replacement applicants welcome)
+* i18n (please apply)
+* User interface QA lead (please apply, does not have to be technical)
+* Visualization -  temporarily John Glover
+
+Going forward we want to introduce a code quality champion, a user interface product owner and more dedicated QA leads. Let us know what you think about this.
+
+## Pull Request Review guidelines
+* Deploy the fix to your local ckan instance set up.
+* Check code is up to code guideline standards (eg tests, docs).
+* Ensure tests pass.
+* Check the code does what is intended.
+* Run through user actions related to the issue as well as related actions. This includes testing out API or user interface manually.
+* Leave comments in line or on issue for any needed changes or missed use cases etc.
+* Once you are happy, reassign the PR to the relevant module owner and leave a comment to say you have reviewed and happy to have this merged.
+* Module owners then merges in and closes issue, or offers feedback and reassigns back.
