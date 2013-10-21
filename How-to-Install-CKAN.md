@@ -1,5 +1,7 @@
 Links to wiki pages about installing different versions of CKAN on different operating systems. If you manage to install a version of CKAN on an operating system not listed here, make your own wiki page and add it to this list. List instructions for newer versions of CKAN above instructions for older versions.
 
+[[CKAN hosting guidelines]]
+
 ### Version 2.0
 [[How to Install CKAN 2.0 from source on Ubuntu 12.04 on EC2]]
 
