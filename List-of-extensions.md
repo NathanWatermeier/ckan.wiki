@@ -61,17 +61,10 @@ Spatial widgets developed in mainly by Ordnance Survey (CKAN extension) to searc
 [ckanext-hierarchy](https://github.com/datagovuk/ckanext-hierarchy)
 Organization hierarchy for CKAN
 
-### opendata.admin.ch
-
-[ckanext-noregistration](https://github.com/ogdch/ckanext-noregistration)
-Plugin to disable user registration on a CKAN instance
-
-
 ### data.gc.ca
 
 [ckanext-datatable](https://github.com/open-data/ckanext-datatable)
 An implementation of CKAN's IResourcePreview interface that uses the WET datatables for data.gc.ca
-
 
 
 ### [KATA project](http://www.csc.fi/english/csc/news/news/KATA_pilot/)
@@ -90,6 +83,13 @@ Automatically generates an ID from an URN source for a Resource data type.
 
 [ckanext-irods](https://github.com/kata-csc/ckanext-irods)
 Import information from a collection in iRODS.
+
+
+### opendata.admin.ch
+
+[ckanext-noregistration](https://github.com/ogdch/ckanext-noregistration)
+Plugin to disable user registration on a CKAN instance
+
 
 ## Customisation Extensions
 
