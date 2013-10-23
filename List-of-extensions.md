@@ -63,6 +63,9 @@ Organization hierarchy for CKAN
 
 ### data.gc.ca
 
+[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
+CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew) for improved accessibility and mobile-friendliness.
+
 [ckanext-datatable](https://github.com/open-data/ckanext-datatable)
 An implementation of CKAN's IResourcePreview interface that uses the WET datatables for data.gc.ca
 
@@ -104,9 +107,6 @@ There may be some features in these that are applicable to your installation or 
 
 [ckanext-dgu](https://github.com/datagovuk/ckanext-dgu)
 The core data.gov.uk extension for theme and modifications of package schema etc. Includes Drupal authentication and integration.
-
-[ckanext-wet-boew](https://github.com/open-data/ckanext-wet-boew)
-CKAN v2.0 templates updated to use the [Web Experience Toolkit](https://github.com/wet-boew/wet-boew) for improved accessibility and mobile-friendliness.
 
 [ckanext-canada](https://github.com/open-data/ckanext-canada)
 Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada including Forms and Validation for GoC Metadata Schema (in progress) and tips for Batch import of data
