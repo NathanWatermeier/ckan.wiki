@@ -66,6 +66,12 @@ Organization hierarchy for CKAN
 [ckanext-datatable](https://github.com/open-data/ckanext-datatable)
 An implementation of CKAN's IResourcePreview interface that uses the WET datatables for data.gc.ca
 
+[ckanext-recombinant](https://github.com/open-data/ckanext-recombinant)
+Create per-organization datastore tables and provide combined output
+
+[ckanext-scheming](https://github.com/open-data/ckanext-scheming)
+Easy, shareable custom schemas for datasets and groups (in development)
+
 
 ### [KATA project](http://www.csc.fi/english/csc/news/news/KATA_pilot/)
 
