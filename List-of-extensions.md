@@ -109,7 +109,7 @@ There may be some features in these that are applicable to your installation or 
 The core data.gov.uk extension for theme and modifications of package schema etc. Includes Drupal authentication and integration.
 
 [ckanext-canada](https://github.com/open-data/ckanext-canada)
-Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada including Forms and Validation for GoC Metadata Schema (in progress) and tips for Batch import of data
+Government of Canada CKAN Extension - Extension à CKAN du Gouvernement du Canada including Forms and Validation for GoC Metadata Schema and tools for Batch import of data
 
 [ckanext-ogdch](https://github.com/ogdch/ckanext-ogdch)
 CKAN templates and translations for opendata.admin.ch
