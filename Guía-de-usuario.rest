@@ -1,0 +1,49 @@
+Spanish translation of the `User Guide`_
+
+Esta guía de usuario cubre el uso de la interfaz web de CKAN para organizar, publicar y encontrar datos. CKAN también cuenta con una robusta `API`_ (del inglés Application Programming Interface), que facilita el desarrollo de extensiones y enlaces con otros sistemas informáticos. Para mayor información revisa la `documentación de la API`_.
+
+Cierta funcionalidad de la interfaz web relacionada con la administración del sitio está disponible solamente para usuarios con rol de administradores del sistema, y se encuentran documentados en una `guía por separado`_.
+
+.. contents:: Contenido
+
+=============
+¿Qué es CKAN?
+=============
+
+CKAN es una herramienta para publicar portales de datos abiertos. Se puede comparar con `sistemas de gestión de contenido`_ (CMS, del inglés Content management system) como WordPress, pero con el enfoque en datos, en lugar de páginas y publicaciones de blog. En pocas palabras, permite administrar y publicar colecciones de datos. CKAN es usado por gobiernos locales y nacionales, institutos de investigación, y otras organizaciones que recopilan datos.
+
+Una vez que los datos son publicados, los usuarios pueden explorar y encontrar los datos que necesitan, e inclusive pre-visualizarlos en mapas, gráficas y tablas, independientemente de si sean desarrolladores, periodistas, investigadores, organizaciones de la sociedad civil, ciudadanos, o tu propio equipo.
+
+----------------------
+Conjuntos de datos (datasets) y recursos
+----------------------
+
+En CKAN los datos son publicados en unidades llamadas “datasets” o conjuntos de datos, p. ej. las estadísticas de crimen en una región, los montos de gasto de un departamento o agencia de gobierno, o lecturas de temperatura de diferentes estaciones meteorológicas. Cuando los usuarios busquen datos los resultados serán estos datasets.
+
+Un dataset contiene principalmente dos elementos:
+
+* Metadatos o información acerca de los datos, p. ej. el título, el publicador, la fecha, los formatos disponibles, licencia de uso, etc.
+* Recursos que contienen los datos. Un recurso puede ser un archivo de cualquier formato, como CSV, hojas de cálculo de Excel, XML, PDF, imágenes, `datos enlazados`_ (Linked Data en inglés) en formato RDF, etc. CKAN puede almacenar el recurso internamente o simplemente como un enlace a otra parte. Un dataset puede contener cualquier número de recursos, p. ej. diversos recursos pueden contener datos para diferentes años, o contener los mismos pero en diferentes formatos.
+
+----------------------
+Usuarios, organizaciones y el proceso de autorización
+----------------------
+
+Los usuarios de CKAN pueden registrar cuentas y entrar al sistema. Comúnmente (dependiendo de la configuración del sitio), el registro no es necesario para buscar y descargar datos, pero sí es requisito para las tareas de publicación, es decir, con los permisos apropiados un usuario puede crear y administrar datasets.
+
+Generalmente, cada dataset es publicado por una Organización, y una instancia de CKAN puede tener cualquier número de organizaciones registradas. Por ejemplo, si CKAN es utilizado como portal de datos de un gobierno nacional, las organizaciones podrían ser las diferentes dependencias, departamentos o agencias de dicho gobierno. Estas organizaciones pueden definir su flujo y mecanismos de autorización para administrar su propio proceso de publicación.
+
+Los administradores de una organización pueden sumar usuarios a su organización con diferentes roles, dependiendo del nivel de autorización requerida, y de esta manera los usuarios pueden crear datasets bajo dicha organización.
+
+Normalmente los datasets no pueden ser creados fuera de una organización, sin embargo, es posible configurar CKAN para autorizar el manejo de datasets fuera de una organización y de esta manera permitir la edición a cualquier usuario registrado en el sistema, creando un portal de datos que sigue la filosofía `Wiki`_.
+
+Esta guía cubre la funcionalidad principal de la interfaz de usuario, pero es posible que en diferentes configuraciones de CKAN algunas de estas funcionalidades no se encuentren disponibles o sean diferentes. Por ejemplo, en una instancia oficial de CKAN, el administrador del sitio podría deshabilitar la creación de organizaciones vía la interfaz de usuario. Todas las funcionalidades descritas se puden probar en http://demo.ckan.org.
+
+.. _User Guide: https://github.com/okfn/ckan/wiki/User-guide
+.. _API: http://es.wikipedia.org/wiki/Interfaz_de_programaci%C3%B3n_de_aplicaciones
+.. _documentación de la API: http://docs.ckan.org/en/latest/api.html
+.. _guía por separado: https://github.com/okfn/ckan/wiki/CKAN-sysadmin-guide
+.. _sistemas de gestión de contenido: http://es.wikipedia.org/wiki/Sistema_de_gesti%C3%B3n_de_contenidos
+.. _datos enlazados: http://es.wikipedia.org/wiki/Datos_enlazados
+.. _Wiki: http://es.wikipedia.org/wiki/Wiki
+
