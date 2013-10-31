@@ -39,6 +39,29 @@ Normalmente los datasets no pueden ser creados fuera de una organización, sin e
 
 Esta guía cubre la funcionalidad principal de la interfaz de usuario, pero es posible que en diferentes configuraciones de CKAN algunas de estas funcionalidades no se encuentren disponibles o sean diferentes. Por ejemplo, en una instancia oficial de CKAN, el administrador del sitio podría deshabilitar la creación de organizaciones vía la interfaz de usuario. Todas las funcionalidades descritas se puden probar en http://demo.ckan.org.
 
+=============
+Uso de CKAN
+=============
+
+----------------------
+Registro y acceso
+----------------------
+
+El registro es necesario para la mayoría de las funciones de publicación y personalización, como seguir la actividad de datasets, pero no es requisito para buscar o descargar datos.
+
+Para crear un identificador de usuario, utiliza el enlace "Registro" en la parte superior de cualquier página. CKAN pedirá la siguiente información:
+
+* Nombre de usuario: selecciona un nombre utilizando sólo letras, números y caracteres '-' y '_', p. ej. "rodowi" o "rod_1337".
+* Nombre completo: que será mostrado en tu perfil de usuario.
+* Dirección de correo electrónico: que no será visible a otros usuarios.
+* Contraseña: ingresa la misma contraseña en el campo "Confirmar".
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63TWtFNlhKS1FCZ0k
+
+Si existe problema con algún campo, CKAN te notificará y permitirá corregirlo. Cuando todos los campos son completados correctamente, CKAN crea una cuenta de usuario y automáticamente ingresa al sistema.
+
+Es perfectamente válido tener más de un usuario ligado a una misma cuenta de correo electrónico. Por esta razón, selecciona un nombre de usuario que puedas recordar, ya que será necesario para ingresar al sistema.
+
 .. _User Guide: https://github.com/okfn/ckan/wiki/User-guide
 .. _API: http://es.wikipedia.org/wiki/Interfaz_de_programaci%C3%B3n_de_aplicaciones
 .. _documentación de la API: http://docs.ckan.org/en/latest/api.html
@@ -46,4 +69,3 @@ Esta guía cubre la funcionalidad principal de la interfaz de usuario, pero es p
 .. _sistemas de gestión de contenido: http://es.wikipedia.org/wiki/Sistema_de_gesti%C3%B3n_de_contenidos
 .. _datos enlazados: http://es.wikipedia.org/wiki/Datos_enlazados
 .. _Wiki: http://es.wikipedia.org/wiki/Wiki
-
