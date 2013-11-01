@@ -62,6 +62,68 @@ Si existe problema con algún campo, CKAN te notificará y permitirá corregirlo
 
 Es perfectamente válido tener más de un usuario ligado a una misma cuenta de correo electrónico. Por esta razón, selecciona un nombre de usuario que puedas recordar, ya que será necesario para ingresar al sistema.
 
+-----------------------
+Funcionalidad para publicadores
+-----------------------
+
+Agregar un nuevo dataset
+====================
+
+Es probable que para agregar y editar datasets necesites ser miembro de una Organización. Revisa la sección "Agregar una organización" para mayor información. En demo.ckan.org puedes agregar un dataset sin ser miembro de una organización, con la desventaja de que se pierde cierta funcionalidad.
+
+**Paso 1**. Puedes ingresar a la vista de "Crear Conjunto de datos" de dos maneras.
+
+(a) Selecciona la liga "Conjuntos de datos" en la parte superior de cualquier página. Luego selecciona la liga "Añade un conjunto de datos" que se encuentra arriba de la barra de búsqueda.
+
+(b) Alternativamente, selecciona el enlace "Organizaciones" en la parte superior de una página. Selecciona la organización por la cual se publicará el dataset. Si eres miembro de la organización, ahora puedes seleccionar el botón "Añade un conjunto de datos" arriba de la barra de búsqueda.
+
+**Paso 2**. CKAN pedirá la siguiente información sobre los datos.
+
+* Título: este título será único a lo largo del sitio, sugerimos ser breve pero específico. P. ej. "Densidad poblacional de México por región" es preferible que "Datos de población".
+* Descripción: en este espacio se puede agregar una explicación más completa sobre el dataset, incluyendo información que el usuario necesite al usar los datos, como el origen de éstos.
+* Etiquetas: aquí se definen etiquetas que ayudarán a los usuarios a encontrar los datos y enlazarlos con otros relacionados. Ejemplos podrían ser "fondos", "desastres naturales", "Acapulco". Presiona la tecla de retorno entre etiquetas. Si ingresas una etiqueta incorrecta, puedes presionar la tecla de retroceso para eliminarla antes de guardar el dataset.
+* Licencia: es muy importante incluir información acerca de la licencia para que los usuarios puedan entender cómo utilizar los datos. Si requieres utilizar una licencia diferente a las mostradas, contacta al administrador del sitio.
+* Organización: si eres miembro de una organización, este menú permite seleccionar bajo que organización catalogar el dataset.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63eFdja0tkNlJqT2c
+
+De manera predeterminada el único campo requerido en esta página es el título. Sin embargo, es una buena práctica incluir, al menos, una descripción y una licencia. Es importante asegurarse de que se seleccionó correctamente la organización ya que no se podrá modificar posteriormente. En cualquier otro momento se pueden agregar campos o editarlos.
+
+**Paso 3**. Al finalizar el llenado de los campos, presiona el botón "Siguiente: Agregar Datos".
+
+**Paso 4**. CKAN mostrará la vista de "Agregar datos".
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63eWR3emJCb3ZjcDQ
+
+Éste es el espacio donde se agregan uno o más "recursos" que contienen los datos de este dataset. Selecciona un archivo o liga a los datos escogiendo la opción correcta en la parte superior de esta vista:
+
+* Si vas a compartir una liga o enlace a los datos, como http://ejemplo.com/los-datos.csv, selecciona entonces "Enlaza a un archivo" o "Enlace a una API". Si no estas familiarizado con el término API selecciona simplemente "Enlaza a un archivo".
+* Si los datos que se subirán a CKAN están en archivos de tu computadora, selecciona "Sube un archivo". CKAN mostrará el navegador de archivos para seleccionar alguno.
+
+**Paso 5**. Llena la otra información de esta página. Estos campos no son obligatorios pero es buena práctica llenarlos:
+
+* Nombre: un nombre para este recurso, p. ej. "Atención a emergencias del año 2013". Otros recursos en este mismo dataset pueden tener diferentes nombres.
+* Descripción: una descripción de este recurso.
+* Formato: el formato de archivo de este recurso, p. ej. `CSV`_ (del inglés comma-separated value), XLS, JSON, etc.
+
+**Paso 6**. Si deseas agregar al dataset más recursos (archivos o ligas), selecciona "Guardar y Agregar otro". Al finalizar presiona "Siguiente: Información adicional".
+
+**Paso 7**. CKAN muestra la vista "Datos adicionales".
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63OFpuelFibVVSdm8
+
+Todos los campos de esta pantalla son opcionales. Es considerado buena práctica asegurarse que el autor o el mantenedor es mencionado.
+
+* Autor: el nombre de la persona u organización responsable de la producción de estos datos.
+* Email del Autor: correo electrónico del autor, a donde se dirigen las consultas sobre los datos.
+* Mantenedor / Email del Mantenedor: si es necesario, mencionar una segunda persona responsable
+* Campo Personalizado: si se desea agregar campos adicionales, aquí se puede describir el nombre del campo y su valor, p. ej. "Año de publicación". Cabe recalcar que si se identifica un campo extra requerido en varios datasets, sería buena idea hablar con el administrador del sitio para agregarlo a la forma de manera predeterminada.
+* Añadir grupo: los "grupos" son colecciones de datasets (ver sección sobre la creación de grupos). En este campo se puede agregar el dataset a un grupo existente.
+
+**Paso 8**. Selecciona el botón "Terminar". CKAN crea el dataset y muestra el resultado. ¡Listo! ¡Terminaste!
+
+En estos momentos debes poder encontrar tu dataset escribiendo el título o algún término relevante de la descripción en el campo de búsqueda de cualquier página de CKAN. Para mayor información sobre búsquedas, revisa la sección "Búsqueda de datos".
+
 .. _User Guide: https://github.com/okfn/ckan/wiki/User-guide
 .. _API: http://es.wikipedia.org/wiki/Interfaz_de_programaci%C3%B3n_de_aplicaciones
 .. _documentación de la API: http://docs.ckan.org/en/latest/api.html
@@ -69,3 +131,4 @@ Es perfectamente válido tener más de un usuario ligado a una misma cuenta de c
 .. _sistemas de gestión de contenido: http://es.wikipedia.org/wiki/Sistema_de_gesti%C3%B3n_de_contenidos
 .. _datos enlazados: http://es.wikipedia.org/wiki/Datos_enlazados
 .. _Wiki: http://es.wikipedia.org/wiki/Wiki
+.. _CSV: http://es.wikipedia.org/wiki/CSV
