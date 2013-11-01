@@ -124,6 +124,85 @@ Todos los campos de esta pantalla son opcionales. Es considerado buena práctica
 
 En estos momentos debes poder encontrar tu dataset escribiendo el título o algún término relevante de la descripción en el campo de búsqueda de cualquier página de CKAN. Para mayor información sobre búsquedas, revisa la sección "Búsqueda de datos".
 
+Editar un dataset
+====================
+
+Puedes editar el dataset que creaste o cualquier otro publicado por alguna organización de la que seas miembro.
+
+**Paso 1**. Ve a la página del dataset. Puedes encontrarlo escribiendo el título en la caja de búsqueda de cualquier página.
+
+**Paso 2**. Presiona el botón “Editar” que encontrarás arriba del título del dataset.
+
+**Paso 3**. CKAN muestra la vista “Editar Conjunto de datos”.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63M0UzaWZwdE1XQUE
+
+Puedes editar cualquiera de los campos (título, descripción, etc.), cambiar la visibilidad (Privado/Público), y agregar o eliminar etiquetas o campos personalizados. Para mayor detalle de estos campos, ver “Agregar un nuevo dataset”.
+
+**Paso 4**. Al finalizar presiona el botón “Actualizar Conjunto de datos” para guardar los cambios.
+
+Agregar, borrar, y editar recursos
+====================
+
+**Paso 1**. Ve a la página de “Editar Conjunto de datos” (pasos 1 y 2 de la sección anterior).
+
+**Paso 2**. En el panel izquierdo tenemos opciones para editar recursos. Puedes seleccionar un recurso existente (para editarlo o borrarlo), o seleccionar “Agregar Nuevo Recurso”.
+
+**Paso 3**. Puedes editar la información acerca de un recurso o cambiar el archivo enlazado o almacenado. Para mayor detalle ver los pasos 4 y 5 de “Agregar un nuevo dataset”.
+
+**Paso 4**. Al finalizar la edición, presiona el botón “Actualizar Recurso” (o “Añade” para un nuevo recurso) para almacenar los cambios. Alternativamente, para eliminar un recurso, presiona el botón “Borrar”.
+
+Borrar un dataset
+====================
+
+**Paso 1**. Ve a la página “Editar Conjunto de datos” (revisar la sección correspondiente).
+
+**Paso 2**. Presiona el botón “Borrar”.
+
+**Paso 3**. CKAN mostrará una caja de diálogo de confirmación. Para completar el borrado del dataset selecciona “Confirmar”.
+
+El dataset eliminado no se borra completamente, se esconde para que no sea localizado desde las búsquedas. SIn embargo, al visitar la `URL`_ de dicho dataset se puede ver por aquellos usuarios autorizados, con la etiqueta de “Eliminado”.
+
+Agregar una organización
+====================
+
+En general, cada dataset se publica bajo una organización. Cada organización agrupa ciertos usuarios, quienes pueden modificar los datasets y crear nuevos. Dentro de una organización se pueden asignar diferentes niveles de privilegios de acceso a los usuarios, p. ej. algunos usuarios podrán editar datasets mas no crear nuevos, o crear datasets pero no publicarlos. Cada organización tiene una página principal, donde los usuarios pueden encontrar información acerca de ésta y buscar dentro de los datasets de la organización. Esto permite a diferentes departamentos (o equipos) tener control de sus propias políticas de publicación de datos.
+
+Para crear una organización:
+
+**Paso 1**. Selecciona la liga “Organizaciones” en la parte superior de cualquier página.
+
+**Paso 2**. Presiona el botón “Agregar Organización” que se encuentra debajo de la caja de búsqueda.
+
+**Paso 3**. CKAN muestra la página “Crear una Organización”.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63Nk1jRTJTZFNSYkk
+
+**Paso 4**. Ingresa el nombre de la organización, y opcionalmente, una descripción y liga a una imagen para la página principal de la organización.
+
+**Paso 5**. Presiona “Crear Organización” y CKAN crea la organización y muestra su página principal. En un principio la organización no tendrá datasets.
+
+Ahora puedes cambiar los privilegios de acceso de los usuarios de la organización. Revisar “Administrar una organización” en la siguiente sección. Puedes también crear datasets dentro de la organización; ver “Agregar un nuevo dataset”.
+
+Dependiendo en como CKAN fue configurado, puede que no estés autorizado para crear organizaciones. En tal caso, contacta al administrador del sitio.
+
+Administrar una organización
+====================
+
+Al crear una organización, automáticamente CKAN te convierte en administrador de la organización. Desde la página de la organización deberás ver el botón “Administración del sitio” por arriba de la caja de búsqueda. Cuando seleccionas dicho botón, CKAN muestra la página administrativa de la organización. Esta página tiene las siguientes pestañas:
+
+* Editar: aquí puedes actualizar la información de la organización (título, imagen, etc.).
+* Conjuntos de datos
+* Miembros: aquí puedes agregar, remover, y cambiar roles de acceso para diferentes usuarios dentro de la organización.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63enExRUpMaWhLTU0
+
+De manera predeterminada CKAN habilita a los miembros de las organizaciones con tres roles:
+
+* Miembro: puede ver los datasets privados de la organización.
+* Editor: puede editar y publicar datasets.
+* Administración del sitio: puede agregar, remover y cambiar roles de los miembros.
+
 .. _User Guide: https://github.com/okfn/ckan/wiki/User-guide
 .. _API: http://es.wikipedia.org/wiki/Interfaz_de_programaci%C3%B3n_de_aplicaciones
 .. _documentación de la API: http://docs.ckan.org/en/latest/api.html
@@ -132,3 +211,4 @@ En estos momentos debes poder encontrar tu dataset escribiendo el título o alg�
 .. _datos enlazados: http://es.wikipedia.org/wiki/Datos_enlazados
 .. _Wiki: http://es.wikipedia.org/wiki/Wiki
 .. _CSV: http://es.wikipedia.org/wiki/CSV
+.. _URL: http://es.wikipedia.org/wiki/Localizador_uniforme_de_recursos
