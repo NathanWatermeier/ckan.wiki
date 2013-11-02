@@ -14,9 +14,9 @@ CKAN es una herramienta para publicar portales de datos abiertos. Se puede compa
 
 Una vez que los datos son publicados, los usuarios pueden explorar y encontrar los datos que necesitan, e inclusive pre-visualizarlos en mapas, gráficas y tablas, independientemente de si sean desarrolladores, periodistas, investigadores, organizaciones de la sociedad civil, ciudadanos, o tu propio equipo.
 
-----------------------
+--------------------------------------------
 Conjuntos de datos (datasets) y recursos
-----------------------
+--------------------------------------------
 
 En CKAN los datos son publicados en unidades llamadas “datasets” o conjuntos de datos, p. ej. las estadísticas de crimen en una región, los montos de gasto de un departamento o agencia de gobierno, o lecturas de temperatura de diferentes estaciones meteorológicas. Cuando los usuarios busquen datos los resultados serán estos datasets.
 
@@ -25,9 +25,9 @@ Un dataset contiene principalmente dos elementos:
 * Metadatos o información acerca de los datos, p. ej. el título, el publicador, la fecha, los formatos disponibles, licencia de uso, etc.
 * Recursos que contienen los datos. Un recurso puede ser un archivo de cualquier formato, como CSV, hojas de cálculo de Excel, XML, PDF, imágenes, `datos enlazados`_ (Linked Data en inglés) en formato RDF, etc. CKAN puede almacenar el recurso internamente o simplemente como un enlace a otra parte. Un dataset puede contener cualquier número de recursos, p. ej. diversos recursos pueden contener datos para diferentes años, o contener los mismos pero en diferentes formatos.
 
-----------------------
+------------------------------------------------------
 Usuarios, organizaciones y el proceso de autorización
-----------------------
+------------------------------------------------------
 
 Los usuarios de CKAN pueden registrar cuentas y entrar al sistema. Comúnmente (dependiendo de la configuración del sitio), el registro no es necesario para buscar y descargar datos, pero sí es requisito para las tareas de publicación, es decir, con los permisos apropiados un usuario puede crear y administrar datasets.
 
@@ -62,12 +62,12 @@ Si existe problema con algún campo, CKAN te notificará y permitirá corregirlo
 
 Es perfectamente válido tener más de un usuario ligado a una misma cuenta de correo electrónico. Por esta razón, selecciona un nombre de usuario que puedas recordar, ya que será necesario para ingresar al sistema.
 
------------------------
+---------------------------------
 Funcionalidad para publicadores
------------------------
+---------------------------------
 
 Agregar un nuevo dataset
-====================
+=========================
 
 Es probable que para agregar y editar datasets necesites ser miembro de una Organización. Revisa la sección "Agregar una organización" para mayor información. En demo.ckan.org puedes agregar un dataset sin ser miembro de una organización, con la desventaja de que se pierde cierta funcionalidad.
 
@@ -142,7 +142,7 @@ Puedes editar cualquiera de los campos (título, descripción, etc.), cambiar la
 **Paso 4**. Al finalizar presiona el botón “Actualizar Conjunto de datos” para guardar los cambios.
 
 Agregar, borrar, y editar recursos
-====================
+===================================
 
 **Paso 1**. Ve a la página de “Editar Conjunto de datos” (pasos 1 y 2 de la sección anterior).
 
@@ -164,7 +164,7 @@ Borrar un dataset
 El dataset eliminado no se borra completamente, se esconde para que no sea localizado desde las búsquedas. SIn embargo, al visitar la `URL`_ de dicho dataset se puede ver por aquellos usuarios autorizados, con la etiqueta de “Eliminado”.
 
 Agregar una organización
-====================
+=========================
 
 En general, cada dataset se publica bajo una organización. Cada organización agrupa ciertos usuarios, quienes pueden modificar los datasets y crear nuevos. Dentro de una organización se pueden asignar diferentes niveles de privilegios de acceso a los usuarios, p. ej. algunos usuarios podrán editar datasets mas no crear nuevos, o crear datasets pero no publicarlos. Cada organización tiene una página principal, donde los usuarios pueden encontrar información acerca de ésta y buscar dentro de los datasets de la organización. Esto permite a diferentes departamentos (o equipos) tener control de sus propias políticas de publicación de datos.
 
@@ -187,7 +187,7 @@ Ahora puedes cambiar los privilegios de acceso de los usuarios de la organizaci�
 Dependiendo en como CKAN fue configurado, puede que no estés autorizado para crear organizaciones. En tal caso, contacta al administrador del sitio.
 
 Administrar una organización
-====================
+==============================
 
 Al crear una organización, automáticamente CKAN te convierte en administrador de la organización. Desde la página de la organización deberás ver el botón “Administración del sitio” por arriba de la caja de búsqueda. Cuando seleccionas dicho botón, CKAN muestra la página administrativa de la organización. Esta página tiene las siguientes pestañas:
 
@@ -208,7 +208,7 @@ Búsqueda de datos
 -----------------------
 
 Búsqueda en el sitio
-====================
+=======================
 
 Para encontrar datasets en CKAN teclea en la caja de búsqueda cualquier combinación de términos clave (p. ej. “remesas”, “licitaciones”) y se mostrarán los resultados. Las búsquedas se pueden filtrar por etiquetas, formatos, zona geográfica, y otros campos utilizando los filtros de la columna izquierda.
 
@@ -217,7 +217,7 @@ Los filtros pueden ser de gran ayuda cuando la búsqueda arroja un gran número 
 .. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63cjJ4NVZwcFYyY1E
 
 Búsqueda dentro de una organización
-====================
+======================================
 
 Si deseas buscar datos publicados bajo alguna organización, puedes realizar la búsqueda desde la página principal de ésta.
 
@@ -230,7 +230,7 @@ Si deseas buscar datos publicados bajo alguna organización, puedes realizar la 
 Si la organización es de tu interés puedes optar por recibir notificaciones de cambios utilizando el botón de “Seguir” en la página de ésta. Recibirás notificaciones cuando se publiquen nuevos datasets o existan modificaciones. Para mayor detalle ve la sección “Administración del canal de noticias” de esta guía. Para hacer uso de esta funcionalidad debes tener cuenta de usuario y haber ingresado con tu cuenta al sistema.
 
 Exploración de datasets
-====================
+==========================
 
 Cuando encuentras y seleccionas un dataset de interés, CKAN lo muestra en una página propia que incluye:
 
@@ -249,6 +249,40 @@ La página del dataset también cuenta con otras dos pestañas:
 * Relacionados: ve enlaces a páginas web relacionadas con el dataset.
 
 Si el dataset es de tu interés puedes optar por recibir notificaciones de cambios utilizando el botón de “Seguir” en esta página. Para mayor detalle ve la sección “Administración del canal de noticias” de esta guía. Para hacer uso de esta funcionalidad debes tener cuenta de usuario y haber ingresado con tu cuenta al sistema.
+
+-----------------------
+Personalización
+-----------------------
+
+CKAN ofrece funcionalidad para personalizar la experiencia de búsqueda y publicación de datos. Debes entrar al sistema con cuenta registrada para hacer uso de esta funcionalidad.
+
+Administración del canal de noticias
+========================================
+
+Para entrar al canal de noticias, selecciona el símbolo de la “Pizarra” que encontrarás en seguida de tu nombre en la parte superior de cualquier página. Aquí se mostrarán cambios a los datasets que sigues, y cualquier cambio o adición de datasets de las organizaciones de tu interés. El número del ícono de la pizarra indica las notificaciones sin revisar. Así como seguir datasets y organizaciones, es posible seguir usuarios para ser notificado de cualquier cambio que realizan a datasets.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63WXBUQTk5UUdOQ2M
+
+Para dejar de seguir un dataset, organización o usuario, basta con ir a la página correspondiente de dicha entidad y presionar el botón de “Dejar de seguir”.
+
+Administración del perfil de usuario
+======================================
+
+En cualquier momento puedes cambiar la información que CKAN tiene registrado de tí, incluyendo lo que los otros usuarios pueden ver de tu información. Para realizar modificaciones a esta configuración, selecciona el símbolo de “engrane” en la parte superior de cualquier página.
+
+.. image:: https://drive.google.com/uc?export=download&id=0B1jqgLwknF63dHlvVnRWZjh3V0k
+
+CKAN muestra la página de configuración de usuario, donde puedes actualizar:
+
+* Nombre de usuario
+* Nombre completo
+* Dirección de correo electrónico
+* Acerca de, que básicamente es un párrafo corto que describe al usuario
+* Contraseña
+
+Realiza los cambios necesarios y presiona el botón “Actualizar Perfil”.
+
+Si realizas cambios a tu nombre de usuario, CKAN te sacará de tu cuenta y necesitarás entrar al sistema otra vez con tu nuevo nombre de usuario.
 
 .. _User Guide: https://github.com/okfn/ckan/wiki/User-guide
 .. _API: http://es.wikipedia.org/wiki/Interfaz_de_programaci%C3%B3n_de_aplicaciones
