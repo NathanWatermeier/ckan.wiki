@@ -2,7 +2,7 @@
 
 Version availability in brackets.
 
-**Resource**: A Dataset in CKAN has many Resources. They consist of links to the data itself or sometimes links information about the Dataset. (All versions)
+**Resource**: A Dataset in CKAN has many Resources. They consist of links to the data itself or sometimes link to information about the Dataset. (All versions)
 
 **Datastore**: A feature of CKAN that allows storage of tabular data in CKAN.  (1.8+)
 
