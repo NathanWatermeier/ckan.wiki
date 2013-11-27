@@ -38,14 +38,14 @@ Also there will be an option to clear all the Transformations and start configur
       | UI to Start+---------->|     Request         +-------->|                       |
       | Process    |           |     Stage 1         |         |     Run               |
       +------------+           +---------------------+         |     Stage 1           |
-      |            | on fail   |  Stage 1 result     |         |                       |
-      | Show       |<----------+                     |<--------+                       |
+      |            | if fail   |  Store Stage 1      |         |                       |
+      | Show       |<----------+     Result          |<--------+                       |
       | Stage 1    |           |                     |         +-----------------------+
       | Log        |           |     Request         |         |                       |
       |            |           |     Stage 2         +-------->|     Run               |
       +------------+           +---------------------+         |     Stage 2           |
-      | Show       | on fail   |  Stage 2 result     |         |                       |
-      | Stage 2    |<----------+                     |<--------+                       |
+      | Show       | if fail   |  Store Stage 2      |         |                       |
+      | Stage 2    |<----------+     Result          |<--------+                       |
       | Log        |           |                     |         +-----------------------+
       +------------+           |                     |
       | Show       |<----------+   Report Success    |
