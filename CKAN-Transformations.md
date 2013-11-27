@@ -18,7 +18,7 @@ The model will have one extra table named "transformation" with the following fi
 * complete (BOOL): The transformation process completed this stage successfully.
 
 Each transformation type will have its own set of rules and will call an external 
-service to do the transformation.  The only external service currently supported will be the datapusher.
+service to do the transformation.  The only external service initially supported will be the datapusher.
 The datapusher extension will also manage the moving of the process onto the next stage.
 
 The first stage will normally consist of the datapusher storing the csv/excel data to the datapusher.
@@ -60,5 +60,5 @@ In the datastore tab in the resource edit will have a list of the stages and opt
 Each stage that has been run will have an expandable view of the datapusher log of what happened in that stage, this will be automatically expanded for failure cases.
 
 There will be button to reload the data with the same Transformations. This will be used if you want to reprocess changed underlying resource data.
-There will also be a button to clear all the tranformations and start process again.
+There will also be a button to clear all the transformations and start process again.
 
