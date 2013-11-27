@@ -60,5 +60,4 @@ In the datastore tab in the resource edit will have a list of the stages and opt
 Each stage that has been run will have an expandable view of the datapusher log of what happened in that stage, this will be automatically expanded for failure cases.
 
 There will be button to reload the data with the same Transformations. This will be used if you want to reprocess changed underlying resource data.
-There will also be a button to clear all the transformations and start process again.
-
+There will also be a button to clear all the transformations and start adding tranformations from scratch.
