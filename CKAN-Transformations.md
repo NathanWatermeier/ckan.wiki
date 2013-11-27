@@ -10,7 +10,7 @@ However, in future this could consist of many other transformation options such 
 The model will have one extra table named "transformation" with the following fields.
 
 * id (UUID): Unique id.
-* Resource id (UUID): CKAN resource id.
+* resource_id (UUID): CKAN resource id.
 * transformation_type (TEXT): Type of process.
 * config (JSON string): Config options to pass onto this transformation type.
 * stage (INT): Stage this transformation happens in.
