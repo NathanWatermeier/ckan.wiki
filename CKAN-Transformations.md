@@ -21,7 +21,7 @@ Each transformation type will have its own set of rules and will call an externa
 service to do the transformation.  The only external service initially supported will be the datapusher.
 The datapusher extension will also manage the moving of the process onto the next stage.
 
-The first stage will normally consist of the datapusher storing the csv/excel data to the datapusher.
+The first stage will normally consist of the datapusher storing the csv/excel data to the datastore.
 
 Each stage will call back to CKAN and report how well it went and if it was successful request the next stage if available.  
 If one of the stages fails then the process will stop and the logs against that stage will give information on the failure.
