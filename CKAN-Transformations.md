@@ -59,5 +59,6 @@ Also there will be an option to clear all the Transformations and start configur
 In the datastore tab in the resource edit will have a list of the stages and option to configure the last stage added.
 Each stage that has been run will have an expandable view of the datapusher log of what happened in that stage, this will be automatically expanded for failure cases.
 
-There will be buttons to reload the data with the same Transformations. This will be used if you want to reprocess the  and also to clear all the transformations.
+There will be button to reload the data with the same Transformations. This will be used if you want to reprocess changed underlying resource data.
+There will also be a button to clear all the tranformations and start process again.
 
