@@ -2,7 +2,7 @@
 
 To give CKAN basic data transformation abilities.  These transformations will happen to data within the CKAN datastore.  
 
-This will initially only include basics, like changing the type of a column and renaming a column.  
+This will initially only include basics like importing data into the datastore, changing the type of a column and renaming a column.  
 However, in future this could consist of many other transformation options such as data cleaning, aggregation or normalization.
 
 ## Implementation
