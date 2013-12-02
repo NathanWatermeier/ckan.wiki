@@ -33,13 +33,15 @@ A core contributor to CKAN is just that - an experienced CKAN developer who cont
 * Nigel Babu - [nigelbabu](https://github.com/nigelbabu)
 * Vitor Baptista - [vitorbaptista](https://github.com/vitorbaptista)
 * Irina Bolychevsky - [shevski](https://github.com/shevski)
-* John Glover - [johnglover](https://github.com/johnglover)
 * Sean Hammond - [seanh](https://github.com/seanh)
+* Ross Jones - [rossjones](https://github.com/rossjones)
 * John Martin - [johnmartin](https://github.com/johnmartin)
 * Adrià Mercader - [amercader](https://github.com/amercader)
 * Dominic Moritz - [domoritz](https://github.com/domoritz)
 * David Raznick - [kindly](https://github.com/kindly)
+* David Read - [davidread](https://github.com/davidread)
 * Joe Tsoi - [joetsoi](https://github.com/joetsoi)
+* Ian Ward - [wardi](https://github.com/wardi)
 
 
 ## Module Owners
@@ -65,13 +67,13 @@ Module Owners take responsibility for a particular area of the code. Only module
 * Docs  - Sean Hammond
 * Tests  - temporary Sean Hammond (new applicants welcome)
 * Harvesting  - Adrià Mercader
-* UI & templates - John Martin
+* UI & templates - currently John Martin (please apply)
 * Spatial  - Adrià Mercader
 * API, logic layer, API consistency - (please apply)
 * Datastore - temporary David Raznick (replacement applicants welcome)
 * i18n (please apply)
 * User interface QA lead (please apply, does not have to be technical)
-* Visualization -  temporarily John Glover
+* Visualization - (please apply)
 
 Going forward we want to introduce a code quality champion, a user interface product owner and more dedicated QA leads. Let us know what you think about this.
 
