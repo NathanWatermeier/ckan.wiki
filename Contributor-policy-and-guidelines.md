@@ -65,18 +65,18 @@ Module Owners take responsibility for a particular area of the code. Only module
 
 ### Current Module Owners
 * Lead dev (swapped amongst the module owners)
-* Data model - David Raznick
-* Search - temporarily David Raznick (new applicants welcome)
-* Docs  - Sean Hammond
-* Tests  - temporary Sean Hammond (new applicants welcome)
-* Harvesting  - Adrià Mercader
-* UI & templates - currently John Martin (please apply)
+* **Data model** - David Raznick
+* **Search** - temporarily David Raznick (new applicants welcome)
+* **Documentation**  - Sean Hammond
+* **Tests**  - temporary Sean Hammond (new applicants welcome)
+* **Harvesting**  - Adrià Mercader
+* **UI & templates** - currently John Martin (please apply)
 * Spatial  - Adrià Mercader
-* API, logic layer, API consistency - (please apply)
-* Datastore - temporary David Raznick (replacement applicants welcome)
-* i18n (please apply)
-* User interface QA lead (please apply, does not have to be technical)
-* Visualization - (please apply)
+* **API**, logic layer, API consistency - (please apply)
+* **Datastore** - temporary David Raznick (replacement applicants welcome)
+* **i18n** (please apply)
+* **User interface QA** lead (please apply, does not have to be technical)
+* **Visualization** - (please apply)
 
 Going forward we want to introduce a code quality champion, a user interface product owner and more dedicated QA leads. Let us know what you think about this.
 
