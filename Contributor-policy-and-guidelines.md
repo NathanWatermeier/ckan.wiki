@@ -71,7 +71,7 @@ Module Owners take responsibility for a particular area of the code. Only module
 * **Tests**  - temporary Sean Hammond (new applicants welcome)
 * **Harvesting**  - Adrià Mercader
 * **UI & templates** - currently John Martin (please apply)
-* Spatial  - Adrià Mercader
+* **Spatial**  - Adrià Mercader
 * **API**, logic layer, API consistency - (please apply)
 * **Datastore** - temporary David Raznick (replacement applicants welcome)
 * **i18n** (please apply)
@@ -81,14 +81,14 @@ Module Owners take responsibility for a particular area of the code. Only module
 Going forward we want to introduce a code quality champion, a user interface product owner and more dedicated QA leads. Let us know what you think about this.
 
 ## Pull Request Review guidelines
-* Deploy the fix to your local ckan instance set up.
-* Check code is up to code guideline standards (eg tests, docs).
-* Ensure tests pass.
-* Check the code does what is intended.
-* Run through user actions related to the issue as well as related actions. This includes testing out API or user interface manually.
-* Leave comments in line or on issue for any needed changes or missed use cases etc.
-* Once you are happy, reassign the PR to the relevant module owner and leave a comment to say you have reviewed and happy to have this merged.
-* Module owners then merges in and closes issue, or offers feedback and reassigns back.
+1. Deploy the fix to your local ckan instance set up.
+2. Check code is up to code guideline standards (eg tests, docs).
+3. Ensure tests pass.
+4. Check the code does what is intended.
+5. Run through user actions related to the issue as well as related actions. This includes testing out API or user interface manually.
+6. Leave comments in line or on issue for any needed changes or missed use cases etc.
+7. Once you are happy, reassign the PR to the relevant module owner and leave a comment to say you have reviewed and happy to have this merged.
+8. Module owners then merges in and closes issue, or offers feedback and reassigns back.
 
 ## Contributor Licence Agreements
 As CKAN matures we want to ensure that we protect the legal status of its code with clear copyright to the core, which can at a later stage be transferred to a 'CKAN Foundation' legal entity, if needed. We are in the process of drafting these agreements now and all non-trivial contributions to CKAN will need a signed CLA. [Get in touch](mailto:irina.bolychevsky@okfn.org) if you would like to discuss this with the CKAN Project coordinator.
