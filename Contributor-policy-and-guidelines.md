@@ -1,18 +1,18 @@
 As CKAN moves towards becoming a more [sustainable independent international project](http://ckan.org/2013/10/18/project-ckan/), we want the core development of CKAN to reflect this.
 
-Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html) our documentation and test infrastructure to support this. We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
+Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html), our [documentation](http://docs.ckan.org/en/latest/) and test infrastructure to support this. We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
 
 Now, we would like to increase the number of [CKAN Project](http://ckan.org/2013/10/18/project-ckan/) core contributors - so are detailing how to get involved. Being a core contributor means taking responsibility for the quality and consistency of CKAN - ensuring things are well documented and tested, coming to the developer meetings and helping review pull requests.
 
 We are proposing to introduce two new elements:
 
-1. A **[CKAN contributor mailing list](https://lists.okfn.org/mailman/listinfo/ckan-contributors)** for product discussion where new features, changes to infrastructure and other CKAN development discussion will take place (no troubleshooting advice). [**Currently sticking with ckan-dev**]
+1. A **[CKAN contributor mailing list](https://lists.okfn.org/mailman/listinfo/ckan-contributors)** for product discussion where new features, changes to infrastructure and other CKAN development discussion will take place (no troubleshooting advice). [**For now, we are sticking with ckan-dev**]
 2. **Module Owners**: a set of people who are responsible for specific areas of CKAN and will act as the gatekeepers for merging in new code to their area.
 
 Below we describe the process for becoming a core contributor, what that involves, how to help with pull requests and how core contributors work with module owners (as well as how to become a module owner!).
 
 ## Core Contributors
-A core contributor to CKAN is an experienced CKAN developer who contributes significant code/documentation/tests/reviews back to the main CKAN repository.
+A core contributor to CKAN is an experienced CKAN developer who contributes significant code/documentation/tests back to the main CKAN repository.
 
 ### Core contributor perks
 * Come to pull requests/dev meetings on Tuesday’s and Thursday’s - currently done via skype at 12 noon BST
