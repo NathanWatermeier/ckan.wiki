@@ -14,7 +14,8 @@ Below we describe the process for becoming a core contributor, what that involve
 A core contributor to CKAN is an experienced CKAN developer who contributes significant code/documentation/tests back to the main CKAN repository.
 
 ### Core contributor perks
-* Come to pull requests/dev meetings on Tuesday’s and Thursday’s - currently done via skype at 12 noon BST
+* Come to pull requests/dev meetings on Tuesday’s and Thursday’s - currently done via skype at 12 noon BST - help shape and decide the future of CKAN!
+* Listed on the ckan.org site as a core contributor
 * Help triage tickets
 * Get a vote on controversial core changes
 * Review pull requests and ideally work closely with a module owner
