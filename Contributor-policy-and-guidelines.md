@@ -1,10 +1,12 @@
-As CKAN moves towards becoming a more [sustainable independent international project](http://ckan.org/2013/10/18/project-ckan/), we want the core development of CKAN to reflect this.
+We recently wrote up our plans to make CKAN into a [sustainable independent international project](http://ckan.org/2013/10/18/project-ckan/) and the core development of CKAN should reflect this.
 
-Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html), our [documentation](http://docs.ckan.org/en/latest/) and test infrastructure to support this. We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
+Over the last few months we have been working hard to improve our [contribution guidelines] (http://docs.ckan.org/en/latest/contributing.html), our [documentation](http://docs.ckan.org/en/latest/) and test infrastructure to support greater community contributions and involvement. 
 
-Now, we would like to increase the number of [CKAN Project](http://ckan.org/2013/10/18/project-ckan/) core contributors - so are detailing how to get involved. Being a core contributor means taking responsibility for the quality and consistency of CKAN - ensuring things are well documented and tested, coming to the developer meetings and helping review pull requests.
+We made our [roadmap public] (https://trello.com/b/MkqvtXnH/ckan-roadmap-ideas-requests) and accessible and updated the information for [our processes] (https://github.com/okfn/ckan/wiki/Contributions,-Roadmap-and-Project-Membership).
 
-We are proposing to introduce the notion of **Module Owners** - who are a set of people who are responsible for specific areas of CKAN and will act as the gatekeepers for merging in new code to their area.
+Now, we are detailing how to get involved and become a [CKAN Project](http://ckan.org/2013/10/18/project-ckan/) core contributor. Being a core contributor means taking responsibility for the quality and consistency of CKAN - ensuring things are well documented and tested, coming to the developer meetings and helping review pull requests.
+
+To help the process, we are proposing to introduce the notion of **Module Owners** - who are a set of people responsible for specific areas of CKAN and will act as the gatekeepers for merging in new code to their area.
 
 Below we describe the process for becoming a core contributor, what that involves, how to help with pull requests and how core contributors work with module owners (as well as how to become a module owner!).
 
@@ -88,4 +90,4 @@ Going forward we want to introduce a code quality champion, a user interface pro
 8. Module owners then merges in and closes issue, or offers feedback and reassigns back.
 
 ## Contributor Licence Agreements
-As CKAN matures we want to ensure that we protect the legal status of its code with clear copyright to the core, which can at a later stage be transferred to a 'CKAN Foundation' legal entity, if needed. We are in the process of drafting these agreements now and all non-trivial contributions to CKAN will need a signed CLA. [Get in touch](mailto:irina.bolychevsky@okfn.org) if you would like to discuss this with the CKAN Project coordinator.
+As CKAN matures we want to ensure that we protect the legal status of its code with clear copyright ownership of the core code, which can at a later stage be transferred to a 'CKAN Foundation' legal entity, if needed. We are in the process of drafting these agreements now and all non-trivial contributions to CKAN will need a signed CLA. [Get in touch](mailto:irina.bolychevsky@okfn.org) if you would like to discuss this with the CKAN Project coordinator.
