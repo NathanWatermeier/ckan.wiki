@@ -11,35 +11,42 @@
    * - organization
      - dataset editing permissions
      - 0 or 1
-     - N/A
+     - 1
      - sysadmin only?
      - yes
      - no
    * - dataset type
      - dataset schema
      - 1
-     - N/A
+     - 1
      - sysadmin only?
      - no
      - yes
    * - group
      - none
      - 0+
-     - yes
+     - 1+*
      - group editors
      - yes
-     - for group types
+     - *yes for >1 type
    * - tag vocabulary
      - none
      - 0+
-     - yes
+     - 1+
      - dataset editors
      - no
      - yes
    * - tag
      - none
      - 0+
-     - no
+     - 1
      - dataset editors
      - no
      - no
+
+* effect: other effects
+* number/dataset: the number of options per dataset
+* types/dataset: the number of groups of options per dataset
+* can change: who may modify this classification
+* extra info: can extra information be stored with each option
+* custom plugin req'd: custom CKAN extension code required
