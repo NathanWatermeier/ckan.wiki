@@ -1,3 +1,6 @@
+Classification Methods
+======================
+
 organization
 ------------
 Dataset organizations are about auth, for controlling who can view, edit, create and publish datasets.
@@ -21,8 +24,10 @@ tag
 Completely free-form tagging
 
 
+Method Comparison
+=================
 
-.. list-table:: Dataset Classification
+.. list-table:: Dataset classification method comparison
    :header-rows: 1
 
    * - method
