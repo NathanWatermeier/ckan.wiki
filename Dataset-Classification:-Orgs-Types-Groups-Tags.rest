@@ -44,9 +44,10 @@
      - no
      - no
 
-* effect: other effects
-* number/dataset: the number of options per dataset
-* types/dataset: the number of groups of options per dataset
-* can change: who may modify this classification
-* extra info: can extra information be stored with each option
+* method: the dataset classification method chosen
+* effect: effects of the options selected
+* number/dataset: the number of options allowed per dataset
+* types/dataset: the number of groups of options available
+* can change: who may modify options for a dataset
+* extra info: extra information may be stored with each option
 * custom plugin req'd: custom CKAN extension code required
