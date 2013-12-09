@@ -7,9 +7,13 @@ organization
 ------------
 Dataset organizations for people who are publishing data. They are for controlling who can view, edit, create and publish datasets.
 
+Organizations are one of the default facets in the dataset search pages. Also the organization dataset search at ``/organization/{name}`` shows all dataset types for the given organization.
+
 dataset type
 ------------
 Dataset types are for when you want to have different types of datasets that have different schemas.
+
+URLs are automatically added for searching different datasets types. ``/dataset`` is the default type and search page, showing only "dataset"-type datasets. A new dataset type e.g. "application" would automatically be given the search page ``/application``, showing only that type of dataset.
 
 group
 -----
@@ -17,14 +21,21 @@ Groups are for people who are consuming datasets.  Use groups when you want to g
 
 Unlike with organizations, being a member of a group doesn't give you permission to create or edit the datasets in the groups, groups are about collecting existing datasets together into groups, they're not about publishing datasets.
 
+Groups are one of the default facets in the dataset search pages. Also the group dataset search at ``/group/{name}`` shows all dataset types for the given group.
+
+Different group types are supported by writing a CKAN extension. This extension will need to provide a controller or other way of actually create non-default group types.
+
 tag vocabulary
 --------------
 Tag vocabularies are just for when you want to add a custom field to the dataset schema, e.g. "Genre", and you want that field to be a drop-down list with a fixed number of possible values. There's an API for adding and removing from the list of possible values.
+
+Tag vocabularies must be added to facets by a CKAN extension, there is no default interface for showing only datasets with a tag from a tag vocabulary.
 
 tag
 ---
 Completely free-form tagging
 
+Tags are one of the default facets in the dataset search pages.
 
 Method Comparison
 =================
