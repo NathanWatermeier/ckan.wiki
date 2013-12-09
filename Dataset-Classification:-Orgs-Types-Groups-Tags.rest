@@ -1,0 +1,45 @@
+.. list-table:: Dataset Classification
+   :header-rows: 1
+
+   * - method
+     - effect
+     - number/dataset
+     - types/dataset
+     - can change
+     - extra info
+     - custom plugin req'd
+   * - organization
+     - dataset editing permissions
+     - 0 or 1
+     - N/A
+     - sysadmin only?
+     - yes
+     - no
+   * - dataset type
+     - dataset schema
+     - 1
+     - N/A
+     - sysadmin only?
+     - no
+     - yes
+   * - group
+     - none
+     - 0+
+     - yes
+     - group editors
+     - yes
+     - for group types
+   * - tag vocabulary
+     - none
+     - 0+
+     - yes
+     - dataset editors
+     - no
+     - yes
+   * - tag
+     - none
+     - 0+
+     - no
+     - dataset editors
+     - no
+     - no
