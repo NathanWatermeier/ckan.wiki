@@ -1,3 +1,27 @@
+organization
+------------
+Dataset organizations are about auth, for controlling who can view, edit, create and publish datasets.
+
+dataset type
+------------
+Dataset types are for when you want to have different types of datasets that have different schemas.
+
+group
+-----
+Groups are for when you want to group datasets together under a theme e.g. climate data etc. You don't want just anyone to be able to add datasets to your carefully curated climate group, so only users who are members of the group are allowed to add datasets to or remove them from the group.
+
+Unlike with organizations, being a member of a group doesn't give you permission to create or edit the datasets in the groups, groups are about collecting existing datasets together into groups, they're not about publishing datasets.
+
+tag vocabulary
+--------------
+Tag vocabularies are just for when you want to add a custom field to the dataset schema, e.g. "Genre", and you want that field to be a drop-down list with a fixed number of possible values. There's an API for adding and removing from the list of possible values.
+
+tag
+---
+Completely free-form tagging
+
+
+
 .. list-table:: Dataset Classification
    :header-rows: 1
 
