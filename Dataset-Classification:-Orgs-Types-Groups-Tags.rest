@@ -1,6 +1,8 @@
 Classification Methods
 ======================
 
+CKAN has an abundance of methods to classify datasets. This wiki page attempts to highlight the differences between each method. Maybe one day this page will grow into a proper part of the CKAN docs.
+
 organization
 ------------
 Dataset organizations for people who are publishing data. They are for controlling who can view, edit, create and publish datasets.
