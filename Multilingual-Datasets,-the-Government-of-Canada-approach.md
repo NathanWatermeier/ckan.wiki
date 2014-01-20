@@ -10,16 +10,19 @@ We add a new dataset field: `language`.
 
 This field contains a list of ISO639-2/T three letter language code, ISO3166-1 three letter country code pairs.  The language and country codes are joined with a semicolon and space, and the pairs are joined with a vertical bar.
 
-For our datasets this field will always contain the value: "`eng; CAN | fra; CAN`".  This is interpreted as :
+For our datasets this field will always contain the value: "`eng; CAN | fra; CAN`". Note: this will be changed to follow BCP-47 in the future (eg. "fr" instead of "fra"). This is interpreted as :
 
 1. the language found in all translated fields is Canadian English, e.g. `title`, `notes`... contain Canadian English text
-2. Canadian French versions of translated fields are stored as *original field name* + `_fra`, e.g. `title_fra`, `notes_fra`... contain Canadian French text
+2. Canadian French versions of translated fields are stored as *original field name* + `_fra`, e.g. `title_fra`, `notes_fra`... contain Canadian French text (will become `*_fr` in the future)
 3. Choice fields will contain both Canadian English and Canadian French in the same string separated by a vertical bar and spaces, e.g. "`Annually | Annuel`"
 4. Very few special characters are allowed in tags so we use a different approach with tag vocabularies.  Tags vocabulary tags will contain *Canadian English tag name* + (two spaces) + *Canadian French tag name*, e.g.
    ```
    "Economics and Industry  Économie et industrie"
    ```
-5. The `tags` field for free-form tagging is not used because tags can't be easily associated with a particular language, we have chosen to use new `keywords` and `keywords_fra` fields with comma-separated tags stored as a text values instead.
+
+   This might be changed in the future to use have only a single language and use the multilingual extension for the other.
+
+5. The `tags` field for free-form tagging is not used because tags can't be easily associated with a particular language, we have chosen to use new `keywords` and `keywords_fra` (`keywords_fr` in the future) fields with comma-separated tags stored as a text values instead.
 
 Some of our "translated fields" are actually URLs, where the different language versions are URLs pointing to information in the correct language.  These are used for linking to the web site for the program responsible for the dataset or for supporting human-readable materials, not for the actual resource URLs.
 
