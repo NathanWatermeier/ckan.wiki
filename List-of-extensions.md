@@ -90,9 +90,6 @@ Shibboleth identification plugin.
 [ckanext-urn](https://github.com/kata-csc/ckanext-urn)
 Automatically generates an ID from an URN source for a Resource data type.
 
-[ckanext-irods](https://github.com/kata-csc/ckanext-irods)
-Import information from a collection in iRODS.
-
 
 ### opendata.admin.ch
 
