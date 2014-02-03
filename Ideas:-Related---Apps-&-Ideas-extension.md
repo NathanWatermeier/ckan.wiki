@@ -1,5 +1,8 @@
 ## General
+
 We want to let people promote re-uses of data on CKAN instances and relate their app or visualization or story to the relevant datasets within the portal. There should also be a site-wide 'marketplace' for all the apps etc that have been added so that users of the site can search through and find valuable apps.
+
+_seanh: Is the related feature just for promoting reuses of data then? In the past I've talked about using it to put data in context, e.g. to provide documents with details about how the data was collected, manuals for working with the data, etc. As well as linking to things that have been done with the data, e.g. analyses. (One of the 5 stars of open data is that data should be put in context.)_
 
 We would also want to give portal owners and dataset owners a way to moderate these additions, but also showcase them, potentially adding their own (internal, existing) re-uses of their data.
 
