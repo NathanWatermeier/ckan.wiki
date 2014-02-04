@@ -355,20 +355,62 @@ We want to let:
 
 Note that site admins or organization admins may add their own data reuses to the site, so they may be playing the role of data reusers as well.
 
-## Use cases
-* As a re-user I want to showcase cool things I've done with the portal's data both on the dataset(s) it relates to and across the site so that my idea/app/story reaches a wider audience.
-* As a dev-user I want to link to my app from the data portal (not necessarily specific to a dataset) to get more users and show off what I've done with open data.
-* As a user I want to see any visualisation / articles or apps that have been written for this data since it may be more useful to me than just the data itself - on dataset page.
-* As a user I want to see what apps / visualisations / etc already exist to get ideas for myself or because I'm looking for interesting apps - site wide & on dataset page.
-* As a user I want to be able to search through all the related items to see if what I need (e.g. an app about hospital ratings in London) already exists.
-* As a publisher I want to see what value is being made of my data.
-* As a re-user I want to be able to associate more than one dataset to my related item so represent what data sources my related item uses and to showcase it in all relevant contexts.
-* As an org or group admin, I want to see all the apps/ideas related to datasets in my org or group to see how valuable and interesting the data is to re-users and be motivated to open up more data in better quality!
-* As an org admin I want to be able to delete related items from my datasets if they are irrelevant or spam so as not to pollute my dataset pages.
-* As an org admin I want to be able to turn on 'moderation' and hence moderate related item additions to datasets belonging to my organization in a queue where I can approve or delete user added items. Approval puts them live on the dataset page. This is so I can quality check any additions.
+User stories
+-------------
+
+Note: the format of a user story is:
+
+> As a *ROLE*, I want to *DESIRE* so that *BENEFIT*
+
+_seanh: I've removed several phrases like "on dataset page", "site wide & on dataset page", etc. from the user stories below because I think that's a concrete user interface decision that probably doesn't belong in the user stories. But let it be known that Ira would like data reuses to appear both on dataset pages and on a site-wide marketplace page!_
+
+
+### Data reuser user stories
+
+* As a data reuser I want to show the cool things I've done with a site's data so that my reuses reache a wider audience.
+
+* As a reuser I want to be able to associate multiple datasets with each of my data reuses so that I can represent all of the datasets that each of my reuses uses.
+
+* As a reuser I want to be able to associate my data reuse with multiple datasets so that I can showcase my reuse in all the relevant contexts.
+
+_seanh: The last two user stories are very similar but I think there are two different cases here. The first one is: someone is looking at a data reuse, and they want to see what datasets it was made from. So going from the reuse to the datasets. The second one is: someone is looking at a dataset (or multiple datasets, e.g. a group, organization, tag, dataset search result...), and they want to see what reuses have been made from that/those dataset(s). So going from the dataset(s) to the data reuse(s). Together, these two user stories imply a many-many relationship between datasets and data reuses._
+
+
+### Site visitor user stories
+
+* As a visitor I want to see any re-uses that have been made with this/these dataset(s) since they may be more useful to me than just the data itself.
+
+_seanh: This could apply to the page for an individual dataset (i.e. a dataset's reuses should be shown somewhere on the dataset's page), but it could also apply to any pages where multiple datasets are listed, e.g. group and organization pages, dataset search results._
+
+* As a visitor, I want to be able to see what datasets this data reuse was made from, so that... ?
+
+* As a visitor I want to see what data re-uses exist so that I can get ideas for myself or because I'm looking for interesting re-uses.
+
+* As a visitor I want to be able to search through all the data re-uses so that I can see if what I need (e.g. an app about hospital ratings in London) already exists.
+
+
+### Data publisher user stories
+
+* As a data publisher I want to see what reuses have been made from my data so that I can see what value is being made of my data.
+
+* As an organization or group admin, I want to see all the reuses that have been made of the datasets in my organization or group so that I can see how valuable and interesting the data is to re-users and be motivated to open up more data in better quality!
+
+_seanh: Those last two are kind of the same user story, I think one of them was meant to be about showing data reuses on the dataset pages, the other about showing them on the group and organization pages._
+
+* As an organization admin I want to be able to delete data reuses from my datasets if they are irrelevant or spam so that they don't pollute my dataset pages.
+
+* As an organization admin I want to be able to moderate new data reuses that are added to my datasets in a queue where I can approve or delete the items so that I can quality check any additions.
+
+_seanh: Presumably they will also need to moderate data reuse edits. What about deletions?_
+
 * As a sysadmin I want a way to moderate related item additions centrally for all items being added to the portal.
 
-## Specific changes from current state
+_seanh: ...so that? I don't have to visit every organization's page one-by-one? It seems like the data reuse moderation page for a given user should show a queue of all the data reuses that user can moderate. If the user is an admin of multiple organizations, they'd see reuses from each of those orgs. If they're a sysadmin, they'd see all reuses._
+
+
+Specific changes from current state
+-----------------------------------
+
 * Add search bar and standardise filters to be across top of page on site-wide index: https://github.com/okfn/ckan/issues/333
 * Add ability to associate datasets to related items. Should be a link and part of the related item info. This would allow related items to be added centrally, but still associate and show up on dataset pages. (https://github.com/okfn/ckan/issues/335 + https://github.com/okfn/ckan/issues/465)
   * Allow editing/deleting of related items from anywhere when you have the auth to do so (i.e. if you are owner of the related item, or sysadmin) https://github.com/okfn/ckan/issues/334
