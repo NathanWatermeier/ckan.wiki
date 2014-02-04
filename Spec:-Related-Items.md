@@ -336,7 +336,8 @@ haven't looked into these but it would probably be really good to write a
 complete new-style tests for the feature and delete all of these old ones.
 
 
-## General
+New implementation
+==================
 
 We want to let people promote re-uses of data on CKAN instances and relate their app or visualization or story to the relevant datasets within the portal. There should also be a site-wide 'marketplace' for all the apps etc that have been added so that users of the site can search through and find valuable apps.
 
