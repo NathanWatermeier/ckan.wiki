@@ -339,11 +339,21 @@ complete new-style tests for the feature and delete all of these old ones.
 New implementation
 ==================
 
-We want to let people promote re-uses of data on CKAN instances and relate their app or visualization or story to the relevant datasets within the portal. There should also be a site-wide 'marketplace' for all the apps etc that have been added so that users of the site can search through and find valuable apps.
+Aims
+----
 
-_seanh: Is the related feature just for promoting reuses of data then? In the past I've talked about using it to put data in context, e.g. to provide documents with details about how the data was collected, manuals for working with the data, etc. As well as linking to things that have been done with the data, e.g. analyses. (One of the 5 stars of open data is that data should be put in context.)_
+The "related items" feature (to be renamed, probably) is about *re-uses* of data, e.g. apps, visualizations, stories, etc. that use the data from a CKAN site.  
+_seanh: It may not have been clear previously that "related items" were only meant for reuses of data. You might have posted, for example, a document about how the data was collected as a related item. In this new spec, we've decided to make the feature specifically about data reuses. We should probably rename the feature to "data reuses" or something to that effect._
 
-We would also want to give portal owners and dataset owners a way to moderate these additions, but also showcase them, potentially adding their own (internal, existing) re-uses of their data.
+We want to let:
+
+1. Site maintainers promote data reuses on their CKAN sites
+2. Data reusers relate their data reuses to the relevant datasets within the CKAN site
+3. Site visitors search for and find valuable reuses
+4. Site admins and dataset owners moderate reuses
+5. Site admins and dataset owners showcase the best reuses
+
+Note that site admins or organization admins may add their own data reuses to the site, so they may be playing the role of data reusers as well.
 
 ## Use cases
 * As a re-user I want to showcase cool things I've done with the portal's data both on the dataset(s) it relates to and across the site so that my idea/app/story reaches a wider audience.
