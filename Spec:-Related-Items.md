@@ -367,7 +367,7 @@ _seanh: I've removed several phrases like "on dataset page", "site wide & on dat
 
 ### Data reuser user stories
 
-* As a data reuser I want to show the cool things I've done with a site's data so that my reuses reache a wider audience.
+* As a data reuser I want to show the cool things I've done with a site's data so that my reuses reach a wider audience.
 
 * As a reuser I want to be able to associate multiple datasets with each of my data reuses so that I can represent all of the datasets that each of my reuses uses.
 
