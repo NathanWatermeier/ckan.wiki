@@ -355,6 +355,19 @@ We want to let:
 
 Note that site admins or organization admins may add their own data reuses to the site, so they may be playing the role of data reusers as well.
 
+
+What do we call the feature?
+----------------------------
+
+_seanh: I don't think related items is a very good name, it's too abstract and doesn't suggest what the feature is for or what it does. Related media is even worse. Apps & ideas doesn't seem right because related items can be more than just apps and ideas. Also I don't think an "idea" is a very good type for a related item, concrete types are better e.g. blog post, news article, application. If the feature is meant to be about showing reuses of data, could we call it something like Data reuses?_
+
+
+What should the types of related item be?
+-----------------------------------------
+
+They are currently API, application, idea, news article, paper, post or visualization. I'd suggest removing idea from that last as it's not concrete. Also rename paper to research paper, since I think that's what it's supposed to be for. Also add other as a type.
+
+
 User stories
 -------------
 
