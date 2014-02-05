@@ -485,11 +485,16 @@ This is an attempt to list the specific changes and additions that will get us f
 
   * Same question as above when someone edits a related item and changes what datasets it belongs to.
 
+  * Even if someone just edits a related item and doesn't change its list of datasets, they may completely
+    change the title, description, image and link to something else, then if this change is approved by
+    a moderator from organization A, members of organization B and C may see one of their related items
+    being changed to something they don't want.
+
   * What if someone has edited a related item and removed it from a dataset that I own? Do I get to
     moderate that edit, and prevent them from removing it?
 
   * What if someone changes the description of a related item, and in the same edit also changes what
-    datasets it belongs to, and then a moderate who doesn't want it on their dataset rejects the change?
+    datasets it belongs to, and then a moderator who doesn't want it on their dataset rejects the change?
     Is the edited description also lost?
 
   * It seems like maybe related items should not be related to datasets, but rather
