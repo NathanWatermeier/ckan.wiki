@@ -365,7 +365,7 @@ _seanh: I don't think related items is a very good name, it's too abstract and d
 What should the types of related item be?
 -----------------------------------------
 
-They are currently API, application, idea, news article, paper, post or visualization. I'd suggest removing idea from that last as it's not concrete. Also rename paper to research paper, since I think that's what it's supposed to be for. Also add other as a type.
+They are currently API, application, idea, news article, paper, post or visualization. I'd suggest removing idea from that list as it's not concrete. Also rename paper to research paper, since I think that's what it's supposed to be for. Also add "other" as a type.
 
 
 User stories
@@ -429,6 +429,12 @@ _seanh: I've tried to order these with the easiest changes (those that have fewe
 
 ### Refactoring and tests
 
+**Update**: Since it sounds like we may be rewriting related items as an
+extension and using a group type to implement the related items, that would be
+a complete rewrite so there wouldn't be any point in refactoring or testing the
+existing implementation (which would be deleted). In that case ignore this
+section.
+
 * Various technical refactorings, tests, etc. (See the description of the current implementation above.)
 
 This would be some time investment for no immediate again (in terms of user-visible feature changes) but I think it's worth doing first because it'll make the following steps go smoother and the final result better.
@@ -436,14 +442,19 @@ This would be some time investment for no immediate again (in terms of user-visi
 
 ### Move the feature into a core extension
 
-Speaks for itself.
+Speaks for itself. Note there has been talk of implementing related items as
+either a package type or a group type, so that would be a rewrite from scratch
+not just moving the existing code, see implementation details below.
 
 
 ### Documentation
 
 If the feature is moved into an extension, then some docs will need to be added to the maintainer's guide to explain how to enable it. This would also be the place to document any configuration settings (e.g. moderation on/off). This may be a very short doc!
 
-Docs for the feature should also be added to the user guide.
+**Update**: Actually there is already a small
+[Apps & Ideas page in the docs](http://docs.ckan.org/en/latest/maintaining/apps-ideas.html) so we should update that (and probably rename it).
+
+Docs for the feature should also be added to the user guide as well.
 
 
 ### Add related items to group and organization pages
@@ -490,82 +501,183 @@ On the `/related` page. Also on group and org pages?
 
 Design mockups needed to show exactly how the page will look, what filters and sorting options are wanted, etc.
 
-
-### Implement related item moderation
-
-When moderation is enabled the "dataset owners" (anyone who can edit the dataset, currently any editor or admin of the dataset's organization by default I think) have to approve (or deny) any new related items or edits to related items.
-
-Where will the moderation interface go, and how will it be designed? It needs to show the user a list of the new or edited related items that are awaiting their moderation, with approve or deny buttons, it needs to distinguish new items from edited ones, and for edited ones it needs to have some way of showing them what was edited or showing them the difference between the old or the new version or showing them what the old and new versions looked like or something.
-
-From the user stories we want org admins to be able to moderate any related item in their org,
-but also sysadmins to be able to moderate any related items at all, site-wide. Also a user may be an admin of more than one org. So it seems like the page with the moderation queue belongs in a tab on the user dashboard, rather than in a tab on the organization page? Then it can just show a queue of all items that user is authorized to moderate.
-
-How do we want dataset owners to get notified when there is something waiting for them to moderate? I'd suggest building this on top of the existing activity streams dashboard and email notifications work, but separating out "notifications" (that require an action from the user) onto a separate tab and in separate emails from the "activities" (which are just "someone updated some dataset" etc).
-
-How do we want related item creators/editors to get notified when their submission gets approved or denied? I guess they should also get a notification on their dashboard and in their email. Do we allow the moderators to give a message saying why it was denied?
-
-What happens to a denied new item or edited item, is it simply deleted? Or is it kept somewhere that only the author can access it, so they can edit it again (maybe responding to comments from the moderator who denied it) and try resubmitting?
-
-Is there existing work on moderating datasets that this could be related to?
+Note that the `/group` page already implements simple searching for groups, so
+if related items are going to be reimplemented as a group type (see below) they
+would get this for free.
 
 
 ### Allow multiple datasets to be related to a single related item.
 
-This one is complicated. I think when you start to consider how the user interface will work and especially how authorization to create and edit related items and moderation will work, then there are a lot of open questions here.
+This one is complicated. I think when you start to consider how the user
+interface will work and especially how authorization to create and edit related
+items and moderation will work, then there are a lot of open questions here.
 
-* The create/edit related item form will need to handle multiple related items
+* The create/edit related item form will need to handle multiple related
+  datasets
 
-* Interface for related items to be added centrally and associated with multiple datasets.
-  (Instead of having to first navigate to a particular dataset and then click its _add related item_
-  button.
+* There needs to be two ways to connect a related item to a dataset:
 
-* When related items are displayed (or on the related item pages, if we add those)
-  it will have to show the list of datasets the item is related to, not just one
+  1. Go to the dataset's page and from there search for related items and add
+     them to the dataset.
 
-* What about items that are related to some public datasets and some private datasets?
-  Will we allow this? If so, we'll have to hide the private datasets from the item's list of related
-  datasets (unless the viewer is allowed to see those datasets). If the item isn't related to any
-  dataset that the user is allowed to see, then we should hide the item from the user entirely.
+     For example you have to edit the dataset, and somewhere on the form there
+     is a related items section where you can add one or more related items.
+     But since the people who are allowed to add related items might not be
+     allowed to edit the dataset itself, I think we need a separate
+     "add some related items to this dataset" button and form.
 
-  _seanh: I think this is a bad idea, it's too complicated, it won't be clear to users creating and editing
-  related items whether the items will be public or private or exactly who will be able to see them.
-  With datasets it's simple: anyone can see a public dataset, only members of a dataset's organization can
-  see a private dataset, and each dataset belongs to one organization. If related items can be related to
-  different datasets _from different organizations_ then I think it becomes too complicated from the user's
-  point of view._
+  2. Go to the related item's page, and from there search for datasets to add
+     to the related item.
 
-  Currently you have to go to a particular dataset's page and click the add related item button to add an
-  item to that dataset. Ira wants a general "add a related item to this site" button somewhere, that takes
-  you to a form where you can select multiple datasets that the item should be added to.
+  Note that if we're going to implement related items as a group type, then
+  groups have this same problem (not yet solved) of wanting an interface to add
+  groups tp datasets _and_ an interface to add datasets to groups. So we could
+  solve the problem for both groups and related items at once.
 
-* How do items related to multiple datasets interact with authorization to create and edit the items, and 
-  moderation of related item creations and edits? This seems to get quite tricky...
+* There needs to be a site-wide *add a related item to this site* button,
+  not just the *add a related item to this dataset* button on the dataset page.
 
-  * A new related item is created, and related to 3 datasets that belong to different organizations.
-    Who gets to moderate this? What if someone from organization A approves the item, and it then gets
-    added to organizations B and C as well?
+* When related items are displayed (or on the related item pages, if we add
+  those) it will have to show the list of datasets the item is related to, not
+  just one
 
-  * Same question as above when someone edits a related item and changes what datasets it belongs to.
+* What about items that are related to some public datasets and some private
+  datasets? Will we allow this? If so, we'll have to hide the private datasets
+  from the item's list of related datasets (unless the viewer is allowed to see
+  those datasets). If the item isn't related to any dataset that the user is
+  allowed to see, then we should hide the item from the user entirely.
 
-  * Even if someone just edits a related item and doesn't change its list of datasets, they may completely
-    change the title, description, image and link to something else, then if this change is approved by
-    a moderator from organization A, members of organization B and C may see one of their related items
-    being changed to something they don't want.
+  _seanh: I think this might be a bad idea, it's too complicated, it won't be
+  clear to users creating and editing related items whether the items will be
+  public or private or exactly who will be able to see them.  With datasets
+  it's simple: anyone can see a public dataset, only members of a dataset's
+  organization can see a private dataset, and each dataset belongs to one
+  organization. If related items can be related to different datasets _from
+  different organizations_ then I think it becomes too complicated from the
+  user's point of view._
 
-  * What if someone has edited a related item and removed it from a dataset that I own? Do I get to
-    moderate that edit, and prevent them from removing it?
+* How do items related to multiple datasets interact with authorization to
+  create and edit the items, and moderation of related item creations and
+  edits?
 
-  * What if someone changes the description of a related item, and in the same edit also changes what
-    datasets it belongs to, and then a moderator who doesn't want it on their dataset rejects the change?
-    Is the edited description also lost?
+  We can't have dataset owners moderating the creating and editing of related
+  items as such when related items may be related to more than one dataset,
+  because then either:
 
-  * Probably many more questions like this
+  1. You have a situation where a dataset owner from organization A can
+     approve a related item, and it also shows on datasets of organizations B
+     and C even though they didn't approve it, or
+  2. You have a situation where every related organization has to approve an
+     item before it can appear
 
-  * How will the UI for related items work, when a related item no longer belongs to one dataset?
+  Instead we propose to let dataset owners moderate whether the related items
+  appear on their dataset's pages.
 
-    For example if we want to have pages for related items (suggested above), what will be the breadcrumbs
-    on those pages / where will those pages be in the navigation hierarchy? The obvious location is
-    `/dataset/my_dataset/related/my_related_item`, but if the related item no longer belongs to one dataset
-    that doesn't work.
+  Note that groups currently have this same problem (currently unsolved), so
+  if related items are implemented as a group type then we can fix this for
+  both related items and groups at once.
 
-    Design mockups needed I think, with some thought about the Information Architecture.
+  The suggested solution is:
+
+  * We need some authorization to decide who is allowed to create related
+    items. For example this could be any logged-in user, or sysadmins only,
+    etc. We probably want configuration options for this.
+    How is this done with creating groups currently?
+
+  * When a user (who is authorized to do so) creates a related item, it appears
+    on the `/related` page right away, but it does not yet appear on the pages
+    of any of the dataset's it's related to.
+
+  * Optionally we could have the related items be moderated before they appear
+    on the site at all, but who moderates them? Sysadmins? A special group of
+    moderator users?
+
+  * The dataset owners for each related dataset (the organization editors and
+    admins) get a notification that someone would like to add a related item
+    to their dataset. They get to moderate this. If they approve it, then the
+    item appears on their dataset's page (as well as on the `/related` page
+    that it's already shown on).
+
+    * If they deny it, do they have a way to send a message to the creator
+      saying why it was denied?
+
+    * Can the creator resubmit their item, maybe after editing it?
+
+  * Note that the creator of a related item could relate it to multiple
+    datasets, and some of the dataset owners could approve this and some of
+    them could deny it, then the item would appear on some of the dataset's
+    pages and not on others.
+
+  * This lets each dataset owner control what appears on their own dataset's
+    pages.
+
+  * Even if a dataset owner denies adding a related item, if someone goes to
+    the related item's page (e.g. via the `/related` page, or via another
+    dataset's page) they will still see the dataset in the item's list of
+    related datasets. The dataset owner only gets to control what appears on
+    their dataset's page.
+
+  What about editing related items?
+
+  * We need some authorization to decide who is allowed to edit a related
+    item. Just the person who created the item and sysadmins?
+
+  * When someone edits a related item, the edited version appears on the site
+    right away. Related item edits are not moderated by dataset owners.
+
+  * Optionally we could have the edits be moderated before they appear
+    on the site at all, but who moderates them? Sysadmins? A special group of
+    moderator users?
+
+  * If the edit involves adding new datasets to the related item, then it's the
+    same as above: the datasets will appear in the related item, but the
+    related item won't appear in the datasets until approved by the dataset
+    owner.
+
+  * What about edits that remove a dataset from a related item? Do the removals
+    have to be approved by the dataset owners as well?
+
+  This leaves open one possible problem: someone creates a good related item,
+  gets the dataset owner to approve it for their dataset page, then edits the
+  related item and changes it to something unwanted. I think this situation is
+  not likely to come up too often, and to mitigate it suggest:
+
+  * Dataset owners can remove related items from their datasets at any time
+    (and add them back later as well)
+
+  * Dataset owners get notified whenever someone edits a related item that's
+    related to one of their datasets.
+
+    * They just get a notification, they don't get to moderate the edit.
+    * Do they get notified only for items that are showing on their dataset
+      pages? Or for any items related to their datasets?
+
+  How do the notifications work?
+
+  * Suggest reusing the existing activity streams, dashboard and email
+    notifications system
+  * But separate it out, so that nofications that require an action from the
+    user appear on a differen tab on the dashboard, and in separate emails,
+    from normal activity notifications
+
+
+### Implement related item moderation
+
+Where will the moderation interface go, and how will it be designed?
+
+Note that if we want to allow new and edited related items to be moderated
+before they appear on the site at all, that is quite different from allowing
+dataset owners to moderate which items appear on their dataset's pages, the two
+kinds of moderation will need different designs and implementations.
+
+
+### Implementation details
+
+We've talked about implementing related items as a group type:
+
+* There's already a many-many relationship between groups and datasets
+* Groups have uploading of logo files, search, IGroupForm, and other features
+  that we want for related items as well
+* Easier to do from an extension
+* As noted above, some of the new problems that would have to be solved would
+  be useful for groups as well
