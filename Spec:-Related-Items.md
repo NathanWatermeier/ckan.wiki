@@ -39,6 +39,10 @@ type and e.g. have a page showing just the apps, and having a list of types
 helps to suggest what sorts of things the feature might be used for. Maybe it
 just needs a final type "Other"?
 
+_AaronM: being able (with the API) to create a related item with no dataset seems a bit pointless/illogical.  By definition a reuse would require the existence of something (a dataset) to e reused in the first place?_
+
+_I agree that at present Type is not very useful.  Other as a choice would be helpful, but the likes of "idea" I think is pretty woolly, and "application" is open to different interpretations.E.g. I presume you mean "I have developed an App that uses the data", but in my area of work it would more commonly be along lines "I have applied the information in this dataset to help me solve my (real world) problem".  On the other hand as a sysadmin being able to categorise/filter reported reuses would be a good thing.  I think just need some thought on what you call this feature (see also comment below), and what type choices are presented..._
+
 `/related` page (the "related dashboard")
 -----------------------------------------
 
@@ -361,12 +365,16 @@ What do we call the feature?
 
 _seanh: I don't think related items is a very good name, it's too abstract and doesn't suggest what the feature is for or what it does. Related media is even worse. Apps & ideas doesn't seem right because related items can be more than just apps and ideas. Also I don't think an "idea" is a very good type for a related item, concrete types are better e.g. blog post, news article, application. If the feature is meant to be about showing reuses of data, could we call it something like Data reuses?_
 
+_AaronM: now that it has been explained that related items is meant for only reuses of the data I would agree that related items is not a suitable name.  For my organisation we are interested to know not only how other people reuse data we make public (i.e. use it for a different purpose than we original did the research for), but also in how they use/apply/implement the results of the original research (without changing/reinterpreting/repurposing the data they take some action).  Tracking direct use as well as reuse is valuable for us in validating for ourselves and our funding bodies that we are doing work that is useful - so it is a carrot for researchers to share data if they can capture/record this sort of feedback.  So much of our work relies on us gathering and interpreting data, but other external people implementing the changes our data suggests._
+
+_Maybe heading "Data Uptake and Use/Re-use"  or "Dataset Utilisation" or..._
 
 What should the types of related item be?
 -----------------------------------------
 
 They are currently API, application, idea, news article, paper, post or visualization. I'd suggest removing idea from that list as it's not concrete. Also rename paper to research paper, since I think that's what it's supposed to be for. Also add "other" as a type.
 
+_AaronM: definitely need other.  Agree remove idea. Paper might be research paper/report, since a paper tends to refer to an externally peer-reviewed submission to a journal vs a report that may well be peer reviewed (or not) but is likely self-published by the organisation. Application I'd possibly change to "App development" (to make quite distinct from interpretation as application of the research findings). Post seems a bit vague as it stands, and in some respects you might consider its intent similar to a news article (just a different medium)?_
 
 User stories
 -------------
@@ -384,11 +392,18 @@ _seanh: I've removed several phrases like "on dataset page", "site wide & on dat
 
 * As a reuser I want to be able to associate multiple datasets with each of my data reuses so that I can represent all of the datasets that each of my reuses uses.
 
+_AaronM: Would this case be met by the interested party clicking on the link(on the reuse page) to the reused 'thing' and on the reusers own page they would have full details of what they did, where they got the data (which could include outside CKAN)?_
+
 * As a reuser I want to be able to associate my data reuse with multiple datasets so that I can showcase my reuse in all the relevant contexts.
 
 _seanh: The last two user stories are very similar but I think there are two different cases here. The first one is: someone is looking at a data reuse, and they want to see what datasets it was made from. So going from the reuse to the datasets. The second one is: someone is looking at a dataset (or multiple datasets, e.g. a group, organization, tag, dataset search result...), and they want to see what reuses have been made from that/those dataset(s). So going from the dataset(s) to the data reuse(s). Together, these two user stories imply a many-many relationship between datasets and data reuses._
 
+_AaronM: note with regards to multiple datasets and it's technical implementation, you need to consider that of the multiple datasets used they may or may not all be housed on a single CKAN instance, and may combine with data from disparate (non CKAN) sources - no doubt this puts some scope around just how all encompassing you can plan to be in terms of linking to/from every dataset related to the reuse._
 
+_Re the third use case above, could the reuser create a 'reuse' entry from the main dataset within the ckan repository that they used, and then if they used other datasets (in the same or other CKAN instance) they could create a 'reuse' and link it to the URL of the 'main' entry?  That would be a manual workaround, but would enable you to keep it simple for a start._
+
+_I can see value in linking reuses to multiple datasets, but I would weigh that against any added complexity (both for frontend users and behind the scenes) before you make decision (maybe it is a staged process, 1st rejig the basic model, then consider mulitple dataset issues)._
+ 
 ### Site visitor user stories
 
 * As a visitor I want to see any re-uses that have been made with this/these dataset(s) since they may be more useful to me than just the data itself.
@@ -410,6 +425,8 @@ _seanh: This could apply to the page for an individual dataset (i.e. a dataset's
 
 _seanh: Those last two are kind of the same user story, I think one of them was meant to be about showing data reuses on the dataset pages, the other about showing them on the group and organization pages._
 
+* As a data publisher (and/or organisation admin or sysadmin) I want to be able to filter the reuses made of datasets to particular time periods so I can use the information in reports to management or funding agencies to demonstrate the value of our research data to external users. [AaronM]
+
 * As an organization admin I want to be able to delete data reuses from my datasets if they are irrelevant or spam so that they don't pollute my dataset pages.
 
 * As an organization admin I want to be able to moderate new data reuses that are added to my datasets in a queue where I can approve or delete the items so that I can quality check any additions.
@@ -420,6 +437,8 @@ _seanh: Presumably they will also need to moderate data reuse edits. What about 
 
 _seanh: ...so that? I don't have to visit every organization's page one-by-one? It seems like the data reuse moderation page for a given user should show a queue of all the data reuses that user can moderate. If the user is an admin of multiple organizations, they'd see reuses from each of those orgs. If they're a sysadmin, they'd see all reuses._
 
+* As a data publisher I want to see what reuses have been made from my data so that I might get ideas for other research I can do to add further value. [AaronM]
+* As a data publisher I want to see what reuses have been made from my data to make connections for future research collaboration (with the reuser). [AaronM]
 
 Specific changes from current state
 -----------------------------------
@@ -493,7 +512,6 @@ which might be better than cluttering up pages that are showing lists of related
 Don't show related items of private datasets on the `/related` page or on group or organization related items pages. Organization members should see the organization's private items on the organization's related items page, and on the related pages of the datasets. (I think this is consistent with the way private datasets work, iirc they never appear in search results on the `/dataset` page, but org members can see them on the org's page.)
 
 Note that if we allow related items to be related to more than one dataset, then this features becomes a little more complicated (see below).
-
 
 ### Implement searching for related items
 
@@ -584,6 +602,8 @@ items and moderation will work, then there are a lot of open questions here.
     etc. We probably want configuration options for this.
     How is this done with creating groups currently?
 
+_AaronM: If you want to gain the benefit for the data publisher of knowing who and how their datasets are being reused, then you need to have the ability to create a related item reasonably open.  I think this means any logged-in user, perhaps with a recaptcha type requirement to stop spam robots posting lots of rubbish that needs moderating (maybe that could be a config setting so that you can leave it off, but if spam becomes an issue turn it on)._
+
   * When a user (who is authorized to do so) creates a related item, it appears
     on the `/related` page right away, but it does not yet appear on the pages
     of any of the dataset's it's related to.
@@ -624,6 +644,8 @@ items and moderation will work, then there are a lot of open questions here.
 
   * When someone edits a related item, the edited version appears on the site
     right away. Related item edits are not moderated by dataset owners.
+
+_AaronM: if that is the case then the person who created the item should not be able to edit it as of right - they should need to request the sysadmin to opened it to them.  Otherwise could be abused - person creates an acceptable related item that the daatset owner approves, but then creaor comes back and edits and put something unacceptable and it appears as though the dataset owner has sanctioned the content._
 
   * Optionally we could have the edits be moderated before they appear
     on the site at all, but who moderates them? Sysadmins? A special group of
