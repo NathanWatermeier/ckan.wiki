@@ -47,7 +47,7 @@ These are currently documented in the code and will therefore be in the docs onc
 
 ### Extension Point Examples
 
-Examples of use can be found in core extension and they all use this extension point the same way an external plugin would too.  Use these as a good place to start when creating your own.
+Examples creating not View types can be found in core extensions. They use the new extension point the same way an external plugin would.  So these act as a good place to start when creating your own.
 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/plugin.py
 
@@ -84,7 +84,7 @@ It will only create views for the type that are defined in your config file. So 
 
 ### Maintenance
 
-If you disable a Resource View extension point once it has been used, then it can cause problems because CKAN will not know what to display for the Views the extension defined.  There is a paster command to delete all views defined by an extension.
+If you disable a Resource View extension point once it has been used, then it can cause problems. This is because CKAN will not know how to display the Views the disabled extension defined.  There is a paster command to delete all views with an unaviliable view_type.
 
 `paster views clean`
 
