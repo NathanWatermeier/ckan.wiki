@@ -15,7 +15,7 @@ The main difference between the new behaviour and the old behaviour is that ther
 
 ### Model
 
-The model will be a follows:
+The model will be as follows:
 
 ```
 id text PRIMARY KEY
