@@ -95,7 +95,7 @@ This should be run every time you disable a used Resource View extension in your
 An embed link will be available for all Views in the interface.
 
 ### Detailed Extension Point docs.
-
+```
 class IResourceView(Interface):
     '''Add custom Resource View type for a resource.
 
@@ -164,3 +164,4 @@ class IResourceView(Interface):
         The ``data_dict`` contains: ``resource_view``, ``resource`` and
         ``package``.
         '''
+```
