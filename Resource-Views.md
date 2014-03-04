@@ -10,7 +10,35 @@ In CKAN 2.3 we are adding a new way to view data that is stored within CKAN.  Pr
 
 The Resource Views feature gets over all these limitations and adds a new extension point IResourceViews in order to create the new View types.  Old Resource Previews using the IResourcePreview interface will still work and show up as the first View in the new interface, but this extension point is not encouraged for use anymore.  There was no way we could change the old extension point without breaking backwards compatibility.  However, migration should be fairly simple as they share many of the same methods.
 
-The main difference between the new behaviour and the old behaviour is that 
+The main difference between the new behaviour and the old behaviour is that there is now an explicit model in CKAN to store the state of the Views.  Each view has a view_type defined by the extension point that created it.
+
+### Model
+
+id text PRIMARY KEY
+resource_id text REFERENCES resource (id)
+title text,
+description text,
+view_type text NOT NULL
+“order” integer NOT NULL
+config text -- (JSON)
+
+### API
+
+Through the API you only get direct access to the resource_id, title, description and view_type.  Ordering is done by CKAN through a special reordering API.  Any keys in the config are promoted to the top level json object through the API and these are validated by the schema defined in the extension.  i.e if an extension has an extra field "image", a valid json to create a Resource View could be:  
+`{"resource_id": "resid", "view_type": "customviewtype", "title": "My Image", "image": "link to my image"}`
+As you can see you put the image key in the main dictionary and this will get converted in and out of the config field automatically when using all the API endpoints.
+
+The API endpoints have all necessary functions to view, create, delete and reorder Resource Views:
+
+`resource_view_show`
+`resource_view_list`
+`resource_view_create`
+`resource_view_update`
+`resource_view_reorder`
+`resource_view_delete`
+
+These are currently documented in the code and will therefore be in the docs once released.
+
 
 ### Extension Point Details
 
@@ -31,21 +59,86 @@ https://github.com/ckan/ckanext-basiccharts
 
 Resource Views inherit authorization of the Resource they belong to.  The resource inherits in turn authorization from the dataset it belongs to.  There is no current way to make a resource view separate from a resource but there are plans to be able to feed custom config to a view in order to embed your own custom version of a view in another page (the api for this is not finalized).
 
-### API
-
-Action API endpoint have all necessary functions to view, create, delete and reorder Resource views.
-
-resource_view_show
-resource_view_list
-resource_view_create
-resource_view_update
-resource_view_reorder
-resource_view_delete
-
-
 
 ### Reordering/Default Resource Views
 
-There is no way to mark a resource as the default one shown.  However each resource view has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the Resource view to being first to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour. 
+There is no way to explicitly mark a resource as the default one shown.  However each resource view has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the Resource view to being first to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour.
 
-### Mpp
+### Upgrading from 2.2 to 2.3
+
+For all core extensions Resource Previews will no longer work, for example the PDF preview will no longer work.  However, there is a paster command that will create a new Resource View for all these types:
+
+`paster views create all`
+
+
+
+### Detailed Extension point docs.
+
+class IResourceView(Interface):
+    '''Add custom Resource View type for a resource.
+
+    '''
+    def info(self):
+        '''Return configuration for the view. Info can return
+        :param name: name of view type
+        :param title: title of view type (Optional)
+        :param schema: schema to validate extra view config (Optional)
+        :param icon: icon from 
+            http://fortawesome.github.io/Font-Awesome/3.2.1/icons/ 
+            without the icon- prefix eg. compass (Optional).
+        :param iframed: should we iframe the view template before rendering.
+            If the styles or JavaScript clash with the main site theme this
+            should be set to true. Default is true. (Optional)
+        :param preview_enabled: 
+            Says if the preview button appears for this resource. Some preview
+            types have their  previews integrated with the form.
+            Some preview types have their previews integrated with the form. 
+            Default false (Optional)
+        :param full_page_edit:  Says if the edit form is the full page width
+            of the page. Default false (Optional)
+            
+        eg:
+            {'name': 'image',
+             'title': 'Image',
+             'schema': {'image_url': [ignore_empty, unicode]},
+             'icon': 'compass',
+             'iframed': false,
+             }
+
+        '''
+        return {'name': self.__class__.__name__}
+
+    def can_view(self, data_dict):
+        '''Return info on whether the plugin can preview the resource.
+        The ``data_dict`` contains: ``resource`` and ``package``.
+
+        return ``True`` or ``False``.
+        '''
+
+    def setup_template_variables(self, context, data_dict):
+        '''
+        Add variables to the ``data_dict`` that is passed to the
+        template being rendered.
+        Should return a new dict instead of updating the input ``data_dict``.
+
+        The ``data_dict`` contains: ``resource_view``, ``resource`` and
+        ``package``.
+        '''
+
+    def view_template(self, context, data_dict):
+        '''
+        Returns a string representing the location of the template to be
+        rendered when the view is rendered.
+
+        The ``data_dict`` contains: ``resource_view``, ``resource`` and
+        ``package``.
+        '''
+
+    def form_template(self, context, data_dict):
+        '''
+        Returns a string representing the location of the template to be
+        rendered for the read page.
+
+        The ``data_dict`` contains: ``resource_view``, ``resource`` and
+        ``package``.
+        '''
