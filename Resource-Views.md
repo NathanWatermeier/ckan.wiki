@@ -3,7 +3,7 @@
 In CKAN 2.3 we are adding a new way to view data that is stored within CKAN.  Previously this feature was called Resource previews.  This feature had the following limitations:
 * It restricted each resource to a single preview type. This was defined by which plugin was deemed more important (but this was not clearly defined)
 * There was only one preview per resource.
-* There where no ways of storing a predefined configurations of these previews if wanted a particular configuration of a preview to be displayed.
+* There where no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
 * No uniform way to embed previews in other sites with particular configuration.
 
 ### Approach
@@ -62,17 +62,25 @@ Resource Views inherit authorization of the Resource they belong to.  The resour
 
 ### Reordering/Default Resource Views
 
-There is no way to explicitly mark a resource as the default one shown.  However each resource view has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the Resource view to being first to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour.
+There is no way to explicitly mark a resource as the default one shown.  However, each Resource View has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the Resource view to being first to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour.
 
 ### Upgrading from 2.2 to 2.3
 
-For all core extensions Resource Previews will no longer work, for example the PDF preview will no longer work.  However, there is a paster command that will create a new Resource View for all these types:
+For all core extensions Resource Previews will no longer work, for example the PDF preview will no longer appear.  However, there is a paster command that will create a new Resource View for all these types:
 
 `paster views create all`
 
+It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only pdf views will be created.
 
+### Maintenance
 
-### Detailed Extension point docs.
+If you disable a Resoure View extension point once it has been used, then it can cause problems because CKAN will not know what to display for the views the extension created.  There is a paster command to delete all views created by an extension that is no longer enabled.
+
+`paster views clean`
+
+This should be run everytime you disable a used Resource View extension point in your config.
+
+### Detailed Extension Point docs.
 
 class IResourceView(Interface):
     '''Add custom Resource View type for a resource.
