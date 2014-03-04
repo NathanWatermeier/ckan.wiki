@@ -27,7 +27,7 @@ The model will be a follows.
 
 ### API
 
-Through the API you only get direct access to the resource_id, title, description and view_type.  Ordering is done by CKAN through a special reordering API.  Any keys in the config are promoted to the top level json object through the API and these are validated by the schema defined in the extension.  i.e if an extension has an extra field "image", a valid json to create a Resource View could be:  
+Through the API you only get direct access to the resource_id, title, description and view_type.  Ordering is done by CKAN through a special reordering endpoint.  Any keys in the config are promoted to the top level json object through the API and these are validated by the schema defined in the extension.  i.e if an extension has an extra field "image", a valid json to create a Resource View could be:  
 `{"resource_id": "resid", "view_type": "customviewtype", "title": "My Image", "image": "link to my image"}`
 As you can see you put the image key in the main dictionary and this will get converted in and out of the config field automatically when using all the API endpoints.
 
@@ -45,7 +45,7 @@ These are currently documented in the code and will therefore be in the docs onc
 
 ### Extension Point Details
 
-Examples of use can be found in core extension and they all use this extension point the same way an external plugin would too.  It will be easier to use these as a good place to start when creating your own.
+Examples of use can be found in core extension and they all use this extension point the same way an external plugin would too.  Use these as a good place to start when creating your own.
 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/plugin.py
 
@@ -70,7 +70,7 @@ Resource Views inherit authorization of the Resource they belong to.  The resour
 
 ### Reordering/Default Resource Views
 
-There is no way to explicitly mark a resource as the default one shown.  However, each Resource View has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the Resource view to being first to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour.
+There is no way to explicitly mark a resource as the default one shown.  However, each Resource View has an order it appears against a Resource.  The default one shown is the first in the order, so you can just move the View to being first in the order to make it effectively the default.  The only exception to this is if the old Resource Preview extension is used and that preview is always the first View in order to preserve old behaviour.
 
 ### Upgrading from 2.2 to 2.3
 
@@ -78,15 +78,19 @@ For all core extensions Resource Previews will no longer work, for example the P
 
 `paster views create all`
 
-It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only pdf views will be created.
+It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only PDF Views will be created.
 
 ### Maintenance
 
-If you disable a Resoure View extension point once it has been used, then it can cause problems because CKAN will not know what to display for the views the extension created.  There is a paster command to delete all views created by an extension that is no longer enabled.
+If you disable a Resource View extension point once it has been used, then it can cause problems because CKAN will not know what to display for the Views the extension defined.  There is a paster command to delete all views defined by an extension.
 
 `paster views clean`
 
-This should be run everytime you disable a used Resource View extension point in your config.
+This should be run every time you disable a used Resource View extension in your config.
+
+### Embedding
+
+An embed link will be available for all Views in the interface.
 
 ### Detailed Extension Point docs.
 
