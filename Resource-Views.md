@@ -1,15 +1,14 @@
 ### Rational
 
-In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this was called Resource Previews.  This feature had the following limitations:
-* It restricted each resource to a single preview type. This was defined by which plugin was deemed more important (but this was not clearly defined)
+In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this was achieved through Resource Previews.  This feature had the following limitations:
+* It restricted each resource to a single preview type. This was defined by which plugin was deemed more important for each file format (but this was not clearly defined)
 * There was only one preview per resource.
-* There were no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
+* There was no way of storing a predefined configurations of these previews.
 * No uniform way to embed previews in other sites with a particular configuration.
 
 ### Approach
 
-The Resource Views feature gets over all these limitations by having a way to persist saved configurations of views of the data.  From here on in these will be just called Views.
-Each View has a type (i.e could be a graph or a map) and those types will be defined by a new extension point IResourceViews.  Old Resource Previews using the IResourcePreview interface will still work and show up as the first View in the new interface, but this extension point is not encouraged for use anymore.  There was no way we could change the old extension point without breaking backwards compatibility.  However, migration should be fairly simple as they share many of the same methods.
+The Resource Views feature gets over these limitations by having a way to persist saved configurations of "Views" of the data.  Each View has a type (i.e could be a graph or a map) and those types will be defined by a new extension point IResourceViews.  Old Resource Previews, using the IResourcePreview interface, will still work (and show up as the first View in the new interface) but this extension point is not encouraged for use anymore.  There was no way we could change the old extension point without breaking backwards compatibility.  However, a migration to convert an IResourcePreivew extension to a IResourceViews one should be fairly simple as they share many of the same methods.
 
 The main difference between the new behaviour and the old behaviour is that there is now an explicit model in CKAN to store the state of the Views.  Each View has a view_type defined by the extension point that created it.
 
@@ -29,9 +28,9 @@ config text -- (JSON)
 
 ### API
 
-Through the API you only get direct access to the resource_id, title, description and view_type.  Ordering is done by CKAN through a special reordering endpoint.  Any keys in the config are promoted to the top level json object through the API and these are validated by the schema defined in the extension.  i.e if an extension has an extra field "image", a valid json to create a Resource View could be:  
+Through the API you only get direct access to the resource_id, title, description and view_type.  Ordering is done by CKAN through a special reordering action.  Any keys in the config are promoted to the top level json object through the API and these are validated by the schema defined in the extension.  i.e if an extension has an extra field "image", a valid json to create a Resource View could be:  
 `{"resource_id": "resid", "view_type": "customviewtype", "title": "My Image", "image": "link to my image"}`
-As you can see you put the image key in the main dictionary and this will get converted in and out of the config field automatically when using all the API endpoints.
+As you can see when you put the image key in the main dictionary and this will get converted in and out of the config field automatically when using all the API endpoints.
 
 The API endpoints have all necessary functions to view, create, delete and reorder Resource Views:
 
@@ -67,8 +66,7 @@ https://github.com/ckan/ckanext-basiccharts
 
 ### Authorization
 
-Resource Views inherit authorization of the Resource they belong to.  The resource inherits in turn authorization from the dataset it belongs to.  There is no current way to make a resource view separate from a resource but there are plans to be able to feed custom config to a view in order to embed your own custom version of a view in another page (the api for this is not finalized).
-
+Resource Views inherit authorization of the Resource they belong to.  The resource inherits in turn authorization from the dataset it belongs to.  There is no current way to make a resource view separate from a resource. There are plans, nonetheless, to be able to feed custom config to a view in order to embed your own custom version of a view_type in another page (the API for this is not finalized).
 
 ### Reordering/Default Resource Views
 
@@ -80,7 +78,7 @@ For all core extensions Resource Previews will no longer work, for example the P
 
 `paster views create all`
 
-It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only PDF Views will be created.
+It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only PDF Views will be created.  This command should be run on upgrading.
 
 ### Maintenance
 
