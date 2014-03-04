@@ -1,6 +1,6 @@
 ### Rational
 
-In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this feature was called Resource Previews.  This feature had the following limitations:
+In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this was called Resource Previews.  This feature had the following limitations:
 * It restricted each resource to a single preview type. This was defined by which plugin was deemed more important (but this was not clearly defined)
 * There was only one preview per resource.
 * There were no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
