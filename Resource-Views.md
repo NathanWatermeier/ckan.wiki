@@ -3,7 +3,7 @@
 In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this feature was called Resource Previews.  This feature had the following limitations:
 * It restricted each resource to a single preview type. This was defined by which plugin was deemed more important (but this was not clearly defined)
 * There was only one preview per resource.
-* There where no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
+* There were no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
 * No uniform way to embed previews in other sites with particular configuration.
 
 ### Approach
@@ -15,15 +15,17 @@ The main difference between the new behaviour and the old behaviour is that ther
 
 ### Model
 
-The model will be a follows.
+The model will be a follows:
 
-`id text PRIMARY KEY
-resource_id text REFERENCES resource (id)
-title text,
-description text,
-view_type text NOT NULL
-“order” integer NOT NULL
-config text -- (JSON)`
+```
+id text PRIMARY KEY
+resource_id text REFERENCES resource (id)   
+title text  
+description text  
+view_type text NOT NULL  
+“order” integer NOT NULL  
+config text -- (JSON)
+```
 
 ### API
 
