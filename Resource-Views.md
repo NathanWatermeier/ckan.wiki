@@ -17,13 +17,13 @@ The main difference between the new behaviour and the old behaviour is that ther
 
 The model will be a follows.
 
-id text PRIMARY KEY
-resource_id text REFERENCES resource (id)
-title text,
-description text,
-view_type text NOT NULL
-“order” integer NOT NULL
-config text -- (JSON)
+`id text PRIMARY KEY`
+`resource_id text REFERENCES resource (id)`
+`title text,`
+`description text,`
+`view_type text NOT NULL`
+`“order” integer NOT NULL`
+`config text -- (JSON)`
 
 ### API
 
