@@ -11,9 +11,11 @@ In CKAN 2.3 we are adding a new way to visualize and preview data that is stored
 The Resource Views feature gets over all these limitations by having a way to persist saved configurations of views of the data.  From here on in these will be just called Views.
 Each View has a type (i.e could be a graph or a map) and those types will be defined by a new extension point IResourceViews.  Old Resource Previews using the IResourcePreview interface will still work and show up as the first View in the new interface, but this extension point is not encouraged for use anymore.  There was no way we could change the old extension point without breaking backwards compatibility.  However, migration should be fairly simple as they share many of the same methods.
 
-The main difference between the new behaviour and the old behaviour is that there is now an explicit model in CKAN to store the state of the Views.  Each view has a view_type defined by the extension point that created it.
+The main difference between the new behaviour and the old behaviour is that there is now an explicit model in CKAN to store the state of the Views.  Each View has a view_type defined by the extension point that created it.
 
 ### Model
+
+The model will be a follows.
 
 id text PRIMARY KEY
 resource_id text REFERENCES resource (id)
