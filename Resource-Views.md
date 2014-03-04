@@ -4,7 +4,7 @@ In CKAN 2.3 we are adding a new way to visualize and preview data that is stored
 * It restricted each resource to a single preview type. This was defined by which plugin was deemed more important (but this was not clearly defined)
 * There was only one preview per resource.
 * There were no ways of storing a predefined configurations of these previews if you wanted a particular configuration of a preview to be displayed.
-* No uniform way to embed previews in other sites with particular configuration.
+* No uniform way to embed previews in other sites with a particular configuration.
 
 ### Approach
 
