@@ -45,7 +45,7 @@ The API endpoints have all necessary functions to view, create, delete and reord
 These are currently documented in the code and will therefore be in the docs once released.
 
 
-### Extension Point Details
+### Extension Point Examples
 
 Examples of use can be found in core extension and they all use this extension point the same way an external plugin would too.  Use these as a good place to start when creating your own.
 
