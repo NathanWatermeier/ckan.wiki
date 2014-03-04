@@ -47,15 +47,20 @@ These are currently documented in the code and will therefore be in the docs onc
 
 Examples of use can be found in core extension and they all use this extension point the same way an external plugin would too.  It will be easier to use these as a good place to start when creating your own.
 
-> https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/plugin.py
-> https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/pdfpreview/plugin.py
-> https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/reclinepreview/plugin.py
-> https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/textpreview/plugin.py
-> https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/webpageview/plugin.py
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/plugin.py
+
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/pdfpreview/plugin.py
+
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/reclinepreview/plugin.py
+
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/textpreview/plugin.py
+
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/webpageview/plugin.py
 
 Also a few external plugins have already been made using this extension point:
 
 https://github.com/okfn/ckanext-vegaview
+
 https://github.com/ckan/ckanext-basiccharts
 
 ### Authorization
