@@ -74,11 +74,41 @@ There is no way to explicitly mark a resource as the default one shown.  However
 
 ### Upgrading from 2.2 to 2.3
 
-For all core extensions Resource Previews will no longer work, for example the PDF preview will no longer appear.  However, there is a paster command that will create a new Resource View for all these types:
+#### Testing the new Resource Views branch
 
-`paster views create all`
+The changes to the Resource Views are located in the `1251-resource-view` branch. To use it, do: 
 
-It will only create views for the type that are defined in your config file. So for example if you only have pdf_preview defined as a plugin in your config, only PDF Views will be created.  This command should be run on upgrading.
+    git checkout 1251-resource-view
+
+As new plugins have been registered, you need to run:
+
+    python setup.py develop
+
+You will also need to replace the `recline_preview` plugin with the new plugins that replace it (`recline_grid recline_graph recline_map`), otherwise you will get the following exception:
+
+        raise PluginNotFoundException(plugin_name)
+    ckan.plugins.core.PluginNotFoundException: recline_preview
+
+Finally, you will need to upgrade the database, as new tables have been added:
+
+    paster db upgrade
+
+At this point none of the existing old previews available (whether core previews like Recline, PDF, JSON, etc or external ones like GeoJSON or custom) will work, as new views need to be created in the database for them.
+
+#### Upgrading core previews
+
+To migrate all views from core plugins (`recline_grid`, `pdf_preview`, `text_preview`, Web pages and images) you can run the following paster command:
+
+    paster views create all 
+
+It will only create views for the view plugins that are defined in your config file. So for example if you only have `pdf_preview` defined as a plugin in your config, only PDF Views will be created.
+Alternatively you can run the command specifying the view types, eg: 
+
+    paster views create webpage image
+
+**Note**: The new grid view will only work if the file (CSV or Excel) is loaded into the DataStore. The DataProxy is no longer used as the default fallback.
+
+
 
 ### Maintenance
 
