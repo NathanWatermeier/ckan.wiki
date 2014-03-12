@@ -142,7 +142,7 @@ class JPGView(p.SingletonPlugin):
     p.implements(p.IPackageController, inherit=True)
 
     def update_config(self, config):
-        #specify the directory where your custom resource view form and your view template reside.
+        # Specify the directory where your custom resource view form and your view template reside.
         p.toolkit.add_template_directory(config, 'theme/templates')
 
     def info(self):
@@ -158,11 +158,11 @@ class JPGView(p.SingletonPlugin):
         return True
 
     def view_template(self, context, data_dict):
-        # the template used to display the view. See below.
+        # The template used to display the view. See below.
         return 'image_view.html'
 
     def form_template(self, context, data_dict):
-        # the template used to display the view See below.
+        # The template used to generate the custom form elements. See below.
         return 'image_form.html'
 
     def add_default_views(self, context, data_dict):
