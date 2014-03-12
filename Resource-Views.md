@@ -112,7 +112,7 @@ Alternatively you can run the command specifying the view types, eg:
 
 ### Maintenance
 
-If you disable a Resource View extension point once it has been used, then it can cause problems. This is because CKAN will not know how to display the Views the disabled extension defined.  There is a paster command to delete all views with an unaviliable view_type.
+If you disable a Resource View extension point once it has been used, then it can cause problems. This is because CKAN will not know how to display the Views the disabled extension defined.  There is a paster command to delete all views with an unavailable view_type.
 
 `paster views clean`
 
@@ -121,6 +121,86 @@ This should be run every time you disable a used Resource View extension in your
 ### Embedding
 
 An embed link will be available for all Views in the interface.
+
+###  Detailed Example
+
+The following code is a simplified version of the following view extension (with a lot more comments): 
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/
+
+File: plugin.py
+```
+class ImageView(p.SingletonPlugin):
+    '''This extension makes views of images'''
+    
+    # All views extension need to implement the following 2 interfaces.
+    p.implements(p.IConfigurer, inherit=True)
+    p.implements(p.IResourceView, inherit=True) 
+
+    # IPackageController is needed if you need to auto generate a view once a resource is created. 
+    p.implements(p.IPackageController, inherit=True)
+
+    def update_config(self, config):
+        #specify the directory where your custom resource view form and your view template reside.
+        p.toolkit.add_template_directory(config, 'theme/templates')
+
+    def info(self):
+        return {'name': 'simple image',# name of plugin
+                'title': 'Image',# Title to be displayed in interface
+                'icon': 'picture',# Icon used.
+                'schema': {'image_url': [not_empty, unicode]},# Schema to validate the form
+                'iframed': False}
+
+    def can_view(self, data_dict):
+        # This says a that any resource can use this view type. It will come up in every resources add view dropdown.  You can use what is in data_dict to restrict it if needed.
+        return True
+
+    def view_template(self, context, data_dict):
+        # the template used to display the view. See below.
+        return 'image_view.html'
+
+    def form_template(self, context, data_dict):
+        # the template used to display the view See below.
+        return 'image_form.html'
+
+    def add_default_views(self, context, data_dict):
+        # This is needed if you want to make a new view whenever a resources is created.
+        
+        # The get_new_resource toolkit function get out just the new resources that have been created by the user.
+        resources = p.toolkit.get_new_resources(context, data_dict)
+        for resource in resources:
+            # for this example only images with a format of jpg will have a view automatically created for it.
+            if resource.get('format') == 'jpg':
+                # The view data that is the same as what can be sent to the resource_view_create api action API endpoint.
+                view = {'title': 'Resource Image',
+                        'description': 'View of the Image',
+                        'resource_id': resource['id'],
+                        'view_type': 'image'}
+                ## IMPORTANT: Make sure defer_commit: True is set otherwise the views and resources may become out of sync in the database.
+                p.toolkit.get_action('resource_view_create')(
+                    {'defer_commit': True}, view  
+                )
+
+    def after_update(self, context, data_dict):
+        #This is part of the IPackageController and is needed so default views can be created when a package is updated i.e a resource is created.
+        self.add_default_views(context, data_dict)
+
+    def after_create(self, context, data_dict):
+        #This is part of the IPackageController and is needed so default views can be created when a package is created.
+        self.add_default_views(context, data_dict)
+```
+
+This the form need to add an extra field to the create view form.
+File: theme/templates/image_form.html
+```
+{% import 'macros/form.html' as form %}
+
+{{ form.input('image_url', id='field-image_url', label=_('Image url'), placeholder=_('eg. http://example.com/image.jpg  (if blank uses resource url)'), value=data.image_url, error=errors.image_url, classes=['control-full', 'control-large']) }}
+```
+
+This is the actual template that renders the view. It gets the data from the custom field created.
+File: theme/templates/image_view.html
+```
+<img style="margin:auto; max-height:100%; display:block" src="{{ resource_view.get('image_url') }}" />
 
 ### Detailed Extension Point docs.
 ```
