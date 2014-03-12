@@ -127,7 +127,7 @@ An embed link will be available for all Views in the interface.
 The following code is a simplified version of the following view extension (with a lot more comments): 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/
 
-This plugin lets you specify a JPG image to view.  It sets up a custom form so that you can put the image location in and it will by default make a view for any new resource with a format of JPG.
+This plugin lets you specify a JPG image to view.  It sets up a custom form so that the user can add an image location. It will also automatically make a new view for any new resource with a format of JPG.
 
 File: plugin.py
 ```
