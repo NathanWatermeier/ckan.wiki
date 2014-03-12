@@ -193,7 +193,7 @@ class JPGView(p.SingletonPlugin):
         self.add_default_views(context, data_dict)
 ```
 
-This the form need to add an extra field to the create view form.
+This the form needed to add an extra field to the form.
 
 File: theme/templates/image_form.html
 ```
