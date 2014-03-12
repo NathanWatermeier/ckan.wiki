@@ -171,8 +171,8 @@ class JPGView(p.SingletonPlugin):
         # The get_new_resource toolkit function get out just the new resources that have been created by the user.
         resources = p.toolkit.get_new_resources(context, data_dict)
         for resource in resources:
-            # for this example only resources with a format of jpg will have a view automatically created for it.
-            if resource.get('format') == 'jpg':
+            # for this example only resources with a format of JPG will have a view automatically created for it.
+            if resource.get('format') == 'JPG':
                 # The view data that is the same as what can be sent to the resource_view_create api action API endpoint.
                 view = {'title': 'Resource Image',
                         'description': 'View of the Image',
@@ -194,17 +194,20 @@ class JPGView(p.SingletonPlugin):
 ```
 
 This the form need to add an extra field to the create view form.
+
 File: theme/templates/image_form.html
 ```
 {% import 'macros/form.html' as form %}
 
-{{ form.input('image_url', id='field-image_url', label=_('Image url'), placeholder=_('eg. http://example.com/image.jpg  (if blank uses resource url)'), value=data.image_url, error=errors.image_url, classes=['control-full', 'control-large']) }}
+{{ form.input('image_url', id='field-image_url', label=_('Image url'), placeholder=_('eg. http://example.com/image.jpg'), value=data.image_url, error=errors.image_url, classes=['control-full', 'control-large']) }}
 ```
 
 This is the actual template that renders the view. It gets the data from the custom field created.
+
 File: theme/templates/image_view.html
 ```
 <img style="margin:auto; max-height:100%; display:block" src="{{ resource_view.get('image_url') }}" />
+```
 
 ### Detailed Extension Point docs.
 ```
