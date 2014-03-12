@@ -146,7 +146,7 @@ class JPGView(p.SingletonPlugin):
         p.toolkit.add_template_directory(config, 'theme/templates')
 
     def info(self):
-        return {'name': 'jpg_image',# name of plugin
+        return {'name': 'jpg_image',# Name of plugin
                 'title': 'JPG Image',# Title to be displayed in interface
                 'icon': 'picture',# Icon used.
                 'schema': {'image_url': [not_empty, unicode]},# Schema to validate the form.
@@ -185,11 +185,11 @@ class JPGView(p.SingletonPlugin):
                 )
 
     def after_update(self, context, data_dict):
-        #This is part of the IPackageController and is needed so default views can be created when a package is updated i.e a resource is created.
+        # This is part of the IPackageController interface and is needed so default views can be created when a package is updated i.e a resource is created.
         self.add_default_views(context, data_dict)
 
     def after_create(self, context, data_dict):
-        #This is part of the IPackageController and is needed so default views can be created when a package is created.
+        # This is needed as well to make sure new views are created when a new package is made.
         self.add_default_views(context, data_dict)
 ```
 
