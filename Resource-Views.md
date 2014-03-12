@@ -127,10 +127,12 @@ An embed link will be available for all Views in the interface.
 The following code is a simplified version of the following view extension (with a lot more comments): 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/
 
+This plugin re
+
 File: plugin.py
 ```
-class ImageView(p.SingletonPlugin):
-    '''This extension makes views of images'''
+class JPGView(p.SingletonPlugin):
+    '''This extension makes views of JPG Images'''
     
     # All views extension need to implement the following 2 interfaces.
     p.implements(p.IConfigurer, inherit=True)
@@ -144,14 +146,15 @@ class ImageView(p.SingletonPlugin):
         p.toolkit.add_template_directory(config, 'theme/templates')
 
     def info(self):
-        return {'name': 'simple image',# name of plugin
-                'title': 'Image',# Title to be displayed in interface
+        return {'name': 'jpg_image',# name of plugin
+                'title': 'JPG Image',# Title to be displayed in interface
                 'icon': 'picture',# Icon used.
-                'schema': {'image_url': [not_empty, unicode]},# Schema to validate the form
+                'schema': {'image_url': [not_empty, unicode]},# Schema to validate the form.
                 'iframed': False}
 
     def can_view(self, data_dict):
-        # This says a that any resource can use this view type. It will come up in every resources add view dropdown.  You can use what is in data_dict to restrict it if needed.
+        # Returning True says a that any resource can use this view type. 
+        # It will appear in every resource view dropdown.  
         return True
 
     def view_template(self, context, data_dict):
@@ -168,13 +171,14 @@ class ImageView(p.SingletonPlugin):
         # The get_new_resource toolkit function get out just the new resources that have been created by the user.
         resources = p.toolkit.get_new_resources(context, data_dict)
         for resource in resources:
-            # for this example only images with a format of jpg will have a view automatically created for it.
+            # for this example only resources with a format of jpg will have a view automatically created for it.
             if resource.get('format') == 'jpg':
                 # The view data that is the same as what can be sent to the resource_view_create api action API endpoint.
                 view = {'title': 'Resource Image',
                         'description': 'View of the Image',
                         'resource_id': resource['id'],
-                        'view_type': 'image'}
+                        'view_type': 'image',
+                        'image_url': resource['url']}
                 ## IMPORTANT: Make sure defer_commit: True is set otherwise the views and resources may become out of sync in the database.
                 p.toolkit.get_action('resource_view_create')(
                     {'defer_commit': True}, view  
