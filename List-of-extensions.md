@@ -25,6 +25,21 @@ Adds geospatial capabilities to CKAN datasets, including a spatial search API.
 [ckanext-htsql](https://github.com/okfn/ckanext-htsql)
 Adds [HTSQL](http://htsql.org/) support to the datastore API.
 
+[ckanext-pages](https://github.com/ckan/ckanext-pages)
+Adds a basic CMS to CKAN.
+
+[ckanext-dashboard](https://github.com/ckan/ckanext-dashboard)
+Organizes views in to a single dashboard.
+
+[ckanext-viewhelpers](https://github.com/ckan/ckanext-viewhelpers)
+Adds a few helper methods that are useful for CKAN's views (requires the new [Resource View](https://github.com/ckan/ckan/tree/1251-resource-view)).
+
+[ckanext-basiccharts](https://github.com/ckan/ckanext-basiccharts)
+Increases the charting options available within CKAN (requires the new [Resource View](https://github.com/ckan/ckan/tree/1251-resource-view)).
+
+
+
+
 ## Unsupported Extensions
 
 These extensions may work fine but are not currently supported by the CKAN core developer team.
