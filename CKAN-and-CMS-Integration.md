@@ -1,5 +1,3 @@
-# CKAN and CMS Integration
-
 ## Introduction
 There are many different ways to integrate a CMS (such as Drupal) and CKAN as CKAN has a very extensive and customizable API.
 
