@@ -1,3 +1,26 @@
+### Meeting 2014-04-22
+
+<dl><dt>Chair</dt><dd>Adria</dd>
+<dt>Notes</dt><dd>Ian</dd></dl>
+
+[Pull Requests (33 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#1656](https://github.com/ckan/ckan/issues/1656) joe to add some notes to docstring
+* [#1412](https://github.com/ckan/ckan/issues/1412) joe to look at it
+* [#1617](https://github.com/ckan/ckan/issues/1617) ready for review, assigned to sean
+* [#1655](https://github.com/ckan/ckan/issues/1655) nigel assigned
+* [#1654](https://github.com/ckan/ckan/issues/1654) wardi assigned
+* [#1652](https://github.com/ckan/ckan/issues/1652) nigel assigned
+
+[Issues (207 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#1651](https://github.com/ckan/ckan/issues/1651) ubuntu 14.04 LTS support, ongoing
+
+General Questions:
+* nigelb: Documentation or UI for revisions. https://github.com/ckan/ideas-and-roadmap/issues/41 proposal to merge the revision information into the activities. First, revision/diff page can be resurrected https://github.com/ckan/ideas-and-roadmap/issues/33  https://github.com/ckan/ckan/pull/1590 based on activity and resource data that already exists in the database
+* amercader: coveralls comments: can we turn them off? coveralls creates a lot of noise in emails, particlarly for small changes. can we set a threshold for the % change that creates an notification? yes https://coveralls.io/docs/notifications can we get notifications if it drops below 80%? vitor to investigate
+* wardi: workflow plugins based on activities model: https://github.com/ckan/ideas-and-roadmap/issues/45 the future! we just need funding (wardi) JSON Patch is a thing and has a python implementation http://jsonpatch.com/ https://tools.ietf.org/html/rfc6902
+* vitor: pull requests that lower our test coverage implement a policy on acceptance of patches that lower coverage? vitorbaptista is going to write some guidelines into the contributing docs and core devs will be stricter with their own PRs
+
+
 ### Meeting 2014-04-17
 
 <dl><dt>Chair</dt><dd>Adria</dd>
