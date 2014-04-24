@@ -1,3 +1,29 @@
+### Meeting 2014-04-24
+
+<dl><dt>Chair</dt><dd>seanh</dd>
+<dt>Notes</dt><dd>Ian</dd></dl>
+
+[Pull Requests (39 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#1667](https://github.com/ckan/ckan/issues/1667) break long title words - nigel to review
+* [#1666](https://github.com/ckan/ckan/issues/1666) fix for serious errors to data pusher, need a decision on front end tests to add a test, joe to review
+* [#1503](https://github.com/ckan/ckan/issues/1503) old issue, continued discussion on ambiguity, discusson to continue on pull request
+* [#1664](https://github.com/ckan/ckan/issues/1664) adria to review, sean to comment on how to add test
+* [#1251](https://github.com/ckan/ckan/issues/1251) continued work, adria to review
+* [#1663](https://github.com/ckan/ckan/issues/1663) vitor assigned
+* [#1617](https://github.com/ckan/ckan/issues/1617) when new session is created old one is closed automatically, leading to a DetachedInstanceError later on, nigel has a fix but further explanation is requested. deep ckan knowledge required
+* [#1656](https://github.com/ckan/ckan/issues/1656) seanh assigned
+* [#1412](https://github.com/ckan/ckan/issues/1412) needs more tests joe reviewing, currently only usable from the front end. multiple api keys? possibly in the future
+[Issues (212 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#1668](https://github.com/ckan/ckan/issues/1668) deleted user bug - nigel assigned
+* [#1665](https://github.com/ckan/ckan/issues/1665) group auth for logged in user - possibly not complicated to implement, need to investigate why feature was removed in the first place - vitor volunteered
+* [#1662](https://github.com/ckan/ckan/issues/1662) can't deprecate with maintain.deprecated - likely decorator broken on object or controller method, possibly not designed for use around actions - joe to take a look
+General Questions:
+* joet: turn off openid by default? - to proceed
+* joet: passlib is ok? https://github.com/ckan/ckan/pull/1658 agreed a great idea, work to continue and multiple reviewers to be requested when ready
+* nigel: email hash https://github.com/ckan/ckan/pull/1657 helper function vs. special context vs. sysadmin access to user_list action, nigel to work on removing from api while still supporting gravatar in the user list controller
+* seanh: DetachedInstanceError questions, discussion of controller, logic, model layers. discussed adding to description to contribting docs along with guidance about how to avoid replicating old code. session and model objects in context? are they singletons? No: session is per-request. model is passed because model.session might create a new session or return the existing one. model is also possibly good for mocking in tests.
+
+
 ### Meeting 2014-04-22
 
 <dl><dt>Chair</dt><dd>Adria</dd>
