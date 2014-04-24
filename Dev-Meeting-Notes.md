@@ -13,10 +13,12 @@
 * [#1617](https://github.com/ckan/ckan/issues/1617) DetachedInstanceError - when new session is created old one is closed automatically, leading to a DetachedInstanceError later on, nigel has a fix but further explanation is requested. deep ckan knowledge required
 * [#1656](https://github.com/ckan/ckan/issues/1656) paster db clean fix - seanh assigned
 * [#1412](https://github.com/ckan/ckan/issues/1412) regenerate api keys - needs more tests joe reviewing, currently only usable from the front end. multiple api keys? possibly in the future
+
 [Issues (212 open)](https://github.com/okfn/ckan/issues?state=open)
 * [#1668](https://github.com/ckan/ckan/issues/1668) deleted user bug - nigel assigned
 * [#1665](https://github.com/ckan/ckan/issues/1665) group auth for logged in user - possibly not complicated to implement, need to investigate why feature was removed in the first place - vitor volunteered
 * [#1662](https://github.com/ckan/ckan/issues/1662) can't deprecate with maintain.deprecated - likely decorator broken on object or controller method, possibly not designed for use around actions - joe to take a look
+
 General Questions:
 * joet: turn off openid by default? - to proceed
 * joet: passlib is ok? https://github.com/ckan/ckan/pull/1658 agreed a great idea, work to continue and multiple reviewers to be requested when ready
