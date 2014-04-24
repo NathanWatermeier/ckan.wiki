@@ -99,3 +99,7 @@ If there's a chance of someone going to pay to relicense CKAN, it's enough money
 
 General Questions:
 * (amercader) Meeting notes to wiki: Tricky, as no easy way to export to Markdown. Tried [this](https://github.com/mangini/gdocs2md/blob/master/converttomarkdown.gapps) but not great, as issues #xxx are translated as [headings](https://github.com/ckan/ckan/wiki/zzTest-Meeting-Notes). Perhaps Etherpad allows export to Markdown? - (generally agreed)
+
+### Older meeting notes
+
+https://docs.google.com/document/d/1MRNmhqBthZILBF8oG1NkwmyofRfOXr3NRJA1CCuHVD4/pub
