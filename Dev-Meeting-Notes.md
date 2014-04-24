@@ -5,14 +5,14 @@
 
 [Pull Requests (39 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
 * [#1667](https://github.com/ckan/ckan/issues/1667) break long title words - nigel to review
-* [#1666](https://github.com/ckan/ckan/issues/1666) fix for serious errors to data pusher, need a decision on front end tests to add a test, joe to review
-* [#1503](https://github.com/ckan/ckan/issues/1503) old issue, continued discussion on ambiguity, discusson to continue on pull request
-* [#1664](https://github.com/ckan/ckan/issues/1664) adria to review, sean to comment on how to add test
-* [#1251](https://github.com/ckan/ckan/issues/1251) continued work, adria to review
-* [#1663](https://github.com/ckan/ckan/issues/1663) vitor assigned
-* [#1617](https://github.com/ckan/ckan/issues/1617) when new session is created old one is closed automatically, leading to a DetachedInstanceError later on, nigel has a fix but further explanation is requested. deep ckan knowledge required
-* [#1656](https://github.com/ckan/ckan/issues/1656) seanh assigned
-* [#1412](https://github.com/ckan/ckan/issues/1412) needs more tests joe reviewing, currently only usable from the front end. multiple api keys? possibly in the future
+* [#1666](https://github.com/ckan/ckan/issues/1666) fix for serious errors to data pusher - need a decision on front end tests to add a test, joe to review
+* [#1503](https://github.com/ckan/ckan/issues/1503) two-licenses issue - continued discussion on ambiguity, discusson to continue on pull request
+* [#1664](https://github.com/ckan/ckan/issues/1664) package_create/update auth fix - adria to review, sean to comment on how to add test
+* [#1251](https://github.com/ckan/ckan/issues/1251) resource views - continued work, adria to review
+* [#1663](https://github.com/ckan/ckan/issues/1663) remove repeated string - vitor assigned
+* [#1617](https://github.com/ckan/ckan/issues/1617) DetachedInstanceError - when new session is created old one is closed automatically, leading to a DetachedInstanceError later on, nigel has a fix but further explanation is requested. deep ckan knowledge required
+* [#1656](https://github.com/ckan/ckan/issues/1656) paster db clean fix - seanh assigned
+* [#1412](https://github.com/ckan/ckan/issues/1412) regenerate api keys - needs more tests joe reviewing, currently only usable from the front end. multiple api keys? possibly in the future
 [Issues (212 open)](https://github.com/okfn/ckan/issues?state=open)
 * [#1668](https://github.com/ckan/ckan/issues/1668) deleted user bug - nigel assigned
 * [#1665](https://github.com/ckan/ckan/issues/1665) group auth for logged in user - possibly not complicated to implement, need to investigate why feature was removed in the first place - vitor volunteered
