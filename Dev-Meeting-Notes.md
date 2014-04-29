@@ -1,3 +1,40 @@
+### Meeting 2014-04-29
+
+<dl><dt>Chair</dt><dd>wardi</dd>
+<dt>Notes</dt><dd>nigelb</dd></dl>
+
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#1692](https://github.com/ckan/ckan/issues/1692) sean assigned
+* [#1617](https://github.com/ckan/ckan/issues/1617) discussion continued, sean to merge soon
+* [#1685](https://github.com/ckan/ckan/issues/1685) joe
+* [#1684](https://github.com/ckan/ckan/issues/1684) joe
+* [#1683](https://github.com/ckan/ckan/issues/1683) wardi
+* [#1682](https://github.com/ckan/ckan/issues/1682) wardi
+* [#1677](https://github.com/ckan/ckan/issues/1677) vitor
+* [#1679](https://github.com/ckan/ckan/issues/1679) nigelb
+* [#1680](https://github.com/ckan/ckan/issues/1680) vitor
+* [#291](https://github.com/ckan/ckan/issues/291) nigelb
+* [#1673](https://github.com/ckan/ckan/issues/1673) wardi
+* [#1503](https://github.com/ckan/ckan/issues/1503) sean to add new text
+* [#1671](https://github.com/ckan/ckan/issues/1671) nigelb
+
+[Issues (231 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#1693](https://github.com/ckan/ckan/issues/1693) sean to reply
+* [#1691](https://github.com/ckan/ckan/issues/1691) Documentation talks about old version of UI. Assigned to vitor.
+* [#1690](https://github.com/ckan/ckan/issues/1690) Activity stream can be disabled, but not revisions. Sean to close.
+* [#1688](https://github.com/ckan/ckan/issues/1688) wardi was trying get support for idea of removing draft stage. marked as good for contribution.
+* [#1687](https://github.com/ckan/ckan/issues/1687) context should not be in templates because of how it tightly coupled. Use get_action helper instead. Jinja has scoping problems when you use set. In other frameworks you would use a dictionary. c is messy and hard to track. Generally agreed that not using c is a good thing.
+* [#1686](https://github.com/ckan/ckan/issues/1686) But calling action functions from template not liked generally.
+* [#1681](https://github.com/ckan/ckan/issues/1681) It's kinda hard writing an expression to catch all domains and all email possibilities.
+* [#1678](https://github.com/ckan/ckan/issues/1678) wardi fixed it.
+* [#1676](https://github.com/ckan/ckan/issues/1676) assigned to adria
+* [#1675](https://github.com/ckan/ckan/issues/1675) general instructions/fixing https issues. talk to other people who have deployed ckan.
+
+General Questions:
+* [ckanext-realtime plugin by Justas Azna (reederz)] ( https://github.com/alexandrainst/ckanext-realtime  )
+Jutas joined us to talk about it. It observes datastores in real-time. It can makes websockets available to observe datastore. It's an internship project. There's documentation and tests. Once you setup the datastore, you need to make an API call which inserts a trigger. Uses postgres to listen to real time changes. There's a datastore listener script which listens for this, which sends to ckan to redis which sends to websocket server. There's a twisted eventloop between redis and websocket. Just calling the API makes it observable. It has some limitations. Currently, there can only be one websocket connection because it needs authentication and one API key can only get one connection. Justus is going to change it. It wouldn't be an additional load. May need to add multiple websocket servers.
+* vitor: convert issues to pull requests - use "hub pull-request -i <issue-number>" (https://github.com/github/hub). Easy to convert issue to pull request. P
+
 ### Meeting 2014-04-24
 
 <dl><dt>Chair</dt><dd>seanh</dd>
