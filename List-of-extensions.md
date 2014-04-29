@@ -59,6 +59,9 @@ A harvester to allow CKAN directories to keep in sync with a Socrata store.
 [ckanext-sparql](https://github.com/georgepm/ckanext-sparql)
 Puts a Sparql Interface Form in a CKAN instance.
 
+[ckanext-realtime](https://github.com/alexandrainst/ckanext-realtime)
+Makes your CKAN site into a Realtime Data Portal. By using CkanRT.js library, client applications can subscribe to realtime events from Observable Datastores.
+
 ### data.gov.uk
 
 [ckanext-datapreview](https://github.com/datagovuk/ckanext-datapreview)
