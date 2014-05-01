@@ -1,5 +1,7 @@
 **This is a list of "external" CKAN Extensions - that is extensions which are *not* [built-in extensions (which are shipped with CKAN itself)](http://docs.ckan.org/en/master/extensions.html).**
 
+There is also [a spreadsheet](https://docs.google.com/spreadsheets/d/1izCpljO6Et7zLUKcUlB4BzsMZTurENp56Iqi9kXOtgs/edit?usp=sharing) which may or may not be more up-to-date. 
+
 ## Extensions supported by Core CKAN Developer Team
 
 These extensions are currently supported by the core CKAN developer team.
