@@ -1,3 +1,21 @@
+### Meeting 2014-05-01
+
+<dl><dt>Chair</dt><dd>amercader</dd>
+<dt>Notes</dt><dd>nigelb</dd></dl>
+
+[Pull Requests (48 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#1692](https://github.com/ckan/ckan/issues/1692) assigned to vitor
+* re: clean_action pull requst, it breaks calling dataset_show instead of package_show
+
+[Issues (230 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#1696](https://github.com/ckan/ckan/issues/1696) nigel to take a look. reproducable.
+* [#1694](https://github.com/ckan/ckan/issues/1694) sean will fix.
+* [#1598](https://github.com/ckan/ckan/issues/1598) If you hit the back button in the third page, the data in the third page is lost. The two state data creation might help. The state gets messed up by the package controller. There's no easy solution. We could use hidden fields without breaking customization.
+
+General Questions:
+  * amercader: Proposal, dev polls. To know more about the ecosystem, help decide roadmap and recruit help
+    * Deployment: What OS do you use, Source install or package, How do you find the install instructions? Solr/ Postgres same machine, What OS would you like to see supported, Would you be willing to help test new releases on your distro? - generally agreed this is a good idea. amercader will setup a demo by next week.
+
 ### Meeting 2014-04-29
 
 <dl><dt>Chair</dt><dd>wardi</dd>
