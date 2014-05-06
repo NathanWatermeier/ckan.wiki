@@ -4,10 +4,10 @@
 <dt>Notes</dt><dd>vitorbaptista</dd></dl>
 
 [Pull Requests (44 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
-* [#1665](https://github.com/ckan/ckan/issues/1665) - take care with how this changes the organization permissions as well (nigelbabu)
-* [#1679](https://github.com/ckan/ckan/issues/1665) - everyone agrees that it's a cool feature, but needs more discussion. we will revisit, please add your comments to the PR. (wardi)
-* [#1697](https://github.com/ckan/ckan/issues/1665) - needs more convincing. vitor will add a good test name that's over the line length limit to prove the point (vitor)
-* [#1659](https://github.com/ckan/ckan/issues/1665) - 2-stage dataset create is done, just missing (frontend) tests (vitor)
+* [#1665](https://github.com/ckan/ckan/issues/1665) - take care with how this changes the organization permissions as well (nigelb)
+* [#1679](https://github.com/ckan/ckan/issues/1679) - everyone agrees that it's a cool feature, but needs more discussion. we will revisit, please add your comments to the PR. (wardi)
+* [#1697](https://github.com/ckan/ckan/issues/1697) - needs more convincing. vitor will add a good test name that's over the line length limit to prove the point (vitorbaptista)
+* [#1659](https://github.com/ckan/ckan/issues/1659) - 2-stage dataset create is done, just missing (frontend) tests (vitorbaptista)
 
 [Issues (221 open)](https://github.com/okfn/ckan/issues?state=open)
 
@@ -16,7 +16,7 @@ General Questions:
   * we wondered what' s the issue with webtest. Nigel suggested doing integration tests with webtest through the controllers, and capybara (or something else) for pages that need javascript.
   * Ian would like to unit test controllers. Nigel disagrees, saying that controllers are an integration point, so we shouldn't test them in isolation. Using webtest for controllers is fine. And we can use something for integration tests with javascript later.
   * All in all, we felt webtest was good, but we would like to hear seanh/amercader opinions on this. Nigel'll mail ckan-dev talking about it.
-* vitor: pull requests with commit messages not following our guidelines
+* vitorbaptista: pull requests with commit messages not following our guidelines
   * ask the person sending the PR to read http://docs.ckan.org/en/latest/contributing/commit-messages.html
 
 
