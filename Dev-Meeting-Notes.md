@@ -1,3 +1,38 @@
+### Meeting 2014-05-08
+
+<dl><dt>Chair</dt><dd>amercader</dd>
+<dt>Notes</dt><dd>nigelb</dd></dl>
+
+[Pull Requests (45 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#1665](https://github.com/ckan/ckan/1665): nigel already reviewing.
+* [#1679](https://github.com/ckan/ckan/1679): new type of action. should probably be in its own file. lets you provide a json patch to update a package. allows us to do atomic updates or updates that don't clobber each other. Ian wants feedback and someone else to take the issue :) json patch is list of operations. there's move, test, etc. So you can test your patch if a certain parameter fails. You can make it fail if it isn't what you wanted it to be. You can update a resource object or add a resource. If you want to update a whole resource you can do that. David asks if we would use revision id, Ian clarifies that is not how it's done. We're using a json patch library. It needs to be wrapped in things. The four lines it is right now is not complete. This is not atomic. If we want it to be better, we can build the patch into package_update. All of the business logic will need to be explicit, like about resources. The complexity will be in package_patch. We will need to consider what happens when someone sends an empty list of extras. We don't want to break anything. package_update should stay as is. It could potentially provide atomic updates to our user. There's more work, like it's own module and validation. Ian will stay assigned. Generally agreed it'll be really cool. The sooner we integrate, the better.
+* [[#1696](https://github.com/ckan/ckan/1696)](https://github.com/ckan/ckan/1696)  Groups authorization bug. Nigel to continue working on. 
+* [#1251](https://github.com/ckan/ckan/1251) ongoing
+* [#1697](https://github.com/ckan/ckan/1697) Ian to look again
+* [#1677](https://github.com/ckan/ckan/1677) Vitor already reviewing
+* [#1512](https://github.com/ckan/ckan/1512) Vitor will review. Need to check about localization.
+* [#1688](https://github.com/ckan/ckan/1688) Adria to look
+* [#1617](https://github.com/ckan/ckan/1617) assigned already
+* [#1605](https://github.com/ckan/ckan/1605) assigned already
+* [#1659](https://github.com/ckan/ckan/1659) need to talk about tests
+
+[Issues (221 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#1704](https://github.com/ckan/ckan/1704) Need to take a look at library support. Allowing HTML is scary. Assigned to Nigel.
+* [#1701](https://github.com/ckan/ckan/1701) If you're building a filter with dates, you'll get a lot of datasets with index date. We could also have 2 fields, one for string. And one for indexed. But the date field in solr will still be a proper date field. Adria already has a patch. We can discuss more.
+* [#1700](https://github.com/ckan/ckan/1700) Vitor and Nigel to figure out.                                                                                                        * ubuntu 14.04 support - to be decided about packages. We don't support ckan 1.8 unless there's a massive security bug.
+
+General Questions:
+* (amercader) Feedback on CKAN surveys. Add stuff, remove? http://pad.okfn.org/p/ckan-surveys
+* (ian) functional tests with webtest: We need a way to test controllers. The suggestion is to start using webtest again, because in the scenario we don't care about js. Unless there's opposition, we'll use webtest with BeautifulSoup. Let's write one example with a pull request to discuss next week. Nigel to do this. David Read already has an example: https://github.com/ckan/ckan/blob/master/ckan/new_tests/controllers/test_util.py
+* (nigel) Template tracebacks. Nigel wrote pull request to catch all exceptions so templates don't blow up. 
+We should do a wrapper or something. Adria thinks helper should catch all expected exceptions. Catch the exception but re-raise it if debug mode is on. Otherwise make sure it sends an email. Ian wants the emails sent out. And about failures that may be related to us catching the exceptions. Agreed that catching all exceptions is a bad thing.
+* (vitor) Logic about querying models outside of the models themselves: There were few places where we're querying models, like cli.py. Should we refactor that into models themselves. Adria agrees that this is a good idea. If the method from the model returned a query, we could add more filters. The might raise DetachedInstanceError. Vitor will bring up on ckan-dev about a more concrete example.
+* (ian) vdm removal + sql for clearing old revisions (support from statcan). The options Ian had were clearing all revisions or dumping the packages into a clean database. Re-creating datasets might change UUIDs. David has a script that delete revisions (It's incredibly hard to do). Ian will try to convince new people to work on removing vdm.
+  * https://github.com/datagovuk/ckanext-dgu/blob/master/ckanext/dgu/bin/wms_revisions.py
+ * Clearing harvest sources (purging all its datasets)  https://github.com/ckan/ckanext-harvest/blob/master/ckanext/harvest/logic/action/update.py#L110
+* (ian) rename new_tests->tests and tests->legacy_tests: +1
+
+
 ### Meeting 2014-05-06
 
 <dl><dt>Chair</dt><dd>joet</dd>
