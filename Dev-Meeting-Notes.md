@@ -1,5 +1,7 @@
-Meeting URL: http://bit.ly/ckandevmeeting
-Meeting pad: http://pad.okfn.org/p/ckan-meeting
+* Meeting URL: http://bit.ly/ckandevmeeting
+* Meeting pad: http://pad.okfn.org/p/ckan-meeting
+
+***
 
 ### Meeting 2014-05-13
 
