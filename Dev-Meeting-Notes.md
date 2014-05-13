@@ -1,3 +1,41 @@
+Meeting URL: http://bit.ly/ckandevmeeting
+Meeting pad: http://pad.okfn.org/p/ckan-meeting
+
+### Meeting 2014-05-13
+
+Chair: Nigel
+
+Notes: Adrià
+
+
+[Pull Requests (46 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [#1711](https://github.com/ckan/ckan/pulls/1711) wardi: package memebership to orgs is defined both in member table and owner_org field, probably to ensure uniqueness. Also group_dict_save does a commit half way which looks really bad (https://github.com/ckan/ckan/blob/master/ckan/lib/dictization/model_save.py#L426) wardi to investigate
+* [#1668](https://github.com/ckan/ckan/pull/1668) nigel
+* [#1659](https://github.com/ckan/ckan/pull1659/) needs some tests
+* [#1665](https://github.com/ckan/ckan/pull/1665) Add datasets to any group regardless of membership. Do we need a config option or users should use custom auth functions (nigelb says that won't be enough
+
+[Issues (230 open)](https://github.com/okfn/ckan/issues?state=open)
+
+* [#1715](https://github.com/ckan/ckan/issues/1715) Assigned to Ross
+* [#1713](https://github.com/ckan/ckan/issues/1713) Ask user to test on master and see if it's still fails
+* [#1712](https://github.com/ckan/ckan/issues/1712) Assigned to vitor
+* [#1710](https://github.com/ckan/ckan/issues/1710) Ask user for a patch
+* [#1709](https://github.com/ckan/ckan/issues/1709) How do we manage multiple extras in multiple resources? Assigned to adrià
+* [#1708](https://github.com/ckan/ckan/issues/1708) Ask user for a patch, assigned to joe
+* [#1706](https://github.com/ckan/ckan/issues/1706) leave as is
+* [#1705](https://github.com/ckan/ckan/issues/1705) remove /dataset/search endpoint. Ask more details about user extension that might be causing the issue
+
+General Questions:
+* amercader: https://github.com/ckan/ckan/issues/1714
+https://github.com/ckan/ckan/blob/master/ckan/logic/action/get.py#L2053
+on CLI commands, session not handled as well as a web response. Try to change commit_and_remove on get_site_user by commit. Joe to look into cli db initialization field
+
+* wardi: organization_update packages again - adria says no more special behaviours for group/org_update for users field
+Investigate if _patch actions can be helpful here
+
+
+
 ### Meeting 2014-05-08
 
 <dl><dt>Chair</dt><dd>amercader</dd>
