@@ -3,6 +3,27 @@
 
 ***
 
+### Meeting 2014-05-15
+
+* Chair: amercader
+* Notes: 
+
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [#1711](https://github.com/ckan/ckan/pulls/1711) pr is ready, original intention seems to be that you cannot update packages in organization update. pr fixes this (and the broken test)
+
+
+[Issues (233 open)](https://github.com/okfn/ckan/issues?state=open)
+
+
+General Questions:
+
+* dread - reports show&tell - (http://data.gov.uk/data/report) make into extension? Yes!
+* wardi - context antipatterns - to put into ideas issue and get feedback from kindly, before assigning some CKAN Assoc time to it.
+* joet - registering users saves username/pass to apache log files.
+* nigelb - responsive 2.2 (https://github.com/ckan/ckan/tree/responsive-2.2 )
+
+
 ### Meeting 2014-05-13
 
 Chair: Nigel
