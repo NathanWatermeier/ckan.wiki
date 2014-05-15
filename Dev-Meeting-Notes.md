@@ -1,4 +1,4 @@
-* Meeting URL: http://bit.ly/ckandevmeeting
+* Meeting URL: http://bit.ly/ckandevmeeting (or if that doesn't work: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB )
 * Meeting pad: http://pad.okfn.org/p/ckan-meeting
 
 ***
