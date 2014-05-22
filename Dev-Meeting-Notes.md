@@ -3,6 +3,57 @@
 
 ***
 
+2014-05-20
+Meeting URL: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB
+Chair: Adria
+Notes: Ian
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+* [#](https://github.com/ckan/ckan/pulls/)
+* #1707 - show a resource in any dataset, adria to help fix controller tests
+* #1652 - nigel to look at
+* #1724 - to discuss on thursday
+* #1721 - avoids an extra get request on signup - nigel to review
+* #1658 - passlib, nick and a number of us to view and comment, ian assigned
+* #1701 - solr indexing current date on empty fields - joe
+* #1723 - joe assigned
+* #1711 - david raznick's opinion of some changes sought, will merge first anyway
+[Issues (231 open)](https://github.com/okfn/ckan/issues?state=open)
+* [#](https://github.com/ckan/ckan/issues/ )
+* no new issues! (*applause*)
+General Questions:
+* Rufus Pollock: review of draft post about technical team - https://docs.google.com/a/okfn.org/document/d/1ecqTGtX9FQPNgzlFB9my5tqK27xZ7rEC3D-hu-hyqq8/edit
+
+    * AGREED: look today, add corrections by 10am tomorrow and then RP to post
+
+* Rufus Pollock: CKAN Community Hangout 28th May - http://ckan.org/2014/05/19/ckan-community-hangout-may-2014/
+
+    * @Ian: will you be able to make it - yes
+
+* ckan-news coming up soon
+
+    * Newsletter scratchpad - any thoughts - https://docs.google.com/a/okfn.org/document/d/15giHeBLFWPEwJuDS6mAwwn9y3xw_sscCruZBi0sN0Hk/edit
+
+* ckan assoc roles - wip - https://docs.google.com/a/okfn.org/document/d/1vAxwTAVCEW0WMzD2UOOrIGDAKKYCOnQCQzPOYUj_4YI/edit
+* ckan-discuss migration to google groups
+* Heads up - http://csvconf.com/
+* DKAN - relationship with CKAN association   (Maybe this does not need to go the Wiki?)
+
+    * Not blessed, not part of CKAN association
+
+    * Agree with them how we talk about each other
+
+    * Would like to see API compatability
+
+    * Happy to collaborate on components
+
+-- rest punted until Thursday
+* Census is great - could i get responses shared
+* Nigel: responsive branch
+* Nigel: Post to ckan-announce about datapusher bug / new package release
+* Nigel: ckanext-searchhistory
+
+
+
 ### Meeting 2014-05-15
 
 * Chair: amercader
