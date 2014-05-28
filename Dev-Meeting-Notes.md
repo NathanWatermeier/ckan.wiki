@@ -1,5 +1,8 @@
+* Meeting times: Tuesday / Thursday 12:00 London time
 * Meeting URL: http://bit.ly/ckandevmeeting (or if that doesn't work: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB )
 * Meeting pad: http://pad.okfn.org/p/ckan-meeting
+
+Everyone is welcome, just add an item to the list if you want something raised.
 
 ***
 
