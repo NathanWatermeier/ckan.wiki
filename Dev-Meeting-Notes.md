@@ -6,9 +6,135 @@ Everyone is welcome, just add an item to the list if you want something raised.
 
 ***
 
-### Meeting 2014-05-20
+### Meeting 2014-05-29
 
-Meeting URL: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB
+Chair: Ian
+
+Notes: Adrià
+
+[Pull Requests (46 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [#1734](https://github.com/ckan/ckan/pulls/1734) sean will look into it
+* [#1727](https://github.com/ckan/ckan/pulls/1727) nigel to answer back or merge it if he is happy
+
+[Issues (229 open)](https://github.com/okfn/ckan/issues?state=open )
+
+No new issues
+
+General Questions:
+
+* sanitize resource urls to solve https://github.com/okfn/ckanext-iati/issues/44
+
+        - Amercader to investigate libraries to sanitize urls
+
+* removing revisions - help may be coming
+
+    - Make revisioning optional
+
+    Includes changing queries to not query Revision tables but the actual table
+
+    - Implement history in activites
+
+    - Move revision info to activities
+
+    - Completely remove them
+
+* storing extras in a single row
+     - https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/plugins.py#L254
+     - https://github.com/GSA/ckanext-geodatagov/blob/master/ckanext/geodatagov/plugins.py#L363
+     - amercader: first link merges them in a single extra, second expands them for showing
+
+--- nigel away, deferred
+
+* Nigel: responsive branch http://responsive.staging.ckanhosted.com/
+* Nigel: Post to ckan-announce about datapusher bug / new package release
+* Nigel: ckanext-searchhistory https://github.com/ckan/ckanext-searchhistory
+
+### Meeting 2014-05-27
+
+Chair: Sean
+
+Notes: Ian
+
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [#](https://github.com/ckan/ckan/pulls/ )
+* #1724 - baseimage docker concerns from sean, vitor has been using docker for ~8 months with no problems
+* #1731 - resource extras in solr - wardi assigned
+* #1730 - vitor assigned
+
+[Issues (231 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* [#](https://github.com/ckan/ckan/issues/ )
+* # 1733 - adria: nigel said this would be easy for the new filestore, nigel assigned
+* # 1729 - need to backport fix from resource-views branch
+
+General Questions:
+
+* navl_validate is in toolkit, adria has another use for it
+* sean: plugin toolkit refactor, all agreed with removing class that replaces module
+* adriaL check_access_core for plugins overriding access checking to call original check
+* sean: docker discussion
+
+--- nigel away, deferred
+
+* Nigel: responsive branch
+* Nigel: Post to ckan-announce about datapusher bug / new package release
+* Nigel: ckanext-searchhistory
+
+### Meeting 2014-05-22
+
+Chair: Adria
+
+Notes: Ian
+
+[Pull Requests (46 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [#](https://github.com/ckan/ckan/pulls/ )
+* #1503 assigned to dread
+* #1686 docs for recommended use of templates - nigel
+* #1694 more docs, also nigel
+* #1727 to add a doc page about deprecated features
+
+[Issues (228 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* [#](https://github.com/ckan/ckan/issues/ )
+* #1726 docs improvement, good for contribution?
+* #1725 suggestion for IDatastore interface, how should we allow datastore to be extended?
+
+    * cf https://github.com/ckan/ideas-and-roadmap/issues/28
+
+General Questions:
+
+* Adria: Census is great - could i get responses shared
+  * Rufus would say this should be kept to only e.g. tech team or steering group - people may have submitted thinking stuff was confidential ...
+* Rufus: CKAN extension registry - https://github.com/ckan/ideas-and-roadmap/issues/22
+
+    * ckan.org ...
+
+* Rufus: CKAN Service provider Directory - https://docs.google.com/a/okfn.org/forms/d/1ljyAam2fYtO2i9JLM5ZDjE8clqidAHMXq91kVglRFBE/edit?usp=drive_web
+
+    * Idea: from the http://ckan.org/2014/03/11/improve-how-the-ckan-community-works-your-suggestions-wanted/ survey
+
+* Rufus: recent chats with data.gouv.fr - have created ckan-lite in flask, but have committed to coming back. encourage more engagement & invite to tech team.
+* Nick: Dockerfile
+
+    * primary motivation is making installs for end users easier, developer benefits secondary
+
+    * adria: against master, use apache / mod_wsgi (consistency for support, docs) - both agreed
+
+    * sean: needs docs, same default directory (for consistency) - agreed
+
+    * vitor: let's get our tests using docker, separate work for later
+
+--- nigel away, deferred
+
+* Nigel: responsive branch
+* Nigel: Post to ckan-announce about datapusher bug / new package release
+* Nigel: ckanext-searchhistory
+
+
+### Meeting 2014-05-20
 
 Chair: Adria
 
