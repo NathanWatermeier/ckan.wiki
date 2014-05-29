@@ -30,13 +30,9 @@ General Questions:
 * removing revisions - help may be coming
 
     - Make revisioning optional
-
-    Includes changing queries to not query Revision tables but the actual table
-
+      Includes changing queries to not query Revision tables but the actual table
     - Implement history in activites
-
     - Move revision info to activities
-
     - Completely remove them
 
 * storing extras in a single row
