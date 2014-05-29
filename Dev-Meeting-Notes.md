@@ -6,12 +6,16 @@ Everyone is welcome, just add an item to the list if you want something raised.
 
 ***
 
-2014-05-20
+### Meeting 2014-05-20
+
 Meeting URL: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB
+
 Chair: Adria
+
 Notes: Ian
+
 [Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
-* [#](https://github.com/ckan/ckan/pulls/)
+
 * #1707 - show a resource in any dataset, adria to help fix controller tests
 * #1652 - nigel to look at
 * #1724 - to discuss on thursday
@@ -20,10 +24,13 @@ Notes: Ian
 * #1701 - solr indexing current date on empty fields - joe
 * #1723 - joe assigned
 * #1711 - david raznick's opinion of some changes sought, will merge first anyway
+
 [Issues (231 open)](https://github.com/okfn/ckan/issues?state=open)
-* [#](https://github.com/ckan/ckan/issues/ )
+
 * no new issues! (*applause*)
+
 General Questions:
+
 * Rufus Pollock: review of draft post about technical team - https://docs.google.com/a/okfn.org/document/d/1ecqTGtX9FQPNgzlFB9my5tqK27xZ7rEC3D-hu-hyqq8/edit
 
     * AGREED: look today, add corrections by 10am tomorrow and then RP to post
@@ -50,6 +57,7 @@ General Questions:
     * Happy to collaborate on components
 
 -- rest punted until Thursday
+
 * Census is great - could i get responses shared
 * Nigel: responsive branch
 * Nigel: Post to ckan-announce about datapusher bug / new package release
