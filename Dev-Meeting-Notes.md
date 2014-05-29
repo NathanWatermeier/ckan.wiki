@@ -101,8 +101,7 @@ Notes: Ian
 * [#](https://github.com/ckan/ckan/issues/ )
 * #1726 docs improvement, good for contribution?
 * #1725 suggestion for IDatastore interface, how should we allow datastore to be extended?
-
-    * cf https://github.com/ckan/ideas-and-roadmap/issues/28
+  * cf https://github.com/ckan/ideas-and-roadmap/issues/28
 
 General Questions:
 
@@ -120,11 +119,8 @@ General Questions:
 * Nick: Dockerfile
 
     * primary motivation is making installs for end users easier, developer benefits secondary
-
     * adria: against master, use apache / mod_wsgi (consistency for support, docs) - both agreed
-
     * sean: needs docs, same default directory (for consistency) - agreed
-
     * vitor: let's get our tests using docker, separate work for later
 
 --- nigel away, deferred
