@@ -8,8 +8,8 @@ Everyone is welcome, just add an item to the list if you want something raised.
 
 ### Meeting 2014-06-05
 
-Chair: Dread
-Notes: Adrià
+* Chair: Dread
+* Notes: Adrià
 
 [Pull Requests (50 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
 
