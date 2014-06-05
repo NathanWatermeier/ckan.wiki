@@ -6,6 +6,46 @@ Everyone is welcome, just add an item to the list if you want something raised.
 
 ***
 
+### Meeting 2014-06-05
+
+Chair: Dread
+Notes: Adrià
+
+[Pull Requests (50 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* [https://github.com/ckan/ckan/pull/1744]() joe
+* [https://github.com/ckan/ckan/pull/1694]() nigel to merge
+
+[Issues (236 open)](https://github.com/okfn/ckan/issues?state=open)
+
+* https://github.com/ckan/ckan/issues/1737 Adrià to look for the old code on archiver that use to / does that and add a comment
+
+General questions
+
+sanitize urls / content
+* https://github.com/reddit/reddit/blob/master/r2/r2/lib/utils/utils.py#L267
+* https://github.com/okfn/ckanext-iati/commit/5dada32e0d37a18819e63d9c114a0affdf658c19
+
+
+-------------
+
+### Meeting 2014-06-03
+
+Chair: Ian
+Notes: dread
+
+[Pull Requests (49 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* https://github.com/ckan/ckan/pull/1740 assigned to joe
+* https://github.com/ckan/ckan/pull/1736 Making user more explicit for the factory func. Might need more discussion. Ian agrees with it but maybe Adrià should give opinion. Assigned to Adrià. Ian not happy with site user concept - 'creation if not already created' causes unpredictable errors.
+* https://github.com/ckan/ckan/pull/1739 assigned to dread 
+
+[Issues (235 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* https://github.com/ckan/ckan/issues/1741 Don't think the vuln is exploitable without edit permissions. No deliberate DOS events so far. Discussion about python 3, moving off pylons. Ian says hard bit to be joint python 2.7/3.3 compatible is the strings. Point him at move from pylons info. Assigned to wardi.
+* https://github.com/ckan/ckan/issues/1737 could be difficult -needs a background service to do it - an extension or something else. wardi will point him to roadmap.
+
+
 ### Meeting 2014-05-29
 
 Chair: Ian
