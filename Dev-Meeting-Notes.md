@@ -2,9 +2,89 @@
 * Meeting URL: http://bit.ly/ckandevmeeting (or if that doesn't work: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB )
 * Meeting pad: http://pad.okfn.org/p/ckan-meeting
 
-Everyone is welcome, just add an item to the list if you want something raised.
+Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+
+### Meeting 2014-06-12
+
+Chair: amercader
+Notes: nigelb
+
+[Pull Requests (55 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1745: Agreed that style (d) works best, though we don't mind style (b). Adria to look.
+* #1757: Assigned to sean.
+* #1766: Assigned to nigel.
+* #1765: Assigned to Ian. We would stick the unvalidated package dict as validated.
+* #1664: Waiting for tests
+* #1658: Already assigned to Ian
+* #/1659: Assigned to vitor.
+* #1761, #1760, #1759, #1758 - Assigned to sean.
+
+
+[Issues (247 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* # 1769: Nigel
+* #1768: We'll wait for dread to explain.
+* #1767: Assigned to vitor.
+* #1764: Related to #1765.
+* #1763: User-error. Adria will get back to user.
+
+General questions
+
+* Road to 2.3 (amercader)
+What should go into the next stable release (without thinking about time)
+  * Resource views (#1251) - vitor working on this
+  * Upgrade requirements 
+    - SQLAlchemy 0.7 > 0.8 - we can't go further because of vdm.
+    - rest: http://requires.io/
+  * Turn off OpenID (#1661) - joe
+  * Docker (#1755) - nick
+  * Ubuntu 14.04 (#1651) - nigel
+  * #1530] use passlib for passwords / apache log - joe
+  * Nuke Legacy templates +∞  need to create an issue-> (some) new functional tests -ian
+  * call_action - open, no issue yet.
+  * after_/before_action - Needs a bit of discussion
+  * responsive(?) - nigel to follow up with sam.
+  * How to avoid a plugin to be loaded? (vitor) - vitor to create an issue explaining the use case
+  * Validators that convert data as well (vitor)- vitor to create an issue explaining the use case
+
+
+### Meeting 2014-06-10
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (49 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1734 main.debug.css - can we compile these less files with python? node is difficult to install for some users. wardi: compile debug at the same as prod css as part of release?
+* #1659 - vitor assigned again
+
+[Issues (239 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1753 no new_ names, adria: +1, toby: rename new_authz and let things importing it break.
+* #1752 #1751  example extensions should have the same directory layout as real extensions
+* #1750 vendor versions not minified (?) assigned to vitor
+* #1749 good for contribution
+* #1748 web site problem
+* #1747 option to allow html in some markdown fields, toby to make PR
+* #1713 to backport fix to 2.2
+
+General questions
+
+* Nigel: responsive branch http://responsive.staging.ckanhosted.com/
+  responsive changes backported to 2.2, may not be maintained but required for some users
+  https://github.com/ckan/ckan/tree/responsive-2.2 and https://github.com/mintcanary/ckan/tree/responsive
+  present at next community meeting?
+* Nigel: Post to ckan-announce about critical datapusher bug / new package release. kindly's fix is on master, but not 2.2.
+* Nigel: ckanext-searchhistory https://github.com/ckan/ckanext-searchhistory
+	In action: http://data.satapps.org/
+	 present at next community meeting?
+* ian: coding standards import change #1745
+   rename helpers to template_helpers? to open separate issue
+
+
 
 ### Meeting 2014-06-05
 
