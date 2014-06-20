@@ -1,11 +1,45 @@
 ## General tips
 
-* [beta.ckan.org](https://beta.ckan.org) should always run the latest beta version of CKAN (either the latest patch release of the last released minor version of CKAN or the beta branch of an upcoming CKAN minor version). It is automatically updated every night, so it is useful to test the changes that are being picked. To change the version run log into the server (currently `s084.okserver.org`) and update the following entry in the `okfn` user crontab:
+* **beta.ckan.org** 
+ 
+ [beta.ckan.org](https://beta.ckan.org) should always run the latest beta version of CKAN (either the latest patch release of the last released minor version of CKAN or the beta branch of an upcoming CKAN minor version). It is automatically updated every night, so it is useful to test the changes that are being picked. To change the version run log into the server (currently `s084.okserver.org`) and update the following entry in the `okfn` user crontab:
 
  ```
   05 00  *   *   *  /usr/local/bin/ansible-playbook /home/okfn/update_source/update_source.yml -s --extra-vars="site=beta version=release-v2.2.1" >>
  ```
 
+* **git am for merging several commits** 
+ 
+ The usual workflow for getting stuff into the release branches is to cherry-pick them with `git cherry-pick`. This is usually fine as fixes consist  of one or few commits, but if there are more commits to be merged (like in #1505 below) this can be tedious. Another option is to use `git am` on the patch files that Github will generate for you on a Pull Request. `git am` will parse the patch file and apply each individual commit to the current branch. To get the patch for a particular pull request just add `.patch` to its URL, eg:
+
+ https://github.com/ckan/ckan/pull/1505.patch
+
+ If you run `git am` on this file, the issue tags (`[#1505]`) will get stripped from the commit messages, as git will consider them part of the `[PATCH X/Y]` tags used in the patch file. In order to keep these you need to run `git am -k`, but this will also keep the `[PATCH X/Y]` tags added to the patch file:
+
+ ```
+  [PATCH 03/13] [#1505] Fix bug when non-sysadmins invited users to organizations
+ ```
+
+ To avoid it, I remove these before running `git am`:
+
+  ```
+  sed 's/\[PATCH [0-9][0-9]\/[0-9][0-9]\] //' 1505.patch | git am -k
+  ```
+
+ For convenience you can wrap the whole thing in a function on your `bashrc` or `zshrc` file:
+
+ ```
+  gam () {
+  sed 's/\[PATCH [0-9][0-9]\/[0-9][0-9]\] //' $1 | git am -k
+  }
+ ```
+ 
+ And then run the following on the release branch:
+
+ ```
+ wget https://github.com/ckan/ckan/pull/1505.patch
+ gam 1505.patch
+ ```
 
 
 ## Real world examples
@@ -18,23 +52,7 @@ Some practical examples of reviewing and merging issues that should be backporte
 
  (Note that the original submitter could have noticed that this needed backporting and aggregate the fix +  relevant tests in a single commit to make things easier).
 
- In any case we now need to merge 16 commits, which is not nice to do one by one cherry-picking them. In this case you use `git am`, which will parse a git patch file and apply each individual commit to the current branch. To get the patch for a particular pull request just add `.patch` to its URL, on this case:
-
- https://github.com/ckan/ckan/pull/1505.patch
-
- If you run `git am` on this file, the issue tags (`[#1505]`) will get stripped from the commit messages. In order to keep these you need to run `git am -k`, but this will also keep the `[PATCH X/Y]` tags added to the patch file:
-
- ```
-  [PATCH 03/13] [#1505] Fix bug when non-sysadmins invited users to organizations
- ```
-
- To avoid it, I remove these before running `git am`:
-
-  ```
-  sed 's/\[PATCH [0-9][0-9]\/[0-9][0-9]\] //' 1505.patch | git am -k
-  ```
-
- For convenience I have the whole thing wrapped in an alias on my `zshrc` file.
+ 
 
 * *Oversized Forgot Password button and field* [#1508](https://github.com/ckan/ckan/pull/1508/files)
 
