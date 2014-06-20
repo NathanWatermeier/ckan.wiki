@@ -1,6 +1,6 @@
 ## General tips
 
-* [beta.ckan.org](https://beta.ckan.org) should always run the latest beta version of CKAN (either the latest patch release of the last released minor version of CKAN or the beta branch of an upcoming CKAN minor version). It is automatically updated every night, so it is useful to test the changes that are being picked. To change the version run log into the server (currently `s084.okserver.org`) and updated the following entry in the `okfn` user crontab:
+* [beta.ckan.org](https://beta.ckan.org) should always run the latest beta version of CKAN (either the latest patch release of the last released minor version of CKAN or the beta branch of an upcoming CKAN minor version). It is automatically updated every night, so it is useful to test the changes that are being picked. To change the version run log into the server (currently `s084.okserver.org`) and update the following entry in the `okfn` user crontab:
 
  ```
   05 00  *   *   *  /usr/local/bin/ansible-playbook /home/okfn/update_source/update_source.yml -s --extra-vars="site=beta version=release-v2.2.1" >>
@@ -63,7 +63,7 @@ Some practical examples of reviewing and merging issues that should be backporte
      {% block image %}
 
  ```
- The block `{% block item %}` seems to have been added at a later stage than when 2.2 was branched (and we confirm that with `git blame`, `git log` etc. We shouldn't mess with the templates on patch releases unless to fix something, so we ignore it and only add the relevant lines when solving the merge conflict:
+ The block `{% block item %}` seems to have been added at a later stage than when 2.2 was branched (and we confirm that with `git blame`, `git log` etc). We shouldn't mess with the templates on patch releases unless to fix something, so we ignore it and only add the relevant lines when solving the merge conflict:
 
  ```
   {% set type = group.type or 'group' %}
