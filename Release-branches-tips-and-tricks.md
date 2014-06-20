@@ -48,7 +48,7 @@ Some practical examples of reviewing and merging issues that should be backporte
 
 * *Invite to organization causes Internal Server error* [#1505](https://github.com/ckan/ckan/pull/1505)
 
- This one is a fairly typical case of a small, straight-forward fix (the one on [this commit](https://github.com/ckan/ckan/commit/6eac66ad7c0d2760e7be1cb1d984f1ce0cffd260#diff-0)) accompanied with several test related commits. I always try to merge tests if there aren't massive merge conflicts, as they ensure that the fix also works on the release branch apart from master of master. If the tests require other patches or the merge is too complicated I use my own judgement (and double test things manually) to decide if I can add a new commit to the release branch with just the relevant fixes.
+ This one is a fairly typical case of a small, straight-forward fix (the one on [this commit](https://github.com/ckan/ckan/commit/6eac66ad7c0d2760e7be1cb1d984f1ce0cffd260#diff-0)) accompanied with several test related commits. I always try to merge tests if there aren't massive merge conflicts, as they ensure that the fix also works on the release branch apart from master. If the tests require other patches or the merge is too complicated I use my own judgement (and double test things manually) to decide if I can add a new commit to the release branch with just the relevant fixes.
 
  (Note that the original submitter could have noticed that this needed backporting and aggregate the fix +  relevant tests in a single commit to make things easier).
 
@@ -56,11 +56,11 @@ Some practical examples of reviewing and merging issues that should be backporte
 
 * *Oversized Forgot Password button and field* [#1508](https://github.com/ckan/ckan/pull/1508/files)
 
- There are changes in the translation strings used by the templates. If this was a more severe issue I'd ping the original submitters and ask them to provide a patch that just fixed the issue. As this is not terribly important, we just won't merge it.
+ There are changes in the translation strings used by the templates. If this was a more severe issue I'd ping the original submitters and ask them to provide a patch that just fixed the issue without changing the strings. As this is not terribly important, we just won't merge it.
 
 * *Dataset tags autocomplete doesn't work* [#1512](https://github.com/ckan/ckan/pull/1512)
 
- 60 js file changed? I think I'll pass... Except in this case is just an upgrade of a particular library (select2). It is unlikely that anyone will be relying on a particular version of select2 and we are upgrading it because it has bug fixes anyway. There are a couple of conflicts during the merge, but we just pick whatever is on the newest version. Manual testing shows that the issue is fixed **on both debug and production mode** (ie minified and unminified).
+ 60 Javascripts files changed? I think I'll pass... Except in this case is just an upgrade of a particular library (select2). It is unlikely that anyone will be relying on a particular version of select2 and we are upgrading it because it has bug fixes anyway. There are a couple of conflicts during the merge, but we just pick whatever is on the newest version. Manual testing shows that the issue is fixed **on both debug and production mode** (ie minified and unminified).
 
 * *Activity Stream from: Organization Error group not found* [#1519](https://github.com/ckan/ckan/pull/1519)
  
