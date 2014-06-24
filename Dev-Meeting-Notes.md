@@ -6,6 +6,60 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+### Meeting 2014-06-24
+
+[Pull Requests (51 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1659 - Almost there, model for new functional tests
+* #1755 - Docker: docker links for postgres / solr
+* #1776 - joe assigned
+* #1786 - nick to look at test failure, joe to review
+* #1783 - ckan hardware requirements: easy to get out of date, really depends on the number of datasets, other factors, joe to come back to adam
+
+[Issues (x open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1789: ross to look at it
+* #1788: expected 404 on deleted thing
+* #1785: should be possible to only connect to the db / solr when needed, 
+* #1784 amercader to work on it at some point
+
+General Questions
+
+* Release 2.2.1
+  <amercader> we talked with nigelb about splitting the work, but if someone wants to help here's a list of stuff that needs to be backported. By helping I mean reviewing and writing a comment "this looks good to be backported"
+  <amercader> or "this might cause issues
+  https://github.com/ckan/ckan/issues?direction=desc&labels=Backport+pending%2CBackport+2.2.1&page=2&sort=created&state=closed
+  https://github.com/ckan/ckan/wiki/Release-branches-tips-and-tricks
+  
+### Meeting 2014-06-19
+
+Chair: joe
+Notes: wardi (for a bit at least)
+
+[Pull Requests (48 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1686 nigel already assigned
+* #1734 assuming nigel is still working on it
+* #1755 nigel to review, possibly others
+* #1725 joe assigned, nigel to look as well
+* #1412 joe assigned
+* #1777 nigel assigned
+
+[Issues (244 open)](https://github.com/okfn/ckan/issues?state=open)
+
+* #1781 unicode in site title issue - will ask for pr, sean assigned
+* #1780 many ways to get user - wardi assigned
+* #1779 resources disappearing (we should fix our API for updating resources) - nigel assigned
+* #1776 datastore empty array failure - assigned to vitor
+* #1775 owner_org_validator can't be overridden by auth - general agreement that the issue should be fixed, sean assigned and will mentor submitter towards a fix
+
+General questions
+
+* wardi: removing 2+year deprecated package form feature https://github.com/ckan/ckan/commit/faa8b296, related to #1659, generally agreed
+* wardi: adding package type to template for scheming extension. harvester extension needs the same thing; adria says pass it to all the package templates
+* nigel: ckan on SSL https://github.com/ckan/ckan/issues/1773 need to move an icon
+
+
 ### Meeting 2014-06-12
 
 Chair: amercader
