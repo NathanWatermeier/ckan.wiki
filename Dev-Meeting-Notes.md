@@ -27,7 +27,6 @@ Notes: joe
 
 * #1796 - assigned to dread for now, discussion to continue
 * #1794 - leave with vitor for now, joet thought we required this for ckan-pakistan project so it might exist already.
-
 * extensions.ckan.org
 
 General Questions
