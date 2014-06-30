@@ -6,6 +6,36 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+### Meeting 2014-06-26
+
+Chair: ian
+Notes: joe
+
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1765
+* #1659 - still discussing tests
+* #1793 - Cannot determine why all cookies starting with ckan exists, behaviour seems bad. dread to review
+* #1755 - dockerfile :-) ping nigel to see if has time soon to review.
+* #1786 - joet to merge
+* #1782 - going to be moved to wiki as it seems it will be more useful, issue will be closed, sean will comment
+* #1725 - to merge subject to minor change re read_url
+* #1251
+* #1492
+
+[Issues (250 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1796 - assigned to dread for now, discussion to continue
+* #1794 - leave with vitor for now, joet thought we required this for ckan-pakistan project so it might exist already.
+
+* extensions.ckan.org
+
+General Questions
+
+* retiring issues- we should cull old issues
+* rufus wants commit access to be able to close old PRs himself (discuss at next meeting)
+
+
 ### Meeting 2014-06-24
 
 [Pull Requests (51 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
