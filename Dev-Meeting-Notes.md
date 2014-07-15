@@ -6,6 +6,187 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+### Meeting 2014-07-15
+
+(skipped. everyone off at ckancon)
+
+
+### Meeting 2014-07-10
+
+Chair joe
+Notes ian
+
+[Pull Requests (42 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open )
+
+* #1837 - adria
+* #1836 - adria
+* #1792 - depends on resource views, mess of branches to discuss in berlin
+* #1830 - joe already assigned, not blocked review please (pretty please?)
+
+
+[Issues (260 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1838 - vitor to work on, to talk in general questions
+
+
+General questions:
+* allow full text search on specific columns (#1838), related to #1792 
+* make sure datastore user is different than main ckan db user in docs
+* (dread) Tag Extras https://github.com/ckan/ideas-and-roadmap/issues/68 - look at using json filter index
+* (dread) DataPusher notification triggered on before_commit - suggest change to after commit
+    
+
+### Meeting 2014-07-08
+
+Chair adria
+Notes ian
+
+[Pull Requests ( open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1828 env variables for config settings, wip seanh
+* #1792 wip resource views, to revisit when vitor is at meeting
+* #1836 exception logging middleware, can we set inherit=True as a default to avoid future interface change breakage? add a prettier error message? adria to investigate
+* #1732 tests written by submitter - wardi to review
+* #1826 sphinx test - nigel
+* #1591 ongoing translation discussions - adria
+* #1830 multiple datastore values - assigned to joe
+
+
+[Issues ( open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1835 docker-test-environment, wardi
+* #1834 ?
+* #1833 wardi assigned
+* #1822 IPackageController docs incomplete, let's remove the deprecated methods, nigel assigned
+* #1829 ongoing lessc discussion, lesspyc doesn't work for our less files; let's keep using the ppa
+
+General questions:
+    
+    * CKAN command? (Sean added this but can't make the dev meeting today)
+      Really needed to make running commands in the docker container easier.
+      Also needed so we can template both the dev/prod and test config files.
+      How to implement it?
+	      (See       Sean's thoughts at the bottom)
+   * Any topic that the tech team wants to raise at CKANCon [ckon!] with the community?
+	   https://docs.google.com/a/okfn.org/document/d/12Oj5n1POukUW6Kl7oFRIAXYAAGivExNtOEylD7Dvo5g/edit
+      Sean's thoughts:
+    
+        Rewrite cli.py with docopt. Don't want to duplicate any of the UI code   that defines the commands, sub-commands, options and docstrings.
+        Delete all this and re-write it with docopt. But the code that  actually  carries out the commands - just keep it as-is but have it  called by our
+      new docopt stuff.
+        Most of the non-CKAN paster commands aren't needed, but we will still   need paster serve and paster post at least. For these, re-implement
+      their UIs and docs in docopt, duplicating the UI stuff, just wrap them and call paster.
+        paster make-config to be completely replaced by a new ckan make-config   that just renders a Jinja2 template, accepting settings from env vars,
+      and can be used to render both the dev/prod config file and the test one.
+        The ckan executable to be installed as a script or console command or   whatever in setup.py, so it ends up in the bin dir of the virtualenv.
+      As soon as you activate a virtualenv, you get that CKAN instance's ckan command on your PATH.
+        For the package install, we can make it symlink the ckan_default   virtualenv's ckan executable onto the system-wide path so you don't  even  need to activate the virtualenv.
+      For the source install we can add a command to make the same symlink.
+        So by default you'll get the default CKAN instance's ckan command, but   if you have multiple instances installed and activate one of their   virtualenvs then you will get that ckan command.
+        For docker we'll use CMD or ENTRY_POINT in the Dockerfile so you can   just do `docker run serve` or maybe `docker run ckan serve` without   typing the full path.
+
+* ckanext-scheming is alive #1795
+  - a vanilla schema: https://github.com/open-data/ckanext-scheming/blob/master/ckanext/scheming/ckan_dataset.json
+  - setup_template_variables (c. ew) ? add package_type (group_type) to each call?
+    - use dataset_type
+  - how should I allow registering new converters/validators?
+    - new interface to allow users to register converters/validators that get_converter/get_validator will return
+
+
+### Meeting 2014-07-03
+
+Chair ian
+Notes ?
+
+[Pull Requests ( open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1814 - nigelb
+* #1591 - amercader already speaking to them
+* #1826 - joet
+* #1697 -  package patch - discussion continued. wardi arguing with himself. Preferring simpler method wip
+* #1827 - is a fix for 1720 that is already assigned to nigel
+* #1824 - related to 1826? joet
+* #1799 - amercader
+* #1819 - do we want to allow patch releases of requirements to be automatically updated? Disucssion has a while back, where requirements were pinned
+* #1530 -  passlib - amercader will try to do a 2nd review
+
+[Issues ( open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1830 - vitor
+* #1829 - Do we want to move away from nodejs and use a python implementation? - nigelb
+* #1822 - Already marked as good for contribution - possible backwards incompatilibity issue if they are relying on dataset reprensentation in api v2
+* #1821 - wardi
+* #1820 - joet - probably broken for many other unicode characters?
+* #1816 - amercader
+
+General questions:
+    
+    * CKAN command? (Sean added this but can't make the dev meeting today)
+      Really needed to make running commands in the docker container easier.
+      Also needed so we can template both the dev/prod and test config files.
+      How to implement it?
+      
+      Sean's thoughts:
+    
+      Rewrite cli.py with docopt. Don't want to duplicate any of the UI code that defines the commands, sub-commands, options and docstrings.
+      Delete all this and re-write it with docopt. But the code that actually carries out the commands - just keep it as-is but have it called by our
+      new docopt stuff.
+      Most of the non-CKAN paster commands aren't needed, but we will still need paster serve and paster post at least. For these, re-implement
+      their UIs and docs in docopt, duplicating the UI stuff, just wrap them and call paster.
+      paster make-config to be completely replaced by a new ckan make-config that just renders a Jinja2 template, accepting settings from env vars,
+      and can be used to render both the dev/prod config file and the test one.
+      The ckan executable to be installed as a script or console command or whatever in setup.py, so it ends up in the bin dir of the virtualenv.
+      As soon as you activate a virtualenv, you get that CKAN instance's ckan command on your PATH.
+      For the package install, we can make it symlink the ckan_default virtualenv's ckan executable onto the system-wide path so you don't even need to activate the virtualenv.
+      For the source install we can add a command to make the same symlink.
+      So by default you'll get the default CKAN instance's ckan command, but if you have multiple instances installed and activate one of their virtualenvs then you will get that ckan command.
+      For docker we'll use CMD or ENTRY_POINT in the Dockerfile so you can just do `docker run serve` or maybe `docker run ckan serve` without typing the full path.
+      
+### Meeting 2014-07-01
+
+Chair: Adria
+Notes: ian
+
+[Pull Requests (41 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open)
+
+* #1817 - upgrade sqlalchemy, requires some vdm changes in sqlalchemy-0.9-support branch, dread assigned
+* #1777 - add api example to docs, better in a source file with a test, sean takes it
+* #1734 - sean to merge
+* #1658 - looking for second reviewer, adria busy for next couple weeks.. anyone?
+* #1725 - joe merged
+* #1732 - requester to add tests
+* #1814, #1813 - docker-related nick assigned
+* #1879 - package_patch: to discuss in general questions
+* #1799 - sentry middleware, nigel to review; discussion around entry point required for sentry and other similar middleware, current middleware plugin isn't perfect for this case
+* #1412 - users regenerate api keys, ongoing
+* docker was merged!
+* #1798 - sean assigned
+* #1797 - 
+
+[Issues (256 open)](https://github.com/okfn/ckan/issues?state=open )
+
+* #1819, #1816: requests + sqlalchemy version upgrades; nor more requirement upgrades add comments to #1816
+* #1818 recource_show auth done wrong, sean to respond
+* #1815, vitor is working on distinct with datastore
+* (lots of docker issues), #1809 suggests removing old packaging scripts
+* #1800 issues migrating from old docker to new docker config, issue for dev list?
+* #1796, celery? ckanext-queue? we need background tasks for a few things. Celery+redis? redis by itself? queues are hard; let's go shopping. Ask open spending about their celery experience
+	https://github.com/okfn/ckanext-queue
+
+extras to discuss:
+* #1768 organization_list all_fields misses out extras and users
+* #1796 Changing group name can time out
+
+General Questions
+
+* rufus wants commit access to be able to close old PRs himself (raised last meeting)
+* wardi: package_patch and json-patch APIs
+	https://github.com/ckan/ckan/pull/1679
+
+
+
+
+
 ### Meeting 2014-06-26
 
 Chair: ian
