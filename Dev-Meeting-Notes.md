@@ -8,7 +8,7 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ### Meeting 2014-07-15
 
-(skipped. everyone off at ckancon)
+(no meeting, everyone off at ckancon. kindly and wardi chatted about what's been happening the past few months)
 
 
 ### Meeting 2014-07-10
