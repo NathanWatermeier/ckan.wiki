@@ -84,10 +84,12 @@ As new plugins have been registered, you need to run:
 
     python setup.py develop
 
-You will also need to replace the `recline_preview` plugin with the new plugins that replace it (`recline_grid recline_graph recline_map`), otherwise you will get the following exception:
+The old preview plugins (ending with `_preview`) have been renamed to end with `_view`. These the ones you'd probably want to test things out:
 
-        raise PluginNotFoundException(plugin_name)
-    ckan.plugins.core.PluginNotFoundException: recline_preview
+```
+ckan.plugins = resource_proxy datastore datapusher text_view pdf_view recline_grid_view recline_graph_view recline_map_view
+```
+
 
 Finally, you will need to upgrade the database, as new tables have been added:
 
@@ -97,7 +99,9 @@ At this point none of the existing old previews available (whether core previews
 
 #### Upgrading core previews
 
-To migrate all views from core plugins (`recline_grid`, `pdf_preview`, `text_preview`, Web pages and images) you can run the following paster command:
+**Note**: This will change as part of #1852 
+
+To migrate all views from core plugins (`recline_grid_view`, `pdf_view`, `text_view`, Web pages and images) you can run the following paster command:
 
     paster views create all 
 
