@@ -6,10 +6,30 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
 
+### Meeting 2014-07-24
+
+Chair:  Vitor
+Notes:  Nigel
+
+[Pull Requests (38 open)](https://github.com/ckan/ckan/pulls?direction=desc&page=1&sort=updated&state=open )
+* #1714 - dread to review
+* #1792 - not blocked, but still WIP, vitor talk to adria
+* #1701 - already assigned to joet. dateutil assumes mm/dd/yyyy if ambigous. It may bite someone in the future.
+
+[Issues (260 open)](https://github.com/okfn/ckan/issues?state=open )
+* #1858 - assigned to nigel 
+* #1857 - good for contribution
+* #1856 - vitor to take a look
+* #1852 -  currently the defaultview is hard-coded and needs changing. vitor and adria working on it.
+* #1849 - vitor to ping johnmartin/sam
+
+General questions:
+* Datapusher/ckan-service-provider issues/pull requests (nigelb) - agreed to discuss at next dev meeting
+* full-text search on non-textual fields (vitor) -  can't filter for time/year. Only text. vitor will talk to adria.
+
 ### Meeting 2014-07-15
 
 (no meeting, everyone off at ckancon. kindly and wardi chatted about what's been happening the past few months)
-
 
 ### Meeting 2014-07-10
 
