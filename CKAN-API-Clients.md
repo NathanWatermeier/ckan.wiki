@@ -1,31 +1,47 @@
 A list of tools and libraries for the CKAN API:
 
+## Python
+
+- [ckanapi](https://github.com/open-data/ckanapi): Official client for CKAN core. Simple Python wrapper around the CKAN action API.
+  Raises exceptions on errors and works locally (from a plugin) or remote in a very similar way.
+  Also supports use with paste.fixture.TestApp for simplified tests (e.g. [ckanext-canada tests](https://github.com/open-data/ckanext-canada/blob/master/ckanext/canada/tests/test_navl_schema.py))
+
 - A [Python function for posting to CKAN's Action API](https://gist.github.com/seanh/4130567),
   call a function to post a Python dict to an Action API function,
   get the response back also as a Python dict.
 
-- [ckanclient](https://github.com/okfn/ckanclient): CKAN Python Client.
-  Currently (8th Feb 2012) supports CKAN's legacy Model and Search APIs,
-  the legacy elasticsearch DataStore API, minimal support for the new
+- [ckanclient](https://github.com/okfn/ckanclient): CKAN Python Client - deprecated in favour of ckanapi.
+  Supports CKAN's legacy RESTful Model and Search APIs (v1 & v2),
+  the legacy elasticsearch DataStore API, basic support for the v3
   Action API, and code for uploading files to CKAN using the
   FileStore API.
 
-- [dpm](http://github.com/okfn/dpm/):
-  data package manager command-line client and Python library.
-
-- [ckanapi](https://github.com/open-data/ckanapi): simple Python wrapper around the CKAN action API.
-  Raises exceptions on errors and works locally (from a plugin) or remote in a very similar way.
-  Also supports use with paste.fixture.TestApp for simplified tests (e.g. [ckanext-canada tests](https://github.com/open-data/ckanext-canada/blob/master/ckanext/canada/tests/test_navl_schema.py))
+## Ruby
 
 - [Ruby Client](https://github.com/apohllo/ckan)
 
+## PHP
+
 - [Ckan_client-PHP](https://github.com/jeffreybarke/Ckan_client-PHP)
+- [PHP CKAN client](https://packagist.org/packages/silex/ckan_client) - from Silex. Uses Guzzle for the HTTP. Packaged using Composer; also on [Github](https://github.com/SilexConsulting/CKAN_PHP). Covers a number of action functions for reading/writing packages, resources, etc. Comes with tests.
+
+## Java
 
 - [Ckan_client-J](https://github.com/okfn/ckanclient-j) (Java client)
 
+## Perl
+
 - [net-ckan](https://github.com/lukec/net-ckan) (PERL client)
+
+## Javascript
 
 - [ckanjs](https://github.com/okfn/ckanjs): sophisticated Javascript client built on Backbone.
 
 - [Google Refine CKAN Extension](http://ckan.org/2011/07/05/google-refine-extension-for-ckan/): Google 
   Refine client which allows you to get and push data to and from a CKAN instance using Google Refine.
+
+## Command-line
+
+- [dpm](http://github.com/okfn/dpm/):
+  data package manager command-line client and Python library.
+
