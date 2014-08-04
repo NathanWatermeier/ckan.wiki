@@ -5,6 +5,43 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+### Meeting 2014-07-31
+
+[Pull Requests (29 open)]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc]
+* [#1861](https://github.com/ckan/ckan/issues/1861) - We'll add comments. We can't drop Apache. Need to support both.
+
+[Issues (221 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue]
+* [#1863](https://github.com/ckan/ckan/issues/1863) - We will update ckan.org to be more consistent with documentation - http://ckan.org/features/#history.
+
+General questions:
+* Fanstatic's [resource.config](https://github.com/ckan/ckan/blob/master/ckan/lib/fanstatic_resources.py#L119). Needs docs. Nigel or Sean to pick up the issue.
+* Datastore SQL search security issue
+* Help on api calls
+  - Link to html docs. Cons: We can break the links.
+  - help_show action returning the docstring.
+* Updated https://github.com/ckan/ckanext-repo
+    
+### Meeting 2014-07-29
+
+<dl><dt>Chair</dt><dd>Sean
+</dd><dt>Notes</dt><dd>nigelb
+</dd></dl>
+
+[Pull Requests (33 open)[https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc]
+* [#1828](https://github.com/ckan/ckan/issues/#1828) - Assigned to davidread
+* [#1819](https://github.com/ckan/ckan/issues/#1819) - Sean to pick it up tentatively. Waiting for Adria.
+* [#1696](https://github.com/ckan/ckan/issues/#1696) - Assigned to Nigel
+* [#1657](https://github.com/ckan/ckan/issues/#1657) - Joe to close
+* [#1600](https://github.com/ckan/ckan/issues/#1600) - Assigned to Ross 
+
+[Issues (220 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue
+* No new issues!
+
+General questions:
+* dread: ckanext-qa and ckanext-archiver - can we merge in the DGU branch and call it v2. The problem is the OKF version in github/ckan uses the awful TaskStatus and now data.gov have started using it, issuing pull requests and as a community we shouldn't care for two forks. add in a tag for v1. agreed.
+* nigel: can we shift ckanext-googleanalytics to deprecated and make the DGU fork the main one? It has support for the new google oauth API, which our version doesn't. Mark old one as deprecated. DGU need to add in the templates for ckan 2.
+* datapusher [pull requests](https://github.com/ckan/datapusher/pulls)! . Nigel to figure out time for working on datapusher
+* CKAN Association - Nigel to ping adam.
 
 ### Meeting 2014-07-24
 
@@ -43,11 +80,8 @@ Notes ian
 * #1792 - depends on resource views, mess of branches to discuss in berlin
 * #1830 - joe already assigned, not blocked review please (pretty please?)
 
-
 [Issues (260 open)](https://github.com/okfn/ckan/issues?state=open )
-
 * #1838 - vitor to work on, to talk in general questions
-
 
 General questions:
 * allow full text search on specific columns (#1838), related to #1792 
