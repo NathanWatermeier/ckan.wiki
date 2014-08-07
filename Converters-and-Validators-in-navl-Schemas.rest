@@ -1,3 +1,5 @@
+working on moving this document into validators.py and converters.py so that it's part of the official docs:  https://github.com/ckan/ckan/pull/1841
+
 Accepted Converter and Validator types
 --------------------------------------
 
