@@ -25,7 +25,7 @@ Example (API version 3):
     "object": "id-or-name-of-second-datasource",
     "type": "RELATIONSHIP-TYPE",
     "comment" : "Some comments about this relationship"
-    }' -H "Authorization YOUR-API-KEY-HERE"
+    }' -H "Authorization: YOUR-API-KEY-HERE"
 
 = Examples =
 
