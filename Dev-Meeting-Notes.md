@@ -11,7 +11,7 @@ Everyone is welcome, just add an item to the pad if you want something raised.
 Chair: adria
 Notes: ian
 
-[Pull Requests (40 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (40 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1935 - responsive master, may cause some theme breakage, adria
 * #1661 - turn off openid by defailt, adria
 * concerns about supporting gunicorn in 2.3
@@ -54,7 +54,7 @@ General Qquestions:
 Chair: adria
 Notes: ian
 
-[Pull Requests (37 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (37 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1921 - call package_show from resource_show - joe
 * #1682 - assigned back to nigel
 * #1920 - adria
@@ -76,7 +76,7 @@ General questions:
 Chair: Sean
 Notes: Dread
 
-[Pull Requests (36 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (36 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * 1881 Sean
 * 1886 Dread
 * 1911 Ian
@@ -102,7 +102,7 @@ General questions:
 Chair:
 Notes:
 
-[Pull Requests (35 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (35 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1612 ian already assigned
 
 [Issues (230 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
@@ -122,7 +122,7 @@ General questions:
 Chair: joe
 Notes: ian
 
-[Pull Requests (XX open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * no new PRs
 
 [Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
@@ -136,7 +136,7 @@ General questions:
 Chair: adria
 Notes: nigelb
 
-[Pull Requests (37 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (37 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 - #1899 - assigned to sean
 - #1900 - assigned to sean
 - #1898 - assigned to adria
@@ -160,7 +160,7 @@ https://github.com/ckan/ideas-and-roadmap
 Chair: adria
 Notes: nigel
 
-[Pull Requests (35 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (35 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 - #1894 - sean to take a look. weird test failure
 - #348 - adria will supervise
 - #1895 - ian will review
@@ -188,7 +188,7 @@ General questions:
 Chair: 
 Notes: ian
 
-[Pull Requests (34 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (34 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1891 - nigel already replied
 * #348 - .n3 support old pr back from the dead, adria assigned
 
@@ -208,7 +208,7 @@ General questions:
 Chair: adria
 Notes: ian
 
-[Pull Requests (x open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (x open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1888 - improvement to tracking update command, sean to take a look
 * #1885 - fix org image src link - adria volunteered
 
@@ -229,7 +229,7 @@ General questions:
 
 ### Meeting 2014-08-14
 
-[Pull Requests (30 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (30 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1883 - adria
 * #1882 - joe
 * #1795 - (adria). Wardi had planned more, but there is enough currently to review in a single pull request. Change datasetform now rendered as a snippet, was previously done in the controller. Added deprecatred_lazy_renderer used for old forms/templates in Genshi, allows tests to pass will also jinja2 templates that override package_edit form from controller. Code that prevented access to c object in snippets have been removed as it was implemented confusingly (which we should be avoiding anyway)
@@ -260,7 +260,7 @@ General questions:
 Chair: Adria
 Notes: ian
 
-[Pull Requests (28 open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (28 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1879 - joe to review, backport planned
 * #1443 - adria
 * #1841 - WIP
@@ -284,7 +284,7 @@ General questions:
 Chair: joet
 Notes: Dave 
 
-[Pull Requests (XX open)(https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * no needed assignment
 
 [Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
