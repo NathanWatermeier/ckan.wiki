@@ -5,6 +5,328 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+
+### Meeting 2014-09-18
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (40 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1935 - responsive master, may cause some theme breakage, adria
+* #1661 - turn off openid by defailt, adria
+* concerns about supporting gunicorn in 2.3
+
+[Issues (237 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1934 - org in package dictize image url wrong, maybe fixed on master? adria
+
+General questions:
+-  Sean: What shall we do with the stats plugin? delete it? enabled by default but not linked in templates. adria will look at hiding datasets appropriately
+
+
+### Meeting 2014-09-16
+
+Chair: adria
+Notes: ian
+
+Pull Requests:
+* #1873 - adria
+* #1929 - ian
+* #1913, #1925 - joe (no sql injections, thanks)
+* #1924 - adria
+* #1878 - adria
+    
+Issues:
+* #1933 - ian
+* #1932 - adria
+* #1930 - sean
+* #1927 - joe to suggest requestor submit fix
+
+General Qquestions:
+
+- Sean: What shall we do with the stats plugin?
+
+
+
+
+
+### Meeting 2014-09-11
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (37 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1921 - call package_show from resource_show - joe
+* #1682 - assigned back to nigel
+* #1920 - adria
+* #1919 - adria
+* #1911 - joe
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1917 - sean
+* #1914, #1913 - good for contribution, sean
+* #1907 - joe
+* #1768 regression in featured org on homepages
+
+General questions:
+- ian - idataserform customize resource view?
+
+
+### Meeting 2014-09-09
+
+Chair: Sean
+Notes: Dread
+
+[Pull Requests (36 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 1881 Sean
+* 1886 Dread
+* 1911 Ian
+* 1908 sean
+
+[Issues (236 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* 1915 Ian to reply saying won't do it
+* 1914/1913 encourage PR
+* 1912 Ian encourage PR
+* 1910 Sean to say he's confused
+* 1907 general encouragement
+
+General questions:
+- dread - Harvesting - show provenance, not editing, general rewrite - complicated queues, unclear state machine, 
+- joe - suggest putting alias verb_noun_schemas as noun_verb_schema? (e.g. dataset_show_schema) - sounds good
+- sean - ckanext-qa  https://github.com/datagovuk/ckanext-qa (you need ckanext-archiver & ckanext-report too)
+	- adding emails address for sysadmins on the report, and ignore one-off breakages
+	- e.g. http://data.gov.uk/data/report/broken-links
+- ian - ckanext-fluent  https://github.com/open-data/ckanext-fluent is a factoring out of ian's multilingual code, useful for the average multilingual CKAN site. Allows (nearly all) dataset fields to have values in multiple languages. Make it core?
+
+### Meeting 2014-09-04
+
+Chair:
+Notes:
+
+[Pull Requests (35 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1612 ian already assigned
+
+[Issues (230 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1905 - resource names would be a nice thing to have indexed, good for contribution, joe assigned
+* #1904 - ian
+
+
+General questions:
+ - <moan>organization_update removes all members if you do not pass 'users'. Can we remove the mis-feature? I don't care if it's backwards incompatible, no one should be using it for user management.</moan>. - Should change so that explicitly sending an empty list removes the users, not providing it doesn't change the users.
+-  wardi IValidators/IConverters, do we really need both?  wardi feels  like it's silly to have both. scheming will need to do  both https://github.com/open-data/ckanext-fluent/blob/master/ckantext/fluent/converters.py#L34-L95 . wardi would just get rid of converters and keep only validators.  Needs more discussion
+- nigel: reimplement datapusher in the datastore extension with celery+redis?  ian to create idea ticket
+- sean: disable stats extension on new installs
+- thursday meetings half an hour later?
+
+### Meeting 2014-09-02
+
+Chair: joe
+Notes: ian
+
+[Pull Requests (XX open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* no new PRs
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1903 - authz remove, +1 from joe and ian
+
+General questions:
+- (dread) Are people happy with me removing the old authz tables in a migration now? i.e. https://github.com/ckan/ckan/issues/1903
+- wardi IValidators/IConverters, do we really need both?  wardi feels like it's silly to have both. scheming will need to do  both https://github.com/open-data/ckanext-scheming/blob/multilingual-fields/ckanext/scheming/converters.py#L32-L95 . wardi would just get rid of converters and keep only validators.  Needs more discussion
+
+### Meeting 2014-08-28
+Chair: adria
+Notes: nigelb
+
+[Pull Requests (37 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+- #1899 - assigned to sean
+- #1900 - assigned to sean
+- #1898 - assigned to adria
+- #1894 - assigned to joe
+- #1443 - almost there, *only* 20 errors or so that needs fixing. assigned to nigel.
+
+[Issues (228 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+- #1902 - will asign to sean at next meeting
+- #1901 - assigned to nigel
+- #1896 - closed
+
+General questions:
+- wardi IValidators/IConverters, do we really need both? wardi feels like it's silly to have both. scheming will need to do both. wardi would just get rid of converters and keep only validators. Needs more discussion
+- add to ideas from steering group? - https://docs.google.com/a/okfn.org/document/d/1B3NXewTdgCa1uwK6n0f9dHSKTJyzh27NTmzSmLzVEFk/edit
+- Hello NuCivic folks! Looking to see where NuCivic can help. Any help in ckanext-drupal7 would be very helpful. Recline is also a good place to help. Harvester is also good target since it uses API v2 and not API v3. There's also Good For Contribution bugs.
+
+https://github.com/ckan/ideas-and-roadmap
+
+
+### Meeting 2014-08-26
+Chair: adria
+Notes: nigel
+
+[Pull Requests (35 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+- #1894 - sean to take a look. weird test failure
+- #348 - adria will supervise
+- #1895 - ian will review
+- #1893 - nigel to review
+
+[Issues (227 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+ZAARO (new) BUGS
+
+General questions:
+- nigelb - Inviting DKAN folks. Let's open a conversation to fix issues in the time that they will be donating to the association. How does the hours thing work? We'll talk to Aaron and others whe they attend a meeting. We could potentially use the time to work on Recline or resource views which is less python and would be overall helpful to both sides. We'll wait until they can confirm what bits can help both CKAN and DKAN. Nigel to coordinate.
+- nigelb old PR with broken tests - https://github.com/ckan/ckan/pull/1707
+- ian - scheming support branch - ian has things to add to the plugin toolkit - separate branch for it? adria says yes
+- dread - model tables setup on start-up. Use a paster command instead of running it every time the extension is loaded automatically. Automatic makes it easier for users. Documentation on how to use the db extension.
+- sean - blog extension from sweden - c.f. ckanext-pages
+- rgrp - informal meeting with streering meeting. Will report about the meeting soon. We need a high-level technical roadmap, no commitment to time, but an idea of what we want to build for feedback from people and see if people want to work on it. Members who sign up could commit to those issues. Ideas from steering group - https://docs.google.com/a/okfn.org/document/d/1B3NXewTdgCa1uwK6n0f9dHSKTJyzh27NTmzSmLzVEFk/edit .Github does not provide the high-level overview. Link item to github ideas repo.
+	- How does in-kind time work? Will they deicde or will tech team decide. It will be a mix with members because it would easier if it was aligned with their interest.
+	- To what extend does tech team decide on priority for items on this list? Tech team would have a good input in that regard. In terms of features, users would have more knowledge about features, while tech team would have more knowledge of tech debt. The roadmap will need to be a mix of both.
+	- Actions from team - Edit/comment on the list in the document
+	- Description is too brief and items on there would need full description elsewere, preferably ideas repo. This isn't about implementing something, but about facilitating discussion.
+	- Initial steering group will have data.gov, data.gc.ca, data.gov.uk, and Open Knowlege (shh)
+	- We need to decide on what needs to go into this list at the next meeting or on Tuesday
+
+### Meeting 2014-08-21
+
+Chair: 
+Notes: ian
+
+[Pull Requests (34 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1891 - nigel already replied
+* #348 - .n3 support old pr back from the dead, adria assigned
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1892 - wardi
+* #1890 - joe
+* #1889 - nigel
+
+General questions:
+- ckan install stories
+- ckan performance moaning
+
+
+
+### Meeting 2014-08-19
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (x open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1888 - improvement to tracking update command, sean to take a look
+* #1885 - fix org image src link - adria volunteered
+
+[Issues (x open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1887 - issue fixed by 1888 - sean
+* #1884 - interesting jealous proxy issues - ian
+
+* Please prioritize https://github.com/ckan/ckan/labels/Backport%20pending
+* What's the status of #1612 (facet limits) What needs to be merged into 2.2.1
+
+
+General questions:
+  * Should all CRUD action extension points (eg after/before_create/update/delete) pass the same params (context, data_dict)
+	  https://github.com/ckan/ckan/pull/1875/files#diff-4a6382e3872769be8829f4e5968cb848R230
+  * silly tag harvesting question.
+  * performance on ML  https://lists.okfn.org/pipermail/ckan-dev/2014-August/007991.html
+
+
+### Meeting 2014-08-14
+
+[Pull Requests (30 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1883 - adria
+* #1882 - joe
+* #1795 - (adria). Wardi had planned more, but there is enough currently to review in a single pull request. Change datasetform now rendered as a snippet, was previously done in the controller. Added deprecatred_lazy_renderer used for old forms/templates in Genshi, allows tests to pass will also jinja2 templates that override package_edit form from controller. Code that prevented access to c object in snippets have been removed as it was implemented confusingly (which we should be avoiding anyway)
+
+[Issues (226 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+no new issues!
+
+Apologies:
+    Sean (Singapore)
+
+General questions:
+    https://github.com/ckan/planetckan
+
+    We (OKF) talked about wanting a developer blog where devs can post about features etc.
+    Instead of a blog, why not a "planet" site that pulls in posts from feeds?
+    Then devs can post to their own blogs, and also get it on the planet automatically..
+    Also it can be a CKAN thing not an OKF thing.
+    We can add lots of people and orgs from the community.
+    Theme it properly, put it at planet.ckan.org, put link in ckan.org header.
+    We would need a few more blogs for it to get started I think -- too few on there currently.
+    Also people may want to add CKAN-specific tag or category feeds instead of their main blog feeds.
+    What do people think?
+    Sounds good
+    might need some curation - needs filter by a tag (e.g 'ckan').
+
+### Meeting 2014-08-12
+
+Chair: Adria
+Notes: ian
+
+[Pull Requests (28 open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1879 - joe to review, backport planned
+* #1443 - adria
+* #1841 - WIP
+* #1877 - adria to merge
+* #1817 - waiting for vdm release
+* #1861 - ckan express will be a good test of gunicorn in prod, will wait for results of further testing
+* #1682 - ian, for backporting too
+
+[Issues (227 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1878 - joe needs a number
+* #1876 - adria
+* #1874 - resource last updated used by archiver extension, adria
+
+General questions:
+  * security mailing list (dread) - adria suggests we just continue with the ckan committers list
+  * multilingual fields (wardi) - storing languages as a json blob { 'en': blah, 'fr:blah }. Plans to use multilingual solr schema as a guide.
+ * need to link to the right place for security reports
+
+### Meeting 2014-08-07
+
+Chair: joet
+Notes: Dave 
+
+[Pull Requests (XX open)(]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* no needed assignment
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1874 
+* #182 
+
+General questions:
+- gunicorn gevent - nigel has run into problems. wardi objects. (http://docs.gunicorn.org/en/latest/design.html). We should probably do some more testing with gunicorn.
+- multilingual fields (wardi) - storing languages as a json blob { 'en': blah, 'fr:blah }. Plans to use multilingual solr schema as a guide.
+-https://github.com/datagovuk/ckanext-report - we should announce this more widely - dread is this ok? YES!
+
+
+
+### Meeting 2014-08-05
+
+Chair: David
+Notes: Joe
+
+[Pull Requests (29 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc)
+* #1234 - Resolution
+* #1871 - (Joe)
+* #1682 - (wardi)
+* #1861 - wardi - is gunicorn generally better?(wardi)
+
+
+[Issues (221 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue)
+* #1234 - Resolution
+* #1870 - (vitor)
+* #1868 - (joe)
+* #1866 - (sean)
+* #1865 - (dread)
+
+
+General questions:
+- Item (name)
+	* CKANcon https://docs.google.com/document/d/12Oj5n1POukUW6Kl7oFRIAXYAAGivExNtOEylD7Dvo5g/edit
+	* api helper text (from last meeting)
+		* get rid of success=True/False too and get rid of the whole envelope? no, keep envelope
+		* change it to: 'help': '/api/action/help_show?action=package_show' - added to ticket https://github.com/ckan/ckan/issues/1318
+	* need to have a list of CKAN consultancies - start a wiki page -> dread to dig out and start - see https://github.com/ckan/ideas-and-roadmap/issues/70
+
+
 ### Meeting 2014-07-31
 
 [Pull Requests (29 open)]https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc]
