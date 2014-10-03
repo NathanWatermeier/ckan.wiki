@@ -23,14 +23,14 @@
  To avoid it, I remove these before running `git am`:
 
   ```
-  sed 's/\[PATCH [0-9][0-9]\/[0-9][0-9]\] //' 1505.patch | git am -k
+  sed 's/\[PATCH \([0-9]*\)\/\([0-9]*\)\] //' 1505.patch | git am -k
   ```
 
  For convenience you can wrap the whole thing in a function on your `bashrc` or `zshrc` file:
 
  ```
   gam () {
-  sed 's/\[PATCH [0-9][0-9]\/[0-9][0-9]\] //' $1 | git am -k
+  sed 's/\[PATCH \([0-9]*\)\/\([0-9]*\)\] //' $1 | git am -k
   }
  ```
  
