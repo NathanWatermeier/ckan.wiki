@@ -369,6 +369,13 @@ _AaronM: now that it has been explained that related items is meant for only reu
 
 _Maybe heading "Data Uptake and Use/Re-use"  or "Dataset Utilisation" or..._
 
+_Brook: I like 'Show & Tell' at the Dataset/Org/Group level, with 'Showcase' as the top-level navigation item showing featured items._
+
+* _Show & Tell is informal enough to encourage users to share all instances of data reuse, not just what they might consider to be their best efforts._
+* _It doesn't make a value judgement on a particular reuse_
+* _It's a verb rather than noun and doesn't specify any particular application (it's not a specific type of reuse like 'Apps & Ideas')_
+* _We can distinguish the best S&T items with the 'featured' parameter. Featured items are promoted to the top-level site Showcase (currently /related)._
+
 What should the types of related item be?
 -----------------------------------------
 
