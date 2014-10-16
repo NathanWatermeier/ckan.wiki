@@ -1,3 +1,5 @@
+Update - Discussion has been moved to the ckan/ideas-and-roadmap repository: https://github.com/ckan/ideas-and-roadmap/tree/64-showcase-spec/specs/showcase
+
 Summary of the current implementation
 =====================================
 
