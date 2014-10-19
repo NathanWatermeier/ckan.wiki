@@ -18,6 +18,10 @@ A list of tools and libraries for the CKAN API:
   Action API, and code for uploading files to CKAN using the
   FileStore API.
 
+## Javascript (Node and Browser)
+
+- [ckan.js](https://github.com/okfn/ckan.js): Javascript client library for CKAN with support for Node and the browser. The library provides full support for accessing both the CKAN Catalog and CKAN DataStore API.
+
 ## Ruby
 
 - [Ruby Client](https://github.com/apohllo/ckan)
@@ -35,15 +39,12 @@ A list of tools and libraries for the CKAN API:
 
 - [net-ckan](https://github.com/lukec/net-ckan) (PERL client)
 
-## Javascript
-
-- [ckanjs](https://github.com/okfn/ckanjs): sophisticated Javascript client built on Backbone.
-
-- [Google Refine CKAN Extension](http://ckan.org/2011/07/05/google-refine-extension-for-ckan/): Google 
-  Refine client which allows you to get and push data to and from a CKAN instance using Google Refine.
-
 ## Command-line
 
 - [dpm](http://github.com/okfn/dpm/):
   data package manager command-line client and Python library.
 
+## OpenRefine (Google Refine)
+
+- [Google Refine CKAN Extension](http://ckan.org/2011/07/05/google-refine-extension-for-ckan/): Google 
+  Refine client which allows you to get and push data to and from a CKAN instance using Google Refine.
