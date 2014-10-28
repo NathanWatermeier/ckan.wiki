@@ -1,10 +1,327 @@
-* Meeting times: Tuesday / Thursday 12:00 London time
+* Meeting times:
+    * Tuesdays at 12:00 UTC
+    * Thursdays at 16:00 UTC
 * Meeting URL: http://bit.ly/ckandevmeeting (or if that doesn't work: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB )
 * Meeting pad: http://pad.okfn.org/p/ckan-meeting
 
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+
+### Meeting 2014-10-28
+
+Chair:  sean
+Notes: ian
+    
+Update - RP
+* http://extensions.ckan.org/ is now operational
+* https://github.com/ckan/extensions.ckan.org
+* Missing instructions how to add info but should be there soon
+* Please add issues.
+
+[Pull Requests (46 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2006 - sort-of-WIP, needs review - adria
+* #1443 - unassigned for now (2.3 backlog)
+* #2000 - adria
+* #2004 - adria
+* #2005 - fix for travis failure - t
+* #2003 - sean
+* (ckan-docker) http://clementmouchet.com/ckan/docker/fig/vagrant/development/deployment/automation/community/2014/10/26/ckan-docker-official.html
+* #2002 - sean, current PR will break existing sites. remove from form instead?
+* #1995 - for 2.4, adria
+* #1999 - adria
+* #1998 - ian
+* #1996 - sean
+
+[Issues (192 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2001 - ross
+* #1997 - sean
+
+General questions:
+- https://github.com/joetsoi/ckanext-jsondatastore
+
+
+### Meeting 2014-10-23
+
+Chair:  adria
+Notes: ian
+    
+[Pull Requests (46 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+Today is probably better to use this link: https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+no%3Aassignee+no%3Amilestone
+
+* #1992 - merged
+* #1991 - ian will suggest moving docker development to ckan/docker and email lists
+* #1672 - ian likes trivial fixes
+* #1396 - adria to merge
+* #912 - joe
+* #832 - sean
+
+[Issues (190 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* (no new issues)
+
+General questions:
+
+- 2.3 planning, issues triaged (not definitive! will reassess eg weekly)
+	- Homework, check your 2.3 issues and PRs > can you realistically work on those during the next 3-4 weeks?
+		https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22CKAN+2.3%22+assignee%3Aamercader
+		https://github.com/ckan/ckan/pulls?q=is%3Aopen+milestone%3A%22CKAN+2.3%22+is%3Apr+assignee%3Aamercader
+		
+	- Unassigned issues
+		https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22CKAN+2.3%22+no%3Aassignee
+
+- Setting milestones when assigning issues, do we need  a backlog/future milestone?
+	Danger of issues roting in there
+	Personal view, only actionable issues or good for contribution should be in the repo
+
+- Red, green. maroon, fuchsia... styles: do we want to support them?
+	They cause issues like https://github.com/ckan/ckan/issues/1869, one extra thing to test
+	
+- No using foreign keys against core tables in extensions?
+	http://docs.ckan.org/en/latest/extensions/best-practices.html#don-t-edit-ckan-s-database-tables
+	
+	http://docs.ckan.org/en/latest/extensions/plugin-interfaces.html#ckan.plugins.interfaces.IDomainObjectModification
+
+
+
+
+### Meeting 2014-10-21
+
+Chair:  Sean
+Notes: dread
+
+[Pull Requests (44 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* 655 john
+* 1987 sean
+* 1985 dread
+* 1983 amercader
+
+[Issues (244 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* 1988 sean
+* 1982 amercader
+* 
+
+General questions:
+- (Brook) Coding standards query - refering to issue numbers from PR commits when no issue exists
+	(http://docs.ckan.org/en/latest/contributing/commit-messages.html#writing-commit-messages)
+	- create an issue
+	- suggest use 'hub' to convert an issue to a PR
+	- toby has a script
+	- general discussion about commit messages with the issue number VS writing a good message. decided to stick with issue number AND encourage good message
+- (Adam) Do we change ckan-dev to not allow html email / strip images (in sigs, in-line)
+   - adam concerned about easyness of replying, it is a messy thing to do
+   - others think it is helpful for lowest ability users to be able to send a screenshot - that might be all you get
+   - general feeling to discourage but not disallow
+
+
+### Meeting 2014-10-16
+
+Chair: adria
+Notes: 
+
+[Pull Requests (40 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (254 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1980 - adria to respond
+* #1979 - ian to respond
+
+General questions:
+- Alice Heaton asked on #1851 if there is anything they can do to help get #1792 merged (ian)
+	- adria will assign to himself and speak with alice
+- security issues
+	https://github.com/ckan/ckan-security/issues
+- New backport labels: 2.0.0, 2.1.4, 2.2.2
+- 2.3 (adria)
+- Showcase spec on github pull request: https://github.com/ckan/ideas-and-roadmap/pull/93 (brook)
+
+
+### Meeting 2014-10-14
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (41 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1978 - joe to review today
+* #1974 - sean
+* #1967 - ian
+* #1973 - sean
+* #1972 - sean
+* #1971 - ian
+* #1968 - adria
+
+[Issues (254 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1977 - sean to request contribuition from reporter
+* #1976 - we should crash earlier if the necessary config setting is missing, sean
+* #1970 - ian
+* #1969 - vitor
+* #1966 - ian
+
+General questions:
+* (Brook) Showcase discussion
+	* Current spec doc: https://docs.google.com/a/okfn.org/document/d/19M9LUvEIRbsoxNH0fodolbzQy_7rSUkGUh2S63zbT5M/edit?usp=sharing make public?
+* (wardi) GIS stories: harvesing, previews in data.gov. data.gov.uk
+	* http://docs.ckan.org/projects/ckanext-spatial/en/latest/spatial-search.html
+* (wardi) deprecate, retire the org info from package_show?
+* deadoralive
+	https://github.com/ckan/ckanext-deadoralive
+	https://github.com/ckan/deadoralive
+	http://seanh.cc/posts/ckanext-deadoralive/
+	http://seanh.cc/posts/background-tasks-as-simple-web-services/
+	
+
+### Meeting 2014-10-09
+
+Chair: ian
+Notes: Dread
+
+[Pull Requests (36 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1965 - ian
+* #1962 - joe
+
+[Issues (249 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1963 - vitor
+* #1964 - vitor
+* #1961 - joe
+* #1959 - sean
+
+General questions:
+* (Brook) Related Items (Showcase) extension
+  * Background and spec here: https://github.com/ckan/ckan/wiki/Spec:-Related-Items and https://github.com/ckan/ideas-and-roadmap/issues/64
+  * New ckan repo here: https://github.com/ckan/ckanext-showcase
+  * Example: http://data.sa.gov.au/dataset/lost-adelaide-architecture-photographs
+  * Talking about using IGroupForm
+  todo:
+    * relate an item to multiple datasets
+    * add fields and an image to an item
+    * make an item a first-order object with own page and link from that to the dataset(s)
+    * more searchable
+    * promotion - publishers can promote best related items on the dataset page and site owners can pick ones for the home page
+
+
+
+### Meeting 2014-10-07
+
+Chair: David
+Notes:  Adrià
+
+[Pull Requests (36 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1958 - Brook's first! sean
+- #1956 - Improve ckanext templates, joe to look into it
+- #1817
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1957 - Docker, Ian to look into it
+
+General questions:
+- Patch releases, announce tomorrow, out next Wed, please test http://beta.ckan.org/ (amercader)
+- wardi: docker docs
+	- Is someone working on Docker? If so share your comments
+	- sean: flag it as beta
+		things missing: run tests, install extensions, upgrade your site, paster commands, working as a dev environment
+	sean: can we have a single dcoker setup for dev and prod?
+		wardi thinks they will look quite different
+     what problem is docker solving? - one-line deployment? better development environment? easier mulittenant hosting? reliable testing?
+- (dread) http://www.shippable.com/ - Travis replacement using Docker
+
+- (joe) python 2.7/drop postgres 8.4? or were we all in agreement on irc?
+	- drop python 2.6?
+	- RH6 supports 2.6 until 2020. RH7 has py2.7 & pg9.
+	- better to drop postgres 8.x - amercader
+		implications for the datastore - datastore runs in 'legacy' mode - you can't run sql queries.
+		some workarounds in pg8.
+		perhaps start using http://pythonhosted.org/six/ ?
+
+### Meeting 2014-10-02
+
+Chair: Joe
+Notes: 
+
+[Pull Requests (41 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (245 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- welcome Brook
+- Release 2.3 (dread)
+	- main thing is resource views - unstable. some bugs. lost features compared with previous  version
+		https://github.com/ckan/ckan/issues/1851
+		https://github.com/ckan/ckan/issues/1852
+		https://github.com/ckan/ckan/issues/1955
+	- couple of important PRs - scheming for Ian, dread sqlalchemy one.
+	- push to review other PRs
+
+
+### Meeting 2014-09-30
+
+Chair: adria
+Notes: ross
+
+[Pull Requests]
+
+* #1914 rebuild search indexes after tracking update - joet is on the case.
+* #1953 Don't require a page reload to expand the catalog search filter options [johnm]
+    - Like it in principle.  JohnM will feedback on JS, wardi to feedback on python.
+* #1952 Add dependencies needed by python requests for SNI support
+   - Ross to go back and suggest doc change instead.
+* #1951 Make placeholder images https enabled.
+   - Looks ok
+* # 1948 Backport #291 into 2.0.5 release [adria looking]
+* #1947 Fix sphinx html build [joet]
+
+[Issues]
+* #1954  datastore_search_sql with authorization should show private datasets.[ross to feedback on auth problems]
+* #1803 Get DataStore and DataPusher working in the Docker install
+	- Redirect to mailing list
+
+[Other]
+* Release schedule.
+  We don't know when, need guidance from CKAN Assoc on where the resourcing 
+  Dev Team Preference is for more frequent point releases and fixed date major releases.
+* 
+
+General questions:
+* release schedule 2.3 still lots of work to finish
+
+### Meeting 2014-09-25
+
+Chair: adria
+Notes: ian
+
+[Pull Requests (40 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1947 - spurious travis error?
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1948 - this option should already exist, ian
+* #1946 - sean
+
+
+General questions:
+- https://trello.com/b/kvgOZLMs/ckan-association-roadmap-consultation
+
+
+
+
+
+### Meeting 2014-09-23
+
+Chair: amercader
+Notes: joet
+
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1936 - adria to fix tests and assign to sean
+* #1938 - homepage fix - assigned to adria
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1944 - 
+
+General questions:
+- Security audit, related issues
+
+
 
 ### Meeting 2014-09-18
 
