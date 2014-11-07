@@ -142,46 +142,48 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     >`mv apache-tomcat-7.0.56/ /usr/local/apache-tomcat(your path)`<br>
 
     b. Configure Apache Tomcat:
+    
+    1) Copy `solr.war` to tomcat `webapp/` directory: 
 
-        1) Copy `solr.war` to tomcat `webapp/` directory: 
+    >`sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
 
-        >`sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
+    2) Starting apache-tomcat, unzip the solr.war:
 
-        2) Starting apache-tomcat, unzip the solr.war:
+    >`/usr/local/apache-tomcat/bin/startup.sh` 
 
-        >`/usr/local/apache-tomcat/bin/startup.sh` 
-       
-        3) Closing apache-tomcat: 
+    3) Closing apache-tomcat: 
+    
+    >`/usr/local/apache-tomcat/bin/shutdown.sh` 
 
-        >`/usr/local/apache-tomcat/bin/shutdown.sh` 
+    4) Configure: 
 
-        4) Configure
+    >`cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`<br>
+    >`vi web.xml`<br>
 
-        >`cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`<br>
-        >`vi web.xml`<br>
+    5) Add the following code:
 
-        5) Add the following code:
+    >`<env-entry>`<br>
+    >    `<env-entry-name>solr/home</env-entry-name>`<br>
+    >    `<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`<br>
+    >    `<env-entry-type>java.lang.String</env-entry-type>`<br>
+    >`</env-entry>`<br>
 
-        >`<env-entry>`<br>
-           >`<env-entry-name>solr/home</env-entry-name>`<br>
-           >`<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`<br>
-           >`<env-entry-type>java.lang.String</env-entry-type>`<br>
-        >`</env-entry>`<br>
+    6) Set the apache-tomcat port(default: 8080): -- (optional)
 
-        6) Set the apache-tomcat port(default: 8080): -- (optional)
-        >`cd /usr/local/apache-tomcat/conf`<br>
-        >`vi server.xml`<br>
+    >`cd /usr/local/apache-tomcat/conf`<br>
+    >`vi server.xml`<br>
 
-        >`<Connector port="8983" protocol="HTTP/1.1"  -- set:8983`<br>
-              >`connectionTimeout="20000" `<br>
-              >`redirectPort="8443" />`<br>
+    >`<Connector port="8983" protocol="HTTP/1.1"  -- set:8983`<br>
+    >    `connectionTimeout="20000" `<br>
+    >    `redirectPort="8443" />`<br>
 
-        7) Running Apache Tomcat:
-        >`/usr/local/apache-tomcat/bin/startup.sh`
+    7) Running Apache Tomcat:
 
-        Open [http://127.0.0.1:8983/solr](http://127.0.0.1:8983/solr) in a web browser, it does work.
+    >`/usr/local/apache-tomcat/bin/startup.sh`
 
-        **TODO** How to make Tomcat start automatically?
+    Open [http://127.0.0.1:8983/solr](http://127.0.0.1:8983/solr) in a web browser, it does work.
+
+    **TODO** How to make Tomcat start automatically?
 
 10. You're done!
 
