@@ -163,8 +163,8 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     5) Add the following code:
 
     >`<env-entry>`<br>
-    >    `<env-entry-name>**solr/home**</env-entry-name>`<br>
-    >    `<env-entry-value>**/usr/local/Cellar/solr14/1.4.1/libexec/example/solr**</env-entry-value>`<br>
+    >    `<env-entry-name>solr/home</env-entry-name>`<br>
+    >    `<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`<br>
     >    `<env-entry-type>java.lang.String</env-entry-type>`<br>
     >`</env-entry>`<br>
 
