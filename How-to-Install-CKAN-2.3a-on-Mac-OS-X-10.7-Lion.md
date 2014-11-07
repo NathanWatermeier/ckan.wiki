@@ -107,3 +107,14 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    `paster db init -c /etc/ckan/default/development.ini`
 
     You should see `Initialising DB: SUCCESS`
+
+8. Link to `who.ini`
+
+    `ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
+
+9. You're done!
+
+    `cd /usr/lib/ckan/default/src/ckan`
+    `paster serve /etc/ckan/default/development.ini`
+
+    Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a web browser, and you should see the CKAN front page.
