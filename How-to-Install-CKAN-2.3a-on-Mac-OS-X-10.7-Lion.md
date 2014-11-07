@@ -112,7 +112,51 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     `ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
 
-9. You're done!
+9. Install, configure and start Solr:
+
+    `# brew tap homebrew/versions`
+    `brew install solr14`
+    `# brew untap homebrew/versions`
+
+    Info: You can download [Solr](http://lucene.apache.org/solr/) other versions and configure it .
+   
+    Now you need to set solr's schema.xml file:
+
+    `cd /usr/local/Cellar/solr14/1.4.1/libexec/example`
+    `sudo mv solr/conf/schema.xml solr/conf/schema.xml.backup`
+    `sudo ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml solr/conf/schema.xml`
+
+9. Install Tomcat(Using it replace Jetty)
+
+    If you are familiar with Jetty-Solr configuration, recommend use the Jetty.
+
+    a. Download [Apache Tomcat(apache-tomcat-7.0.56.tar.gz)](http://tomcat.apache.org/download-70.cgi)
+
+    `tar -zxvf apache-tomcat-7.0.56.tar.gz`
+    `mv apache-tomcat-7.0.56/ /usr/local/apache-tomcat(your path)`
+
+    b. Configure Apache Tomcat:
+
+        Copy `solr.war` to tomcat `webapp/` directory.
+        `sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
+
+       Starting apache-tomcat unzip the solr.war.
+       `/usr/local/apache-tomcat/bin/start.sh` 
+       Closing apache-tomcat
+       `/usr/local/apache-tomcat/bin/shutdown.sh` 
+
+        Configure
+        `cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`
+        `vi web.xml`
+
+        Add the following code:
+        `<env-entry>`
+           `<env-entry-name>solr/home</env-entry-name>`
+           `<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`
+           `<env-entry-type>java.lang.String</env-entry-type>`
+        `</env-entry>`
+
+10. You're done!
 
     `cd /usr/lib/ckan/default/src/ckan`
     `paster serve /etc/ckan/default/development.ini`
