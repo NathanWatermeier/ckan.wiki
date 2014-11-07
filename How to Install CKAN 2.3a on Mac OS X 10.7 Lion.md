@@ -195,6 +195,6 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a web browser, and you should see the CKAN front page.
 
 Reference: 
-[How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
-[Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
-[Apache Solr](http://lucene.apache.org/solr/)
+* [How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
+* [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
+* [Apache Solr](http://lucene.apache.org/solr/)
