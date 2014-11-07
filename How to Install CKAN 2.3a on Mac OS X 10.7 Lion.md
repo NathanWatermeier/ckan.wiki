@@ -26,7 +26,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    
    [Recommend the official documents](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
-    >`mkdir -p ~/ckan/lib`
+    >`mkdir -p ~/ckan/lib`<br>
     >`sudo ln -s ~/ckan/lib /usr/lib/ckan`
     >`mkdir -p ~/ckan/etc`
     >`sudo ln -s ~/ckan/etc /etc/ckan`
