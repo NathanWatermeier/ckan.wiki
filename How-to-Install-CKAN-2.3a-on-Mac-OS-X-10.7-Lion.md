@@ -2,13 +2,13 @@ Tested with CKAN 2.3a.
 
 This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.org](http://docs.ckan.org).
 
-1. Install [Homebrew](http://brew.sh/). Homebrew is a free third-party package manager for OS X that installs software packages into /usr/local. We'll use Homebrew to install some of CKAN's dependencies.
+1. Install [Homebrew](http://brew.sh/). Homebrew is a free third-party package manager for OS X that installs software packages into `/usr/local`. We'll use Homebrew to install some of CKAN's dependencies.
 
 2. Install some CKAN dependencies:
 
     **Mercurial** `brew search mercurial` told me to install Mercurial using `pip install mercurial` or `sudo easy_install pip`, but those were crashing for me so I downloaded the latest package for OS X form the [Mercurial website](http://mercurial.selenic.com/) and installed it that way instead. It seems to have installed Mercurial to `/Library/Python/2.7/site-packages/mercurial`.
 
-    **python-virtualenv** This isn't in Homebrew so I installed it using pip: `sudo pip install virtualenv`.
+    **python-virtualenv** This isn't in Homebrew so you installed it using pip: `pip install virtualenv`.
 
     **wget** Install with Homebrew: `brew install wget`
 
@@ -20,7 +20,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     **libxml2-dev, libxslt-dev, python-dev, libpq, openjdk-6-jdk** These come preinstalled on OS X. 
 
-    Info: Manual installation the **Postgresql, Solr, Jetty(Tomcat)**
+    Info: Manual installation the **PostgreSQL, Solr, Jetty(or Tomcat)**
 
 3. Install CKAN into a Python virtual enviroment.
    
@@ -31,14 +31,15 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     `mkdir -p ~/ckan/etc`
     `sudo ln -s ~/ckan/etc /etc/ckan`
 
-    a. Create a Python [virtual environment](http://www.virtualenv.org)(virtualenv) to install CKAN into, and activate it:
+    a. Create a Python [virtual environment](http://www.virtualenv.org) to install CKAN into, and activate it:
 
     `sudo mkdir -p /usr/lib/ckan/default`
     `sudo chowm 'whoami' /usr/lib/ckan/default`
     `virtualenv --no-site-packages /usr/lib/ckan/default`
     `. /usr/lib/ckan/default/bin/activate`
 
-    Important: avctivate virtualenv
+    Important: activate virtualenv
+
     `. /usr/lib/ckan/default/bin/activate`
     `(default) $ _`
 
@@ -70,12 +71,15 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     c. Starting PostgreSQL on Mac OS X:
 
         `sudo su postgres`
-        `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`
+        `pg_ctl start`
+        Or `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`
 
         Check the server is running:
         `lsof -i:5432`
 
-5. Setup a PostgreSQL database [See the Official Document(step 3)](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) 
+        **TODO** How to make PostgreSQL automatically?
+
+5. Setup a PostgreSQL database: [See the Official Document(step 3)](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) 
 
     List existing databases:
     `sudo -u postgres psql -l`
@@ -99,6 +103,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     `paster make-config ckan /etc/ckan/default/development.ini`
 
     **sqlalchemy.url**
+    
     sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default
 
 7. Create database tables
@@ -106,7 +111,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    `cd /usr/lib/ckan/default/src/ckan`
    `paster db init -c /etc/ckan/default/development.ini`
 
-    You should see `Initialising DB: SUCCESS`
+    You should see **`Initialising DB: SUCCESS`**
 
 8. Link to `who.ini`
 
@@ -120,7 +125,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     Info: You can download [Solr](http://lucene.apache.org/solr/) other versions and configure it .
    
-    Now you need to set solr's schema.xml file:
+    Now you need to set solr's `schema.xml` file:
 
     `cd /usr/local/Cellar/solr14/1.4.1/libexec/example`
     `sudo mv solr/conf/schema.xml solr/conf/schema.xml.backup`
@@ -128,7 +133,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
 9. Install Tomcat(Using it replace Jetty)
 
-    If you are familiar with Jetty-Solr configuration, recommend use the Jetty.
+    _If you are familiar with `solr-jetty` configuration, recommend use the Jetty._
 
     a. Download [Apache Tomcat(apache-tomcat-7.0.56.tar.gz)](http://tomcat.apache.org/download-70.cgi)
 
@@ -137,24 +142,40 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     b. Configure Apache Tomcat:
 
-        Copy `solr.war` to tomcat `webapp/` directory.
+        1) Copy `solr.war` to tomcat `webapp/` directory: 
         `sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
 
-       Starting apache-tomcat unzip the solr.war.
-       `/usr/local/apache-tomcat/bin/start.sh` 
-       Closing apache-tomcat
-       `/usr/local/apache-tomcat/bin/shutdown.sh` 
+        2) Starting apache-tomcat, unzip the solr.war:
+        `/usr/local/apache-tomcat/bin/startup.sh` 
+       
+        3) Closing apache-tomcat: 
+        `/usr/local/apache-tomcat/bin/shutdown.sh` 
 
-        Configure
+        4) Configure
         `cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`
         `vi web.xml`
 
-        Add the following code:
+        5) Add the following code:
         `<env-entry>`
            `<env-entry-name>solr/home</env-entry-name>`
            `<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`
            `<env-entry-type>java.lang.String</env-entry-type>`
         `</env-entry>`
+
+        6) Set the apache-tomcat port(default: 8080): -- (optional)
+        `cd /usr/local/apache-tomcat/conf`
+        `vim server.xml`
+
+         `<Connector port="8983" protocol="HTTP/1.1"  -- set:8983`
+               `connectionTimeout="20000" `
+               `redirectPort="8443" />`
+
+        7) Running Apache Tomcat:
+        `/usr/local/apache-tomcat/bin/startup.sh`
+
+        Open [http://127.0.0.1:8983/solr](http://127.0.0.1:8983/solr) in a web browser, it does work.
+
+        **TODO** How to make Tomcat start automatically?
 
 10. You're done!
 
