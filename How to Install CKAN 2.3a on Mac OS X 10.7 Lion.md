@@ -34,7 +34,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     a. Create a Python [virtual environment](http://www.virtualenv.org) to install CKAN into, and activate it:
 
     >`sudo mkdir -p /usr/lib/ckan/default`<br>
-    >`sudo chowm 'whoami' /usr/lib/ckan/default`<br>
+    >`sudo chown 'whoami' /usr/lib/ckan/default`<br>
     >`virtualenv --no-site-packages /usr/lib/ckan/default`<br>
     >`. /usr/lib/ckan/default/bin/activate`<br>
 
