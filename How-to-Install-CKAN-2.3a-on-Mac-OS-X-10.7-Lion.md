@@ -19,3 +19,44 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
     **svn** Install it with `brew install svn`
 
     **libxml2-dev, libxslt-dev, python-dev, libpq, openjdk-6-jdk** These come preinstalled on OS X. 
+
+    Info: Manual installation the **Postgresql, Solr, Jetty(Tomcat)**
+
+3. Install CKAN into a Python virtual enviroment.
+   
+   [Recommend the official documents](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
+
+    `mkdir -p ~/ckan/lib`
+    `sudo ln -s ~/ckan/lib /usr/lib/ckan`
+    `mkdir -p ~/ckan/etc`
+    `sudo ln -s ~/ckan/etc /etc/ckan`
+
+    a. Create a Python [virtual environment](http://www.virtualenv.org)(virtualenv) to install CKAN into, and activate it:
+
+    `sudo mkdir -p /usr/lib/ckan/default`
+    `sudo chowm 'whoami' /usr/lib/ckan/default`
+    `virtualenv --no-site-packages /usr/lib/ckan/default`
+    `. /usr/lib/ckan/default/bin/activate`
+
+    Important: avctivate virtualenv
+    `. /usr/lib/ckan/default/bin/activate`
+    `(default) $ _`
+
+    b. Install the CKAN source code into your virtualenv. To install the latest stable release of CKAN(2.2.1), run:
+
+    `pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.2.1#egg=ckan'`
+
+    or latest:
+
+    `pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'`
+   
+    c. Install the Python modules that CKAN requires into your virtualenv:
+
+        Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was called `pip-requirements.txt` not `requirements.txt` as below.
+
+        `pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
+
+    d. Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like `paster` rather than any system-wide installed copies:
+
+        `deactivate`
+        `. /usr/lib/ckan/default/bin/activate`
