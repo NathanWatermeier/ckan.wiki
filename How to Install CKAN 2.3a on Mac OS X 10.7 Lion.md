@@ -53,14 +53,15 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    
     c. Install the Python modules that CKAN requires into your virtualenv:
 
-        Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was called `pip-requirements.txt` not `requirements.txt` as below.
+        Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was 
+        called `pip-requirements.txt` not `requirements.txt` as below.
 
         >`pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
 
     d. Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like `paster` rather than any system-wide installed copies:
 
         >`deactivate`<br>
-        >`. /usr/lib/ckan/default/bin/activate`<br>
+        >`. /usr/lib/ckan/default/bin/activate`
 
 4. Manaul installation the PostgreSQL.
 
