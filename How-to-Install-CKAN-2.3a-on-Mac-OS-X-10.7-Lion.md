@@ -60,3 +60,50 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
         `deactivate`
         `. /usr/lib/ckan/default/bin/activate`
+
+4. Manaul installation the PostgreSQL.
+
+    a. [Download PostgreSQL](http://www.enterprisedb.com/products-services-training/pgdownload#osx) for Mac OS X.
+
+    b. Unzip the file, and install the PostgreSQL. You should remember the installation path and `postgres` password.
+
+    c. Starting PostgreSQL on Mac OS X:
+
+        `sudo su postgres`
+        `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`
+
+        Check the server is running:
+        `lsof -i:5432`
+
+5. Setup a PostgreSQL database [See the Official Document(step 3)](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) 
+
+    List existing databases:
+    `sudo -u postgres psql -l`
+
+    a. Create a database user.
+    `sudo -u postgres createuser -S -D -R -P ckan_default`
+
+    b. Create a new PostgreSQL database.
+    `sudo -u postgres createdb -O ckan_default ckan_default -E utf-8`
+
+    It's OK.
+
+6. Create a CKAN config file
+
+    Create a directory to contain the site's config files:
+    `sudo mkdir -p /etc/ckan/default`
+    `sudo chown -R 'whoami' /etc/ckan/`
+
+    Change to the `ckan` directory and create a CKAN config file:
+    `cd /usr/lib/ckan/default/src/ckan`
+    `paster make-config ckan /etc/ckan/default/development.ini`
+
+    **sqlalchemy.url**
+    sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default
+
+7. Create database tables
+
+   `cd /usr/lib/ckan/default/src/ckan`
+   `paster db init -c /etc/ckan/default/development.ini`
+
+    You should see `Initialising DB: SUCCESS`
