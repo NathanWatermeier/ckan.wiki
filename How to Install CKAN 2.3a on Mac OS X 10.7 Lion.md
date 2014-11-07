@@ -27,40 +27,40 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    [Recommend the official documents](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
     >`mkdir -p ~/ckan/lib`<br>
-    >`sudo ln -s ~/ckan/lib /usr/lib/ckan`
-    >`mkdir -p ~/ckan/etc`
-    >`sudo ln -s ~/ckan/etc /etc/ckan`
+    >`sudo ln -s ~/ckan/lib /usr/lib/ckan`<br>
+    >`mkdir -p ~/ckan/etc`<br>
+    >`sudo ln -s ~/ckan/etc /etc/ckan`<br>
 
     a. Create a Python [virtual environment](http://www.virtualenv.org) to install CKAN into, and activate it:
 
-    `sudo mkdir -p /usr/lib/ckan/default`
-    `sudo chowm 'whoami' /usr/lib/ckan/default`
-    `virtualenv --no-site-packages /usr/lib/ckan/default`
-    `. /usr/lib/ckan/default/bin/activate`
+    >`sudo mkdir -p /usr/lib/ckan/default`<br>
+    >`sudo chowm 'whoami' /usr/lib/ckan/default`<br>
+    >`virtualenv --no-site-packages /usr/lib/ckan/default`<br>
+    >`. /usr/lib/ckan/default/bin/activate`<br>
 
     Important: activate virtualenv
 
-    >`. /usr/lib/ckan/default/bin/activate`
+    >`. /usr/lib/ckan/default/bin/activate`<br>
     >`(default) $ _`
 
     b. Install the CKAN source code into your virtualenv. To install the latest stable release of CKAN(2.2.1), run:
 
-    `pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.2.1#egg=ckan'`
+    >`pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.2.1#egg=ckan'`
 
     or latest:
 
-    `pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'`
+    >`pip install -e 'git+https://github.com/ckan/ckan.git#egg=ckan'`
    
     c. Install the Python modules that CKAN requires into your virtualenv:
 
         Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was called `pip-requirements.txt` not `requirements.txt` as below.
 
-        `pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
+        >`pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
 
     d. Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like `paster` rather than any system-wide installed copies:
 
-        `deactivate`
-        `. /usr/lib/ckan/default/bin/activate`
+        >`deactivate`<br>
+        >`. /usr/lib/ckan/default/bin/activate`<br>
 
 4. Manaul installation the PostgreSQL.
 
@@ -70,66 +70,66 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     c. Starting PostgreSQL on Mac OS X:
 
-        `sudo su postgres`
-        `pg_ctl start`
-        Or `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`
+        >`sudo su postgres`<br>
+        >`pg_ctl start`<br>
+        >Or `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`<br>
 
         Check the server is running:
-        `lsof -i:5432`
+        >`lsof -i:5432`
 
         **TODO** How to make PostgreSQL automatically?
 
 5. Setup a PostgreSQL database: [See the Official Document(step 3)](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) 
 
     List existing databases:
-    `sudo -u postgres psql -l`
+    >`sudo -u postgres psql -l`
 
     a. Create a database user.
-    `sudo -u postgres createuser -S -D -R -P ckan_default`
+    >`sudo -u postgres createuser -S -D -R -P ckan_default`
 
     b. Create a new PostgreSQL database.
-    `sudo -u postgres createdb -O ckan_default ckan_default -E utf-8`
+    >`sudo -u postgres createdb -O ckan_default ckan_default -E utf-8`
 
     It's OK.
 
 6. Create a CKAN config file
 
     Create a directory to contain the site's config files:
-    `sudo mkdir -p /etc/ckan/default`
-    `sudo chown -R 'whoami' /etc/ckan/`
+    >`sudo mkdir -p /etc/ckan/default`<br>
+    >`sudo chown -R 'whoami' /etc/ckan/`<br>
 
     Change to the `ckan` directory and create a CKAN config file:
-    `cd /usr/lib/ckan/default/src/ckan`
-    `paster make-config ckan /etc/ckan/default/development.ini`
+    >`cd /usr/lib/ckan/default/src/ckan`<br>
+    >`paster make-config ckan /etc/ckan/default/development.ini`<br>
 
     **sqlalchemy.url**
     
-    sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default
+    >`sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default`
 
 7. Create database tables
 
-   `cd /usr/lib/ckan/default/src/ckan`
-   `paster db init -c /etc/ckan/default/development.ini`
+   >`cd /usr/lib/ckan/default/src/ckan`<br>
+   >`paster db init -c /etc/ckan/default/development.ini`<br>
 
     You should see **`Initialising DB: SUCCESS`**
 
 8. Link to `who.ini`
 
-    `ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
+    >`ln -s /usr/lib/ckan/default/src/ckan/who.ini /etc/ckan/default/who.ini`
 
 9. Install, configure and start Solr:
 
-    `# brew tap homebrew/versions`
-    `brew install solr14`
-    `# brew untap homebrew/versions`
+    >`# brew tap homebrew/versions`<br>
+    >`brew install solr14`<br>
+    >`# brew untap homebrew/versions`<br>
 
     Info: You can download [Solr](http://lucene.apache.org/solr/) other versions and configure it .
    
     Now you need to set solr's `schema.xml` file:
 
-    `cd /usr/local/Cellar/solr14/1.4.1/libexec/example`
-    `sudo mv solr/conf/schema.xml solr/conf/schema.xml.backup`
-    `sudo ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml solr/conf/schema.xml`
+    >`cd /usr/local/Cellar/solr14/1.4.1/libexec/example`<br>
+    >`sudo mv solr/conf/schema.xml solr/conf/schema.xml.backup`<br>
+    >`sudo ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema.xml solr/conf/schema.xml`<br>
 
 9. Install Tomcat(Using it replace Jetty)
 
@@ -137,41 +137,41 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     a. Download [Apache Tomcat(apache-tomcat-7.0.56.tar.gz)](http://tomcat.apache.org/download-70.cgi)
 
-    `tar -zxvf apache-tomcat-7.0.56.tar.gz`
-    `mv apache-tomcat-7.0.56/ /usr/local/apache-tomcat(your path)`
+    >`tar -zxvf apache-tomcat-7.0.56.tar.gz`<br>
+    >`mv apache-tomcat-7.0.56/ /usr/local/apache-tomcat(your path)`<br>
 
     b. Configure Apache Tomcat:
 
         1) Copy `solr.war` to tomcat `webapp/` directory: 
-        `sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
+        >`sudo cp /usr/local/Cellar/solr14/1.4.1/libexec/example/webapp/solr.war /usr/local/apache-tomcat/webapp/solr.war`
 
         2) Starting apache-tomcat, unzip the solr.war:
-        `/usr/local/apache-tomcat/bin/startup.sh` 
+        >`/usr/local/apache-tomcat/bin/startup.sh` 
        
         3) Closing apache-tomcat: 
-        `/usr/local/apache-tomcat/bin/shutdown.sh` 
+        >`/usr/local/apache-tomcat/bin/shutdown.sh` 
 
         4) Configure
-        `cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`
-        `vi web.xml`
+        >`cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`<br>
+        >`vi web.xml`<br>
 
         5) Add the following code:
-        `<env-entry>`
-           `<env-entry-name>solr/home</env-entry-name>`
-           `<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`
-           `<env-entry-type>java.lang.String</env-entry-type>`
-        `</env-entry>`
+        >`<env-entry>`<br>
+           >`<env-entry-name>solr/home</env-entry-name>`<br>
+           >`<env-entry-value>/usr/local/Cellar/solr14/1.4.1/libexec/example/solr</env-entry-value>`<br>
+           >`<env-entry-type>java.lang.String</env-entry-type>`<br>
+        >`</env-entry>`<br>
 
         6) Set the apache-tomcat port(default: 8080): -- (optional)
-        `cd /usr/local/apache-tomcat/conf`
-        `vim server.xml`
+        >`cd /usr/local/apache-tomcat/conf`<br>
+        >`vi server.xml`<br>
 
-         `<Connector port="8983" protocol="HTTP/1.1"  -- set:8983`
-               `connectionTimeout="20000" `
-               `redirectPort="8443" />`
+         >`<Connector port="8983" protocol="HTTP/1.1"  -- set:8983`<br>
+               >`connectionTimeout="20000" `<br>
+               >`redirectPort="8443" />`<br>
 
         7) Running Apache Tomcat:
-        `/usr/local/apache-tomcat/bin/startup.sh`
+        >`/usr/local/apache-tomcat/bin/startup.sh`
 
         Open [http://127.0.0.1:8983/solr](http://127.0.0.1:8983/solr) in a web browser, it does work.
 
@@ -179,7 +179,7 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
 10. You're done!
 
-    `cd /usr/lib/ckan/default/src/ckan`
-    `paster serve /etc/ckan/default/development.ini`
+    >`cd /usr/lib/ckan/default/src/ckan`<br>
+    >`paster serve /etc/ckan/default/development.ini`<br>
 
     Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a web browser, and you should see the CKAN front page.
