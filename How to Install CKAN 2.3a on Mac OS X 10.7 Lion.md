@@ -53,15 +53,14 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    
     c. Install the Python modules that CKAN requires into your virtualenv:
 
-        Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was 
-        called `pip-requirements.txt` not `requirements.txt` as below.
+    Changed in version 2.1: In CKAN 2.0 and earlier the requirement file was called `pip-requirements.txt` not `requirements.txt` as below.
 
-        >`pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
+    >`pip install -r /usr/lib/ckan/default/src/ckan/requirements.txt`
 
     d. Deactivate and reactivate your virtualenv, to make sure you’re using the virtualenv’s copies of commands like `paster` rather than any system-wide installed copies:
 
-        >`deactivate`<br>
-        >`. /usr/lib/ckan/default/bin/activate`
+    >`deactivate`<br>
+    >`. /usr/lib/ckan/default/bin/activate`
 
 4. Manaul installation the PostgreSQL.
 
@@ -71,14 +70,15 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     c. Starting PostgreSQL on Mac OS X:
 
-        >`sudo su postgres`<br>
-        >`pg_ctl start`<br>
-        >Or `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`<br>
+    >`sudo su postgres`<br>
+    >`pg_ctl start`<br>
+    >Or `pg_ctl -D /Library/Postgresql/9.3/data start|stop|restart|status`<br>
 
-        Check the server is running:
-        >`lsof -i:5432`
+    Check the server is running:
+    
+    >`lsof -i:5432`
 
-        **TODO** How to make PostgreSQL automatically?
+    **TODO** How to make PostgreSQL automatically?
 
 5. Setup a PostgreSQL database: [See the Official Document(step 3)](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html) 
 
