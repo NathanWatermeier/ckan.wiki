@@ -12,10 +12,10 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     **wget** Install with Homebrew: `brew install wget`
 
-**build-essential** This is an Ubuntu-specific package that doesn't exist for OS X. On OS X, just make sure you have an up to date version of Xcode installed.
+    **build-essential** This is an Ubuntu-specific package that doesn't exist for OS X. On OS X, just make sure you have an up to date version of Xcode installed.
 
-**git** You can install git with `brew install git` or using the OS X package from the [Git website](http://git-scm.com/). 
+    **git** You can install git with `brew install git` or using the OS X package from the [Git website](http://git-scm.com/). 
 
-**svn** Install it with `brew install svn`
+    **svn** Install it with `brew install svn`
 
-**libxml2-dev, libxslt-dev, python-dev, libpq, openjdk-6-jdk** These come preinstalled on OS X. 
+    **libxml2-dev, libxslt-dev, python-dev, libpq, openjdk-6-jdk** These come preinstalled on OS X. 
