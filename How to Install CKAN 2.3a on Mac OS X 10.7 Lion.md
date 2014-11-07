@@ -26,13 +26,10 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
    
    [Recommend the official documents](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
-    `mkdir -p ~/ckan/lib`
-
-    `sudo ln -s ~/ckan/lib /usr/lib/ckan`
-
-    `mkdir -p ~/ckan/etc`
-
-    `sudo ln -s ~/ckan/etc /etc/ckan`
+    >`mkdir -p ~/ckan/lib`
+    >`sudo ln -s ~/ckan/lib /usr/lib/ckan`
+    >`mkdir -p ~/ckan/etc`
+    >`sudo ln -s ~/ckan/etc /etc/ckan`
 
     a. Create a Python [virtual environment](http://www.virtualenv.org) to install CKAN into, and activate it:
 
@@ -43,8 +40,8 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
     Important: activate virtualenv
 
-    `. /usr/lib/ckan/default/bin/activate`
-    `(default) $ _`
+    >`. /usr/lib/ckan/default/bin/activate`
+    >`(default) $ _`
 
     b. Install the CKAN source code into your virtualenv. To install the latest stable release of CKAN(2.2.1), run:
 
