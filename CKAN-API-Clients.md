@@ -48,3 +48,7 @@ A list of tools and libraries for the CKAN API:
 
 - [Google Refine CKAN Extension](http://ckan.org/2011/07/05/google-refine-extension-for-ckan/): Google 
   Refine client which allows you to get and push data to and from a CKAN instance using Google Refine.
+
+## R
+
+- [ckanr](https://github.com/sckott/ckanr): R client for the CKAN API
