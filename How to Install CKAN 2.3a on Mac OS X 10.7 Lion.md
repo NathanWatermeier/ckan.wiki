@@ -189,8 +189,8 @@ This is based on the Ubuntu 10.04 source install instructions from [docs.ckan.or
 
 10. You're done!
 
-    >`cd /usr/lib/ckan/default/src/ckan`<br>
-    >`paster serve /etc/ckan/default/development.ini`<br>
+    >`(default):cd /usr/lib/ckan/default/src/ckan`<br>
+    >`(default):paster serve /etc/ckan/default/development.ini`<br>
 
     Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a web browser, and you should see the CKAN front page.
 
