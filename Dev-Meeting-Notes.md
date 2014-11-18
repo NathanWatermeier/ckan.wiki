@@ -7,6 +7,171 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+### Meeting 2014-11-18
+
+Chair: joe
+Notes: adrià
+    
+[Pull Requests (51 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2055 - david
+* #2052 - depends on #2050 - adrià
+* #2051 - need more clarity, points to 2.2.1
+* #2049 - won't merge, we won't remove the call> update #1557 - adrià
+* #2041 - keep dashes. make it idemptwhatever
+
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2053  - nice diagram from wardi
+* ross' avatar is too pale
+
+Discuss:
+* https://github.com/ckan/ckan/issues/2029 Possible approaches? (amercader)
+* https://github.com/ckan/ckan/pull/2006 (Remove moderated edits) - can we merge now instead of waiting for 2.4? (dread)
+	Let's merge now and keep an eye for potential issues. Adrià to have a quick look
+* https://github.com/ckan/ideas-and-roadmap/issues/103 Vocabulary/taxonomy improvements - (dread/ross)
+
+* new security issues (dread)
+	* https://github.com/ckan/ckan-security/issues/4 - david
+	* https://github.com/ckan/ckan-security/issues/3
+* https://github.com/ckan/ckan/issues/1779 (amercader)
+* https://github.com/ckan/ckan/pull/2050 (brook) - ian to have another look
+* review PRs and issues ckan-org wide?
+  * https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3Ackan+sort%3Aupdated-desc 
+  * https://github.com/issues?user=ckan 
+	
+
+General questions:
+- Item (name)
+
+
+
+### Meeting 2014-11-13
+
+Chair: ian
+Notes: dread
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2034 don't need to look at as sean is looking at it
+* #2048 assigned to adria
+* #2047 assigned to joe
+* #2045 assigned to ian
+* #2041 WIP
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2046 joe
+
+General questions:
+- Removing moderated edits https://github.com/ckan/ckan/pull/2006 (dread)
+	yes Ian will review, but will only be merged after the 2.3 branch, discuss next meeting with adria
+- Secure cookie default (repoze.who) (Brook) https://github.com/ckan/ckan/issues/1942
+     Ian is keen that the http-only flag can be set by default (although the https only 
+- Welcome Greg Lawrence - Victoria, BC Canada. about to launch production site. interested in geospatial stuff, CSW.
+
+
+### Meeting 2014-11-11
+
+Chair: ian
+Notes: george
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+
+#2034 - Ian still working on... Sean to review
+#2035 - Ian will review
+#2041 - Will remain unassigned. Anyone should add comment to issue if they have any. Will discuss again on thursday
+#1905 - Task failing. Assigned to Adria and he will comment on how to fix test failure
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+
+#2044 - Adria to look at 
+#2043 - will move to ideas repos
+#2042 - to be marked as good for contribution
+#2039 - ideas and repos
+#2040 - will wait for pull request for this
+#2037 - leave assigned to Adria
+
+General questions:
+    - https://github.com/ckan/ckanapi-exporter (seanh)
+Sean demoed CKAN API exporter.
+Ian mentioned that he's working on something related that tries to tackle the lossless json<->csv conversion: https://github.com/wardi/jsonsquared
+
+
+
+### Meeting 2014-11-06
+
+Chair: Adria
+Notes: 
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- welcome Vincenzo - just started on CKAN. Interested in harvesting. Italy. European project with company http://www.eng.it/
+	* suggests adding to the docs an intro to programming ckan. saying read up on pylons first.
+- Recline.js in ckan (brook)
+	https://github.com/ckan/ckan/issues/1856
+	- Adria suggests we try the latest version of recline and seeing if it basically works. do basic manual testing with data in the datastore.
+	
+- (adrià) DAE know why this is like this? https://github.com/ckan/ckan/blob/master/ckan/logic/auth/create.py#L72
+	Can we use package_update as it seems the logical option (as resource_update does https://github.com/ckan/ckan/blob/master/ckan/logic/auth/update.py#L55 )
+	
+- ckan security create pr to main ckan repo? Yes since it is only an issue on master, not any releases.
+
+- https://github.com/ckan/ckan/issues/2017 leave for 2.4? Yes
+
+- (Ian) https://github.com/ckan/ckan/issues/2008
+
+### Meeting 2014-11-04
+Chair: dread
+Notes: adrià
+    
+[Pull Requests (49 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1763 - brook
+* #2028 - brook
+* #2027 - ross
+* #2015 - adrià
+
+
+[Issues (191 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2029 - sean
+* #2026 - adrià
+Discuss:
+	    https://github.com/ckan/ckan/issues/1820
+	ian: good to try to support unicode file names
+
+General questions:
+- Welcome George Sattler - working on Australia portals
+
+
+
+
+### Meeting 2014-10-30
+
+Chair: adria
+Notes: ian
+    
+[Pull Requests (50 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2024 - adria
+* #2023 - adria
+* #2021 [wip] assigned to ross
+* #2016 - sean
+* #2015 - change default to not expire
+* #2010 - adria
+
+[Issues (197 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2017 - joe
+* #2012 - ross
+* #2011 - adria
+* #2008 - ian
+* #2007 - ross assigned, adria to offer assist 
+
+General questions:
+- ideas #77
+
+
 
 ### Meeting 2014-10-28
 
