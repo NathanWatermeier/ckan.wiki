@@ -68,6 +68,11 @@ Puts a Sparql Interface Form in a CKAN instance.
 [ckanext-realtime](https://github.com/alexandrainst/ckanext-realtime)
 Makes your CKAN site into a Realtime Data Portal. By using CkanRT.js library, client applications can subscribe to realtime events from Observable Datastores.
 
+[ckanext-oauth2]https://github.com/conwetlab/ckanext-oauth2
+
+[ckanext-privatedatasets]https://github.com/conwetlab/ckanext-privatedatasets
+Allows you to give access to specific user accounts for private datasets.
+
 ### data.gov.uk
 
 [ckanext-datapreview](https://github.com/datagovuk/ckanext-datapreview)
