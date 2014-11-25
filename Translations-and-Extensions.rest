@@ -1,0 +1,24 @@
+Introduction
+============
+
+Extensions, sometimes add new strings. Or want to overwrite some translations in core CKAN. Or perhaps translate a string that's in CKAN but not translated correctly into the language you'd like to use. This document is a work in progress (contact nigelb with questions) to solve these problems.
+
+Extracting Strings
+------------------
+Create a file called babel.cfg in the top level of your extension with the following contents::
+
+    # Extraction from Python source files
+    [python: **.py]
+    # Extraction from Genshi HTML and text templates
+    [jinja2: **.html]
+    keywords = _
+    encoding = utf-8
+    extensions = 
+
+Now run create an i18n folder to store the translations::
+    mkdir i18n
+
+Now extract the strings with the following command::
+    python setup.py extract_messages --mapping-file babel.cfg --output i18n/ckanext.pot
+
+ 
