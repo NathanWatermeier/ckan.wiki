@@ -29,12 +29,19 @@ For example, if a template in your extension uses ``{% resource %}`` and ``{% wi
 
     extensions = ckan.lib.jinja_extensions.ResourceExtension,jinja2.ext.with_
 
+Initializing Translations
+-------------------------
+
+The extracted ``ckanext.pot`` file can now be initialized for a language (Replace ``fr`` with locale of your choice)::
+
+    python setup.py init_catalog -l es -i i18n/ckanext.pot -o i18n/es/LC_MESSAGES/ckanext.po
+
 Merging Translations
 --------------------
 
 For merging translations, use the ``msgcat`` command::
 
     msgcat --use-first \
-    "i18n/es/LC_MESSAGES/ckan.po" \
-    "/usr/lib/ckan/default/src/ckan/ckan/i18n/es/LC_MESSAGES/ckan.po" \
-    | msgfmt - -o "/usr/lib/ckan/default/ckan/ckan/i18n/es/LC_MESSAGES/ckan.mo"
+    "i18n/fr/LC_MESSAGES/ckanext.po" \
+    "/usr/lib/ckan/default/src/ckan/ckan/i18n/fr/LC_MESSAGES/ckan.po" \
+    | msgfmt - -o "/usr/lib/ckan/default/ckan/ckan/i18n/fr/LC_MESSAGES/ckan.mo"
