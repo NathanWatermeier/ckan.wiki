@@ -34,7 +34,8 @@ Initializing Translations
 
 The extracted ``ckanext.pot`` file can now be initialized for a language (Replace ``fr`` with locale of your choice)::
 
-    python setup.py init_catalog -l es -i i18n/ckanext.pot -o i18n/es/LC_MESSAGES/ckanext.po
+    python setup.py init_catalog -l es -i i18n/ckanext.pot \
+    -o i18n/es/LC_MESSAGES/ckanext.po
 
 Merging Translations
 --------------------
