@@ -21,4 +21,7 @@ Now run create an i18n folder to store the translations::
 Now extract the strings with the following command::
     python setup.py extract_messages --mapping-file babel.cfg --output i18n/ckanext.pot
 
- 
+If you use any jinja2 statements that are not part of core, you **need** to include it under `extensions` in the `babel.cfg` or it will fail without any warning. The extraction process will skip that file completely but not explicitly show the failure. Remember to also include the `core Jinja2 extensions <http://jinja.pocoo.org/docs/dev/extensions/>` if your extension uses them. CKAN extensions can be found in `ckan/lib/jinja_extensions.py <https://github.com/ckan/ckan/blob/master/ckan/lib/jinja_extensions.py>`
+
+For example, if a template in your extension uses `{% resource %} and `{% with %}`, add the following to the extensions line::
+    extensions = ckan.lib.jinja_extensions.ResourceExtension,jinja2.ext.with_
