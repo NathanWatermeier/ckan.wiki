@@ -28,3 +28,13 @@ If you use any jinja2 statements that are not part of core, you **need** to incl
 For example, if a template in your extension uses ``{% resource %}`` and ``{% with %}``, add the following to the extensions line::
 
     extensions = ckan.lib.jinja_extensions.ResourceExtension,jinja2.ext.with_
+
+Merging Translations
+--------------------
+
+For merging translations, use the ``msgcat`` command::
+
+    msgcat --use-first \
+    "i18n/es/LC_MESSAGES/ckan.po" \
+    "/usr/lib/ckan/default/src/ckan/ckan/i18n/es/LC_MESSAGES/ckan.po" \
+    | msgfmt - -o "/usr/lib/ckan/default/ckan/ckan/i18n/es/LC_MESSAGES/ckan.mo"
