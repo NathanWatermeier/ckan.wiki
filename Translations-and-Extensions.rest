@@ -40,9 +40,13 @@ The extracted ``ckanext.pot`` file can now be initialized for a language (Replac
 Merging Translations
 --------------------
 
-For merging translations, use the ``msgcat`` command::
+First set your i18n.directory to point to a new directory to store your merged translations::
+
+    ckan.i18n_directory = /opt/locales/i18n/
+
+For merging translations, use the ``msgcat`` command for each language you need to merge::
 
     msgcat --use-first \
-    "i18n/fr/LC_MESSAGES/ckanext.po" \
-    "/usr/lib/ckan/default/src/ckan/ckan/i18n/fr/LC_MESSAGES/ckan.po" \
-    | msgfmt - -o "/usr/lib/ckan/default/ckan/ckan/i18n/fr/LC_MESSAGES/ckan.mo"
+        "i18n/fr/LC_MESSAGES/ckanext.po" \
+        "/usr/lib/ckan/default/src/ckan/ckan/i18n/fr/LC_MESSAGES/ckan.po" \
+        | msgfmt - -o "/opt/locales/i18n/fr/LC_MESSAGES/ckan.mo"
