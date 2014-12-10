@@ -14,12 +14,12 @@ Notes: George
     
 [Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1234 - Resolution
-#2118 - assigned to Ian
-#2117 - assigned to Ross
-#2119 - assigned to Ian
-#2118 - new fix for something reported a while back. Assigned to Ian
-#2101 - Brook says it's ready for review - assigned to Ian
-#1951 - assigned to Ian
+* #2118 - assigned to Ian
+* #2117 - assigned to Ross
+* #2119 - assigned to Ian
+* #2118 - new fix for something reported a while back. Assigned to Ian
+* #2101 - Brook says it's ready for review - assigned to Ian
+* #1951 - assigned to Ian
 
 Detailed discussion around #1852 - 
 Better handling of default resource views
@@ -29,10 +29,10 @@ https://github.com/ckan/ckan/pull/1852
 
 [Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
 * #1234 - Resolution
-#2126 - assigned to Ian
-#2125 - assigne to Ian
-#2124 - assigned to brook
-#2120 - Adria
+* #2126 - assigned to Ian
+* #2125 - assigne to Ian
+* #2124 - assigned to brook
+* #2120 - Adria
 
 General questions:
 - https://github.com/opendata/CKAN-Multisite/blob/master/Proposal%20Draft.md (Ross)
