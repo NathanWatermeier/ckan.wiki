@@ -7,6 +7,186 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+### Meeting 2014-12-09
+
+Chair: Ian
+Notes: George
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+#2118 - assigned to Ian
+#2117 - assigned to Ross
+#2119 - assigned to Ian
+#2118 - new fix for something reported a while back. Assigned to Ian
+#2101 - Brook says it's ready for review - assigned to Ian
+#1951 - assigned to Ian
+
+Detailed discussion around #1852 - 
+Better handling of default resource views
+https://github.com/ckan/ckan/pull/1852
+- Adria says it's ready to start reviewing
+- Ian will review but would like input from others
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+#2126 - assigned to Ian
+#2125 - assigne to Ian
+#2124 - assigned to brook
+#2120 - Adria
+
+General questions:
+- https://github.com/opendata/CKAN-Multisite/blob/master/Proposal%20Draft.md (Ross)
+	- Desired changes to CKAN
+	- comments need to come back to them in a couple days
+	- Ross says to have a read if you have ten mins spare
+
+- http://wiki.1248.io/doku.php?id=hypercat#example_catalogues (Ross) 
+	- Hypercat
+	- Another way of describing of what's in the catalog
+
+- George's permissions (Ross)
+	- Adria creating an Extensions team, make sure George is added.
+
+- Can we do these first?
+v
+2.3 PRs!  (☞ﾟヮﾟ)☞ https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+milestone%3A%22CKAN+2.3%22 ☜(ﾟヮﾟ☜)
+- if you have 2.3 things assigned and you don't think you have time, let Adria know
+
+
+### Meeting 2014-12-04
+
+Chair: dread
+Notes: ian
+    
+[Pull Requests (52 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2115 - stats plugin fix - dread
+* #2098 - bad error message - ian
+* #2114 - mis-aligned nav element css fix - adria
+* #2113 - manifest missing a file - adria
+* https://github.com/ckan/ckan/pull/1557 - ian
+
+[Issues (192 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2111 - org_autocomplete? - ian
+* #2110 - add licenses doesn't work as docs say - dread
+* #2109 - need to be able to reproduce - ian
+* #1779 - vdm fix/backport issue, dread is on it
+
+General questions:
+    - ssl: https://github.com/ckan/ckan/issues/1773
+   - ian: new: ckanext-repeating (repeating fields), ckanext-scheming presets- allows you to group together: form snippets and validation
+   https://github.com/open-data/ckanext-repeating
+	
+  - 2.3 PRs! https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+milestone%3A%22CKAN+2.3%22
+
+
+### Meeting 2014-12-2
+
+Chair: adria
+Notes: 
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+
+General questions:
+- (dread) Harvester improvements:
+	* https://github.com/ckan/ckanext-harvest/issues/111 "Run jobs straight away"
+	* https://github.com/ckan/ckanext-harvest/issues/112 "Catch more errors to avoid limbo states"
+- (ross)
+	*  https://github.com/ckan/ideas-and-roadmap/issues/16 (User extras) - would it go in if someone did this pre 2.3?
+		* use resourceextra-style json field (rather than packageextra)
+	* What is outstanding for 2.3 that really needs to be fixed?
+		* in resourceviews adria is making progress, still to do cli stuff
+		* amercader to review issues & PRs flagged 2.3
+		* security issue fixes (but can be done post branch)
+	* The master.ckan.org memory leak. 
+- (joe) will the real package_show please stand up (in extensions) or "can I get a specific version of an action function if multiple plugins override the action" CAll it directly
+- wardi thursday meeting time change?
+- (George) CSV Validation
+	discussed csvlint.io, messytables
+
+
+ 
+### Meeting 2014-11-25
+
+Chair: david
+Notes:  George
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+
+#2093 - Ian assigns himself 
+#2092 - assigned to David
+#2088 - assigned to David (work in progress)
+#2086 - David
+#2083 - will revisit next meeting
+#2084 - David
+#2079 - Sean
+#2077 - Sean
+#2041 - Joe
+#2058 - Joe
+#2034 - Ross
+#2065 - David
+#1105 - unassigned - Ross to check on
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+#2091 - David
+#2090 - Good for contribution
+#2089 - Ross
+#2087 - David
+#2085 - assigned to Ian
+#2082 - Ian
+#2081 - will be moved to Datapusher
+#2080 - Ross
+#2078 - Adria
+#2074 - moved to Ideas/Roadmap
+#2072 - David
+
+
+General questions:
+- Item (name)
+Any interest in major changes for CKAN 2.3? (David) 
+- discussions around Flask and Django (mostly Django)
+  - implications for ORM
+  - flask would be easier, Django would be a rewrite
+
+
+### Meeting 2014-11-20
+
+Chair: adria
+Notes: ian
+    
+[Pull Requests (54 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2073 - celery related failure on multiple test runs, adria
+* #2071 - old rating code, move to models?
+* #2066 - david
+* #2069 - adria
+* #2067 - (merged)
+* #2064 - adria
+* #2065 - david
+* #2062 - david
+* #2060 - adria
+* #2059 - adria
+
+* PRs ian would like considered for 2.3: #2034, #2003
+
+[Issues (187 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2057 - long file names/datapusher issue, good for contribution
+
+General questions:
+* review PRs and issues ckan-org wide? (ian)
+  * https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3Ackan+sort%3Aupdated-desc 
+  * https://github.com/issues?user=ckan 
+* adria suggested https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3Ackan+sort%3Aupdated-desc+-repo%3Ackan%2Fckan+
+
+
+
+
+
 ### Meeting 2014-11-18
 
 Chair: joe
