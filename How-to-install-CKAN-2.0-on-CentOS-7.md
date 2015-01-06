@@ -312,5 +312,8 @@ Start your web browser
 
      systemctl start httpd.service
 
-and head to your domain and you should see CKAN running.
+and head to your domain and you should see CKAN running. 
+
+For customization, CKAN is located at /usr/lib/ckan/default/ckan/src/ckan
+
 
