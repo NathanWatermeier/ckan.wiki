@@ -14,10 +14,9 @@ Install wget and policycoreutils-python, which we'll need later.
 
     yum install wget policycoreutils-python
 
-Install and activate the Extra Packages for Enterprise Linux (EPEL)
-Repository
+Install and activate the Extra Packages for Enterprise Linux (EPEL) Repository (it may already be installed)
  
-    rpm -Uvh http://dl.fedoraproject.org/pub/epel/7/x86_64/epel-release-7.5.noarch.rpm
+    rpm -Uvh http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7.5.noarch.rpm
 
 Install the packages
 
@@ -214,7 +213,7 @@ Initialize the CKAN database.
 
     paster db init -c /etc/ckan/default/development.ini
 
-You should see **Initialising DB: SUCCESS**.
+You may see a few errors but then **Initialising DB: SUCCESS**.
 
 ## 7. Setup the Datastore (Optional)
 
