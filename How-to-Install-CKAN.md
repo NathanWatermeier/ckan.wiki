@@ -11,6 +11,8 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[How to install CKAN 2.0 on CentOS 6.3 (new)]]
 
+[[How to install CKAN 2.0 on CentOS 7]]
+
 [[How to install CKAN 2.0 on Azure from VM Depot]]
 
 ### Version 1.8 or older
