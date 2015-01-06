@@ -216,10 +216,7 @@ Initialize the CKAN database.
 
 You should see **Initialising DB: SUCCESS**.
 
-
-AQUI
-
-## 7. Setup the Datastore
+## 7. Setup the Datastore (Optional)
 
 Follow the instructions in [Setting up the DataStore](http://docs.ckan.org/en/ckan-2.0/datastore-setup.html) to create the required databases and users, set the right permissions and set the appropriate values in your CKAN config file.
 
@@ -246,7 +243,7 @@ Create your site’s WSGI script file `/etc/ckan/default/apache.wsgi` with the f
     execfile(activate_this, dict(__file__=activate_this))
 
     from paste.deploy import loadapp
-    config_filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'production.ini')
+    config_filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'development.ini')
     from paste.script.util.logging_config import fileConfig
     fileConfig(config_filepath)
     application = loadapp('config:%s' % config_filepath)
@@ -273,6 +270,14 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
 
         WSGIProcessGroup ckan_default
 
+        # Add this to avoid Apache show error: 
+        # "AH01630: client denied by server configuration: /etc/ckan/default/apache.wsgi" 
+        <Directory /etc/ckan/default>
+        Options All
+        AllowOverride All
+        Require all granted
+        </Directory>
+
         ErrorLog /var/log/httpd/ckan_default.error.log
         CustomLog /var/log/httpd/ckan_default.custom.log combined
     </VirtualHost>
@@ -282,10 +287,6 @@ Replace default.*ckanhosted.com* and *www.default.ckanhosted.com* with the domai
 This tells the Apache modwsgi module to redirect any requests to the web server to the WSGI script that you created above. Your WSGI script in turn directs the requests to your CKAN instance.
 
 ## 11. Configure Apache
-
-Enable httpd to make network connections
-
-    setsebool -P httpd_can_network_connect 1
 
 Enable httpd to start on system boot
 
@@ -308,4 +309,9 @@ Restart iptables
 
 ## Connect to CKAN
 
-Start your web browser and head to your domain and you should see CKAN running.
+Start your web browser
+
+     systemctl start httpd.service
+
+and head to your domain and you should see CKAN running.
+
