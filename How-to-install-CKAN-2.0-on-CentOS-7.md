@@ -1,7 +1,7 @@
 ## 1. Install the required packages
 
 
-Install and activate the CentOS Continuous Release Repository
+Install and activate the CentOS Release Repository
 
     yum install centos-release
 
