@@ -45,7 +45,7 @@ This is based on the install instructions from https://github.com/ckan/ckan/wiki
     b. Install the CKAN source code into your virtualenv. To install the latest stable release of CKAN(2.2.1), run:
 
     >`(default):pip install -e 'git+https://github.com/ckan/ckan.git@ckan-2.2.1#egg=ckan'`
-   This takes few minutes, so be patient. 
+   
     c. Install postgresql using:
     >`(default):brew update`
     >`(default):brew install postgresql`
