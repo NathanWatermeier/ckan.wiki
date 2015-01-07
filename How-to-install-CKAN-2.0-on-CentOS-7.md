@@ -22,8 +22,8 @@ Install the packages
 
     yum install xml-commons git subversion mercurial postgresql-server postgresql-devel \
     postgresql python-devel libxslt libxslt-devel libxml2 libxml2-devel python-virtualenv \
-    gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk tomcat6 xalan-j2 unzip \
-    policycoreutils-python mod_wsgi httpd tomcat
+    gcc gcc-c++ make java-1.6.0-openjdk-devel java-1.6.0-openjdk tomcat tomcat-webapps \
+    tomcat-admin-webapps xalan-j2 unzip policycoreutils-python mod_wsgi httpd 
 
 ## 2. Install CKAN
 
@@ -170,7 +170,7 @@ Remove the provided schema from the two configured cores and link the schema fil
     rm -f /etc/solr/core1/conf/schema.xml
     ln -s /usr/lib/ckan/default/src/ckan/ckan/config/solr/schema-1.4.xml /etc/solr/core1/conf/schema.xml
 
-Create a new file, called `/etc/tomcat6/Catalina/localhost/solr.xml`, with the following contents:
+Create a new file, called `/etc/tomcat/Catalina/localhost/solr.xml`, with the following contents:
 
     <Context docBase="/usr/share/solr/apache-solr-1.4.1.war" debug="0" privileged="true" allowLinking="true" crossContext="true">
         <Environment name="solr/home" type="java.lang.String" value="/usr/share/solr" override="true" />
@@ -200,6 +200,10 @@ Configure Tomcat to start on system boot.
 Start Tomcat
 
     systemctl start tomcat.service
+
+If Tomcat installation was successfull, you may find its web interface at: 
+
+     http://www.yourdomain.com:8080/.
 
 ## 6. Create the Database Tables
 
@@ -257,8 +261,8 @@ Create your site’s Apache config file at `/etc/httpd/conf.d/ckan_default.conf`
 
     WSGISocketPrefix /var/run/wsgi
     <VirtualHost 0.0.0.0:80>
-        ServerName default.ckanhosted.com
-        ServerAlias www.default.ckanhosted.com
+        ServerName default.yourdomain.com
+        ServerAlias www.default.yourdomain.com
         WSGIScriptAlias / /etc/ckan/default/apache.wsgi
 
         # Pass authorization info on (needed for rest api).
@@ -315,5 +319,4 @@ Start your web browser
 and head to your domain and you should see CKAN running. 
 
 For customization, CKAN is located at /usr/lib/ckan/default/ckan/src/ckan/ckan
-
 
