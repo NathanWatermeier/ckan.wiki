@@ -27,7 +27,7 @@ Install the packages
 ## 2. Install CKAN
 
 First, create a CKAN User. The `ckan` user is created with a shell of `/sbin/nologin` and a home directory of `/usr/lib/ckan`
-to mirror what is shown in the [CKAN Deployment] documentation.
+to mirror what is shown in the [http://docs.ckan.org/en/ckan-2.0/install-from-source.html](CKAN Deployment)  documentation.
 
     useradd -m -s /sbin/nologin -d /usr/lib/ckan -c "CKAN User" ckan
 
@@ -322,4 +322,3 @@ Start your web browser
 and head to your domain and you should see CKAN running. 
 
 For customization, CKAN is located at /usr/lib/ckan/default/ckan/src/ckan/ckan
-
