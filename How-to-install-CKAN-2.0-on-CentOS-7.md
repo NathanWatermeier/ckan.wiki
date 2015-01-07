@@ -176,6 +176,8 @@ Create a new file, called `/etc/tomcat/Catalina/localhost/solr.xml`, with the fo
         <Environment name="solr/home" type="java.lang.String" value="/usr/share/solr" override="true" />
     </Context>
 
+Note: Check that the directory is /etc/tomcat and not /etc/tomcat6. 
+
 Create a new file, called `/usr/share/solr/solr.xml`, with the following contents:
 
     <solr persistent="true" sharedLib="lib">
@@ -203,7 +205,11 @@ Start Tomcat
 
 If Tomcat installation was successfull, you may find its web interface at: 
 
-     http://www.yourdomain.com:8080/.
+     http://www.yourdomain.com:8080/
+
+If Apache Solr installation was successfull, you may find its web interface at: 
+
+     http://www.yourdomain.com:8080/solr
 
 ## 6. Create the Database Tables
 
