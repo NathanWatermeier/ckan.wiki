@@ -7,6 +7,205 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+### Meeting 2015-01-27
+Chair: ian
+Notes: adria
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2243 - docs, direct import in action (sean)
+* #2242 - small resource view fixes (joe)
+* #2231 - pfd viewer (amercader)
+* #2235 -  ross
+* #2227 - wardi
+* #2229 - autocomplete encoding (amercader)
+* #2221 - rename old test folder (wardi)
+* #2214 - harmonize grop_show, group_list output (wardi)
+* #2209 - joe
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2240 - revision id not set when updating an extra: revision_id referst to the extra
+
+    wardi to suggest using metadata_modified
+
+* #2239: 
+
+        wardi: problems with bigints?
+
+    ross to keep an eye
+
+* #2238 - amercader
+* #2234 - ross
+* #2232 - connection pool, -dread to look at it
+* #2230 - amercader
+* #2228 - wardi
+* #2224 - amercader
+General questions:
+- Datapusher (ross).
+- Thoughts on release testing: involving the community, provide a script, etc (amercader)
+
+    - general support for this
+
+    - am says 
+
+- Release 2.3 (dread)
+### Meeting 2015-01-20
+No-one else turned up - just dread
+### Meeting 2015-01-15
+Chair: adria
+Notes: ian
+    
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2221 - test/legacy? - ian
+* #2217 - david
+* #
+[Issues (215 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2218 - brook
+* #2216 - david
+* # 2211 - ian to comment
+General questions:
+- reported memory leak issue: threads hold on to the memory they used for the last request they handled, so memory usage may expand up do (request size) * (num threads)
+  may be possible to force deallocation, but would be simpler to reduce threads and rows returned (joe)
+### Meeting 2015-01-13
+Chair: adria
+Notes: ian
+    
+[Pull Requests (54 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2209 - WIP, tests need fixing
+* #2207 - adria
+* #2208 - adria
+* #2206 - joe
+* #2190 - ross
+* #2200 - ross
+* #2198 - ian
+* #2191 - joe
+[Issues ( open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2210 - ross, maybe add return_id_only too?
+* #2205 - adria, docs
+* #2204 - adria, custom filter for choosing resources to add resource views
+* #2203 - ross
+* #2201 - david
+* #2197 - brook
+* #2196 - ross, duplicate n3 issue
+* #2193 - adria, upgrade bundled PDF.js
+* #2189 - joe
+* #2188 - ross
+* #2184 - brook, ask for pr
+* #2186 - ross
+General questions:
+- Item (name)
+-  https://github.com/ckan/ckanext-pages/pull/17 WYSIWYG editor for ckanext-pages, joe to review
+### Meeting 2015-01-08
+Deferred, only two developers present
+Chair: 
+Notes: 
+    
+[Pull Requests (52 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+[Issues (212 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+General questions:
+- Item (name)
+- 2.3 update? (Ross)
+- https://github.com/ckan/ckanext-pages/pull/17 WYSIWYG editor for ckanext-pages
+### Meeting 2015-01-06
+Chair: david
+Notes: ian
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1852 - reviewed by ian, joe to do second review
+* #2182 - sean
+* #2181 - ian
+* #2179 - ross
+* #2176 - ian
+* #2174 - sean
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2184 - factory boy issue, upgrade? remove factory boy?
+* #2164 - change default permissions - david
+* #2161 - multilingual solr schema needs update - ross
+* #2158 - ian
+* #2156 - will comment that this change may be a lot of work
+* #2155 - nigel
+General questions:
+- https://github.com/ckan/ideas-and-roadmap/issues/118 (Ross)
+- 2.3 update? (Ross)
+- ckan service provider
+(George) Apologies... I’ve not made it to a meeting for a little while due to some work-related circumstances but I expect to be back very soon
+- ckan extension team?
+*********************************************************************  2014 
+### Meeting 2014-12-18
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (47 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2153 - ross (he merged the previous change)
+* #2151 - https://github.com/ckan/ckan/blob/master/ckan/new_tests/logic/test_conversion.py - amercader
+* #2159 - seanh
+* #2148 - wardi
+
+    - https://github.com/ckan/ckan/pull/1852
+
+[Issues (198 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2150 - amercader
+* #2147 - wardi
+
+    - everyone happy with https://github.com/ckan/ckan/issues/2140#issuecomment-67309881 (amercader)
+
+General questions:
+- 2.3 udpate https://trello.com/b/bdVlMo18/ckan-2-3-release
+- turn off packages in tag_show too (now that user_show's default has changed)?
+- "this dataset has changed since you edited it"
+### Meeting 2014-12-16
+Chair: David Read
+Notes: ian
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2145 - datapusher error messages - adria
+* #2144 - ian
+* #2141 - ross
+* #2133 - david
+2.3:
+
+    https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+milestone%3A%22CKAN+2.3%22
+
+- https://github.com/ckan/ckan/pull/1105 - no objections to removing tracking info from package_show (as long as it is still indexed)
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2142 - closed
+General questions:
+- https://github.com/ckan/datapusher/issues/58 (Ross)
+https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3Ackan+sort%3Aupdated-desc+-repo%3Ackan%2Fckan+
+### Meeting 2014-12-11
+Chair: adria
+Notes: brook
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2137 - adria (brook to review)
+* #2139 - adria
+* #2135 - ian
+* #2134 - ian
+* #2129 - adria
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2040 - to discuss with brook (assigned to brook)
+* #2138 - adria
+* #2131 & 2130 - ross
+General questions:
+- Angelos summarises ckan extensions for metadata schemas
+
+    - integrate with pycsw, more closely than on data.gov
+
+    - allows defining different metadata schemas using zope interface
+
+    - raster and vector store, integration with Geoserver and Rasdaman
+
+    - pipeline: support for mapserver, tiling (mapbox), analytics, ...
+
+    - extended workflow
+
+    Michail speaks more about the metadata schemas support:
+
+    - model class that represents a schema
+
+    - maps ckan validation/conversion to zope ones
+
+
 ### Meeting 2014-12-09
 
 Chair: Ian
