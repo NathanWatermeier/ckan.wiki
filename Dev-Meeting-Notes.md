@@ -21,23 +21,17 @@ Notes: adria
 * #2221 - rename old test folder (wardi)
 * #2214 - harmonize grop_show, group_list output (wardi)
 * #2209 - joe
+
 [Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
-* #2240 - revision id not set when updating an extra: revision_id referst to the extra
-
-    wardi to suggest using metadata_modified
-
-* #2239: 
-
-        wardi: problems with bigints?
-
-    ross to keep an eye
-
+* #2240 - revision id not set when updating an extra: revision_id referst to the extra   wardi to suggest using metadata_modified
+* #2239:        wardi: problems with bigints?    ross to keep an eye
 * #2238 - amercader
 * #2234 - ross
 * #2232 - connection pool, -dread to look at it
 * #2230 - amercader
 * #2228 - wardi
 * #2224 - amercader
+
 General questions:
 - Datapusher (ross).
 - Thoughts on release testing: involving the community, provide a script, etc (amercader)
@@ -47,8 +41,11 @@ General questions:
     - am says 
 
 - Release 2.3 (dread)
+
 ### Meeting 2015-01-20
 No-one else turned up - just dread
+
+
 ### Meeting 2015-01-15
 Chair: adria
 Notes: ian
