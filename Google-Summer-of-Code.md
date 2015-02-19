@@ -1,7 +1,6 @@
 # Idea Proposals
 ## Better User Management
-Our user management needs some affection, it'd be nice to fix the password reset, have a log of previous login attempts/failures, allow user_extras so extensions can customize the users how they like, allow multiple api keys and allow restrictions on that api key, revoking, expiring etc.
-possible relevant issues ckan/ideas-and-roadmaps#126, ckan/ideas-and-roadmaps#112,ckan/ideas-and-roadmaps#105, ckan/ideas-and-roadmaps#100, ckan/ideas-and-roadmaps#101, ckan/ideas-and-roadmaps#16
+Our user management needs some affection, it'd be nice to fix the password reset, have a log of previous login attempts/failures, allow user_extras so extensions can customize the users how they like, allow multiple api keys and allow restrictions on that api key, revoking, expiring etc.possible relevant issues [#126](ckan/ideas-and-roadmaps/issues/126), [#112](ckan/ideas-and-roadmaps/issues/112), [#105](ckan/ideas-and-roadmaps/issues/105), [#100](ckan/ideas-and-roadmaps/issues/100), [#101](ckan/ideas-and-roadmaps/issues/101), [#16](ckan/ideas-and-roadmaps/issues/16)
 
 ## Generic Queue Framework for Background Tasks
 We have the datapusher, but there have been suggestions of either expanding or replacing it. Either with celery/redis/whatever. see ckan/ideas-and-roadmaps#65, ckan/ideas-and-roadmaps#66, ckan/ideas-and-roadmaps#67, ckan/ideas-and-roadmaps#80, ckan/ideas-and-roadmaps#18 Also see https://github.com/ckan/ckan/wiki/CKAN-Transformations
