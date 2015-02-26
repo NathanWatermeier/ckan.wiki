@@ -17,11 +17,11 @@ Notes: George
     
 [Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
 * #1234 - Resolution
-#2311 - assigned to Adria (WIP)
-#2297 - assigned to Joe
-#2316 - Matthew to continue work on this - marked as WIP for the moment
-#2315 - Matthew to change PR to just fixing the docs
-#2314 - Assigned to Adria
+* #2311 - assigned to Adria (WIP)
+* #2297 - assigned to Joe
+* #2316 - Matthew to continue work on this - marked as WIP for the moment
+* #2315 - Matthew to change PR to just fixing the docs
+* #2314 - Assigned to Adria
 
     - Discuss:
 
@@ -29,10 +29,10 @@ Notes: George
 
 [Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
 * #1234 - Resolution
-#2317 - Adria to reply to say - yes go ahead and submit pr
-#2309 - Adria 
-#2307 - Adria confirmed this one - assigned to Ian
-#2306 - no reproducing case. Joe assigned
+* #2317 - Adria to reply to say - yes go ahead and submit pr
+* #2309 - Adria 
+* #2307 - Adria confirmed this one - assigned to Ian
+* #2306 - no reproducing case. Joe assigned
 General questions:
 - nigelb - I'd like to propose upgrading our JS libs on master. It's running really old versions and plugin authors needing to bundle their own versions is just painful, especially for jquery and the likes.
 - joet - (discuss) when calling actions from extensions use 'get_action('package_show')(data_dict=data_dict). get_action will autopopulate the context with default values so you don't need to. This will allow us to rejig context (eventually). Additionally if we get people to explicity specify data_dict, we could perhaps expand the parameters in the future and use it as **kwargs. Shall I add this recommendation to the 'writing extension' docs?
