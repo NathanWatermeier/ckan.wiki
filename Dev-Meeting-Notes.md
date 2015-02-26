@@ -7,6 +7,175 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+### Meeting 2015-02-27
+Only Joe, Greg and Adrià on the call
+New issues To discuss deferred until Tuesday
+Greg tells us about http://catalogue.data.gov.bc.ca, they are using uwsgi + nginx and are really happy. They are happy to share their configuration.
+### Meeting 2015-02-24
+Chair: Adria
+Notes: George
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+#2311 - assigned to Adria (WIP)
+#2297 - assigned to Joe
+#2316 - Matthew to continue work on this - marked as WIP for the moment
+#2315 - Matthew to change PR to just fixing the docs
+#2314 - Assigned to Adria
+
+    - Discuss:
+
+    https://github.com/ckan/ckan/pull/2234
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+#2317 - Adria to reply to say - yes go ahead and submit pr
+#2309 - Adria 
+#2307 - Adria confirmed this one - assigned to Ian
+#2306 - no reproducing case. Joe assigned
+General questions:
+- nigelb - I'd like to propose upgrading our JS libs on master. It's running really old versions and plugin authors needing to bundle their own versions is just painful, especially for jquery and the likes.
+- joet - (discuss) when calling actions from extensions use 'get_action('package_show')(data_dict=data_dict). get_action will autopopulate the context with default values so you don't need to. This will allow us to rejig context (eventually). Additionally if we get people to explicity specify data_dict, we could perhaps expand the parameters in the future and use it as **kwargs. Shall I add this recommendation to the 'writing extension' docs?
+- joet - (discuss) if you are writing any models in the extension classmethods of models should be YourModel.your_method(cls, ..., session=model.Session). So that we pass the session from the context of the action function instead of using model.Session directly in the models.
+- matt: Relating to: https://github.com/ckan/ideas-and-roadmap/issues/7 - I am doing some work on view persistance and wanted to get some feedback on what the framework for improvements is - where to extend, are there any goals for core CKAN, etc.
+### Meeting 2015-02-19
+Chair: amercader
+Notes: joet
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2303 joe
+* #2302 amercader
+* #2296 not sure about adding extra field to resource view table, do we want it stored on another table with a list of resource views, with a button only accessible to sysadmins to 'make featured'? Is there an easy way of implementing of this and easy for user to use? Good luck dennis :p
+    adria: do not use the model in controllers, should use action function to get a list of resource views. Change the name of 'featured' maybe word is too overloaded, also don't like additional field on tables as this feels wrong generally. 
+    brook: What is the best way to define the interface of 'what resource views are selected to be featured?'. Perhaps provide example layout to show the how to add a resource view to the homepage layout, but not actually include it. Which ever resource view people want to show is
+              really site specific. Providing user with the tools to select a resource view is more useful than having a thing in core that lets them use the resource view on the table.
+              assigned to wardi
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2304- agreed (good for contribution unless it's super simple)
+* #2297 - recline, (amercader will force it onto someone later)
+* #2294 - auth only handled by cookie, not way to invalidate on the server once a user has logged out. If someone could get a hold of that session cookie they could pretend to be that user. Couple of new things in 2.3 which help. Can we invalidate the session on the server side?
+              The amount of work to fix this isn't really justified in comparison to updating the docs and letting people know what the repoze.who settings are (brook)
+General questions:
+- wtf paster db init in travis build why does the travis god only hate me? (joet) no, travis hates us all
+- PRs in extensions (amercader)
+
+    - https://github.com/ckan/datapusher/pulls do we start to include the datapusher issues in the dev meetings? Probably should do. For other extensions we should try to recruit other maintainers, but realistically, one of us will probably have to keep an eye on them
+
+    - https://github.com/ckan/ckanext-googleanalytics/pull/13
+
+- GSOC - probably not realistic for this year, we can keep the current stuff done and make it planning for next year
+### Meeting 2015-02-17
+Chair: adria
+Notes: brook
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2289 - adria
+* #2287 - adria
+* #2002 - Ian
+* #2016 - adria
+
+    Discuss:
+
+    https://github.com/ckan/ckan/pull/2159 - Ian to review
+
+    https://github.com/ckan/ckan/pull/2270 - dread to review
+
+    https://github.com/ckan/ckan/pull/2182 - Ian to ask for small test
+
+    https://github.com/ckan/ckan/pull/1886 - dread to add example for vocab search. adria to do more advanced search page (#2292).
+
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2291 - joet
+* #2282 - ian
+
+    Discuss:
+
+    https://github.com/ckan/ckan/issues/2260
+
+    (https://github.com/ckan/ckan/blob/master/ckan/lib/helpers.py#L78)
+
+General questions:
+- AM 2.3 retrospective - adria requests participation in retrospective
+- DR http://docs.ckan.org/en/latest/api/index.html#making-an-api-request - add ckanapi example? suggest python - ckanapi & urllib2, or other - curl. DR to create an issue and contribute
+- AM private repo - various options discussed, adria to investigate further
+- 2.3 - give one more week for translations and final testing. then another week for freeze. so release in 2 weeks.
+### Meeting 2015-02-12
+Chair: Adria
+Notes: Joe
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+General questions:
+- private repo
+### Meeting 2015-02-10
+Chair: dread
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2273 - do not provide email by default - wardi
+* #2270 - move pdf view to separate extension - dread
+* #2262 - memory issues, responses held longer than needed, needs more testing, ask alice if it fixes problem - wardi
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2277 - dread
+* #2276 - point to ckan docker repo - dread
+* #2272 - fix docs - morty
+* #2271 - good for contribution - amercader
+* #2260 - redirect on login issue, check for open redirect - amercader
+General questions:
+- 2.3 release (dread). the stuff left is on the label 2.3. Last big one: #2204. And some docs.
+### Meeting 2015-02-05
+Chair: Ian
+Notes: Brook
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2268 assigned to Ian
+* #2266 assigned to Joe
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2267 assigned to brook
+* #2264 assigned to adrià
+* #2263 assigned to ian 
+General questions:
+- Item (name)
+### Meeting 2015-02-03
+Chair: adria
+Notes: george
+    
+[Pull Requests (60 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+#2256 - assigned to Adria
+#2257 - assigned to Brook
+#2258 - assigned to Joe
+[Issues (222 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #1234 - Resolution
+#2261 - Assigned to Ian but will need to be discussed further
+#2260 - Assigned to Adria but George may follow up on it
+#2255 - Assigned to Adria
+General questions:
+- None
+### Meeting 2015-01-29
+Chair: adria
+Notes: wardi
+    
+[Pull Requests (63 open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2254 - wardi
+* #2253 - adria
+* #2250 - adria
+* #2245 - david
+* #2247 - david
+* #2246 - david
+* #2248 - allow removing owner_orgs form datasets and allow changing orgs from the form - david
+* #2244 - adria
+[Issues (223 open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2252 - adria
+* #2249 - self-signed certs and requests, can use environment var - ross
+General questions:
+- Item (name)
+
+
+
+
 ### Meeting 2015-01-27
 Chair: ian
 Notes: adria
