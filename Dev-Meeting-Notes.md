@@ -7,6 +7,53 @@
 Everyone is welcome, just add an item to the pad if you want something raised.
 
 ***
+
+### Meeting 2015-03-05
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #1234 - Resolution
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2334 - joet
+* #2333 - amercader
+* #2332 - suggest using before_update and set group on dataset - amercader
+* #2331 - wardi
+General questions:
+- https://gitlab.com/ckan/ckan-security/issues
+### Meeting 2015-03-03
+Chair: amercader
+Notes: wardi
+    
+[Pull Requests (XX open)](https://github.com/ckan/ckan/pulls?q=is%3Aopen+is%3Apr+sort%3Aupdated-desc )
+* #2330 - add id to form for easier testing, possible issue with id conflict, agreement that adding ids to forms makes sense - brook
+* #2327 - amercader
+* #2326 - maybe for 2.3.1 - amercader
+[Issues (XX open)](https://github.com/ckan/ckan/issues?q=is%3Aopen+is%3Aissue )
+* #2328 - yes, PR please, wardi
+https://github.com/ckan/datapusher/pulls
+* #44 - suggest user customize their own configuration
+* #34 - suggest user customize their own configuration
+https://github.com/ckan/datapusher/issues
+* #67 - propose datastore_last_updated resource extra - amercader
+* #63 - joet
+* #62 - support req?
+* #60 - good for contribution
+General questions:
+* #2325 - amercader and joet concerned about api breakage for core fields
+* #2323 - no objections
+- https://gitlab.com/ckan/ckan-security 
+
+    - Please create your user
+
+    - Review issues
+
+    https://gitlab.com/ckan/ckan-security/issues
+
+- examples of custom user type in an extension? (brook)
+- nigelb - I'd like to propose upgrading our JS libs on master. It's running really old versions and plugin authors needing to bundle their own versions is just painful, especially for jquery and the likes. (if this wasn't decided already)
+
+
 ### Meeting 2015-02-27
 Only Joe, Greg and Adrià on the call
 New issues To discuss deferred until Tuesday
@@ -23,7 +70,7 @@ Notes: George
 * #2315 - Matthew to change PR to just fixing the docs
 * #2314 - Assigned to Adria
 
-    - Discuss:
+Discuss:
 
     https://github.com/ckan/ckan/pull/2234
 
