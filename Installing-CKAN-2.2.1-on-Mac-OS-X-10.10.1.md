@@ -154,7 +154,7 @@ This is based on the install instructions from https://github.com/ckan/ckan/wiki
 
     4) Configure: 
 
-    >`cd /usr/local/apache-tomcat/webapp/solr/WEB-INF`<br>
+    >`cd /usr/local/apache-tomcat/webapps/solr/WEB-INF`<br>
     >`vi web.xml`<br>
 
     5) Add the following code:
