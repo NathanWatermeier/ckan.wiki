@@ -54,7 +54,7 @@ Download and install version 2.2.1 of CKAN.
 
 Download and install the necessary Python modules to run CKAN into the isolated Python environment
 
-    pip install --ignore-installed -r default/src/ckan/pip-requirements.txt
+    pip install --ignore-installed -r default/src/ckan/pip-requirements-docs.txt
 
 Return back to root user by typing `exit` or pressing Ctrl + D.
 
