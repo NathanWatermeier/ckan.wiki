@@ -48,9 +48,9 @@ Activate the newly installed Python environment.
 
     . default/bin/activate
 
-Download and install version 2.0 of CKAN.
+Download and install version 2.2.1 of CKAN.
 
-    pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.0#egg=ckan
+     pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.2.1#egg=ckan
 
 Download and install the necessary Python modules to run CKAN into the isolated Python environment
 
