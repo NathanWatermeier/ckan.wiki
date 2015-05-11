@@ -52,4 +52,4 @@ A list of tools and libraries for the CKAN API:
 
 ## R
 
-- [ckanr](https://github.com/sckott/ckanr): R client for the CKAN API
+- [ckanr](https://github.com/ropensci/ckanr): R client for the CKAN API
