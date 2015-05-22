@@ -2,6 +2,9 @@ Links to wiki pages about installing different versions of CKAN on different ope
 
 [[CKAN hosting guidelines]]
 
+### Version 2.3a
+[How to Install CKAN 2.2a from source on Mac OS X 10.7 Lion with Homebrew](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-2.3a-on-Mac-OS-X-10.7-Lion)
+
 ### Version 2.2.1
 [How to Install CKAN 2.2.1 from source on Mac OS X 10.10.1 with Homebrew](https://github.com/ckan/ckan/wiki/Installing-CKAN-2.2.1-on-Mac-OS-X-10.10.1)
 
