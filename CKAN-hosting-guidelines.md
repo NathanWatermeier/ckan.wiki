@@ -18,7 +18,7 @@ Recommend: Ubuntu 12.04 64bit (deb package available). Redhat/Centos have also b
 
 #### DB server:
 * Tomcat/Jetty + Solr
-* Postgres 8.4 +
+* Postgres 9.3 + (8.4 is supported but 9.3 is recommended)
 
 ### Notes:
 * The Web and DB can be on same server but we recommend separation for security reasons so DB is not publicly available.
