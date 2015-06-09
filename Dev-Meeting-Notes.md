@@ -1,6 +1,6 @@
 * Meeting times:
     * Tuesdays at 12:00 UTC
-    * Thursdays at 16:00 UTC
+    * Thursdays at 15:00 UTC
 * Meeting URL: http://bit.ly/ckandevmeeting (or if that doesn't work: https://plus.google.com/hangouts/_/event/cb1vmkss426lkqicj94a3amvd1c?authuser=0&hl=en-GB )
 * Meeting pad: http://pad.okfn.org/p/ckan-meeting
 
