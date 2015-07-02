@@ -321,4 +321,4 @@ Start your web browser
 
 and head to your domain and you should see CKAN running. 
 
-For customization, CKAN is located at /usr/lib/ckan/default/ckan/src/ckan/ckan
+For customization, CKAN is located at /usr/lib/ckan/default/src/ckan/ckan
