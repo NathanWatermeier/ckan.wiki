@@ -11,5 +11,10 @@ So for trying to load /ckan-admin/ we find that the base.html extends the CKAN p
     app.jinja_env.globals.update(g=app_globals)
 ```
 
+The end result of this may be either:
+
+    1. Managing two copies of page.html (euw)
+    2. Duplicating app_globals to add them to the Flask g.
+
 
 
