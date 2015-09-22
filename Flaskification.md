@@ -31,3 +31,10 @@ TypeError: No object (name: url) has been registered for this thread
 ```
 
 ## Helpers 
+
+The template helper functions use a lot of pylons and webhelpers functions, which means realistically to keep things running side-by-side there is a need to maintain a flask_helpers module which is a function-signature-level duplicate of helpers.  
+
+The alternative is to fork the page.html for flask/pylons so that it will only call specific URLs - this won't help with looking up Pylons URLs.
+
+
+
