@@ -1,4 +1,4 @@
-### Rational
+### Rationale
 
 In CKAN 2.3 we are adding a new way to visualize and preview data that is stored within CKAN.  Previously this was achieved through Resource Previews.  This feature had the following limitations:
 * It restricted each resource to a single preview type. This was defined by which plugin was deemed more important for each file format (but this was not clearly defined)
