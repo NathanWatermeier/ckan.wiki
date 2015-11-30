@@ -50,11 +50,11 @@ Examples creating not View types can be found in core extensions. They use the n
 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/imageview/plugin.py
 
-https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/pdfpreview/plugin.py
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/pdfview/plugin.py
 
-https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/reclinepreview/plugin.py
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/reclineview/plugin.py
 
-https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/textpreview/plugin.py
+https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/textpview/plugin.py
 
 https://github.com/ckan/ckan/blob/1251-resource-view/ckanext/webpageview/plugin.py
 
