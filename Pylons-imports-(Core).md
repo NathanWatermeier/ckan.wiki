@@ -1,4 +1,4 @@
-## Imports of Pylons and libs
+## Imports of Pylons and libs (Core)
 
 * from pylons import c
 * from pylons import cache, config, session
@@ -34,3 +34,38 @@
 * pylons.translator
 * pylons.url 
 * pylons.util.AttribSafeContextObj()
+
+## Imports in some random extensions
+
+### Harvest
+* from pylons import request
+* from pylons.i18n import _
+* import pylons (for translator)
+* from pylons import config
+
+### Spatial
+* from pylons.i18n import _
+* from pylons import config
+* from pylons import response
+* from pylons import request
+
+### Archiver
+* from pylons import config
+* from pylons import translator
+
+### Scheming
+* from pylons import config
+* from pylons.i18n import gettext
+* from pylons import c
+
+### Fluent
+* from pylons import config
+
+NaturalHistoryMuseum/ckanext-dataspatial
+----
+from pylons import config
+
+
+NaturalHistoryMuseum/ckanext-doi
+----
+from pylons import config
