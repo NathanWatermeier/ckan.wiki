@@ -1,6 +1,5 @@
 ## Imports of Pylons and libs
 
-* from paste.deploy.converters import asbool
 * from pylons import c
 * from pylons import cache, config, session
 * from pylons import config
@@ -21,7 +20,6 @@
 * from pylons.decorators.cache import beaker_cache
 * from pylons.i18n import _, ungettext
 * from pylons.i18n import get_lang
-* from pylons.i18n import get_lang
 * from pylons.i18n import N_, gettext, ngettext
 * from pylons.middleware import ErrorHandler, StatusCodeRedirect
 * from pylons.templating import cached_template, pylons_globals
@@ -29,7 +27,6 @@
 * from pylons.util import AttribSafeContextObj
 * from pylons.util import PylonsInstaller
 * from pylons.wsgiapp import PylonsApp
-* import paste.deploy.converters as converters
 * import pylons.test
 * pylons.g
 * pylons.response
