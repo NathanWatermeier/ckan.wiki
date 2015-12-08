@@ -38,16 +38,16 @@
 ## Imports in some random extensions
 
 ### Harvest
-* from pylons import request
-* from pylons.i18n import _
+* from pylons import request [is in toolkit]
+* from pylons.i18n import _ [is in toolkit]
 * import pylons (for translator)
 * from pylons import config
 
 ### Spatial
-* from pylons.i18n import _
+* from pylons.i18n import _ [is in toolkit]
 * from pylons import config
-* from pylons import response
-* from pylons import request
+* from pylons import response [is in toolkit]
+* from pylons import request [is in toolkit]
 
 ### Archiver
 * from pylons import config
@@ -55,8 +55,8 @@
 
 ### Scheming
 * from pylons import config
-* from pylons.i18n import gettext
-* from pylons import c
+* from pylons.i18n import gettext [is in toolkit as _]
+* from pylons import c [is in toolkit]
 
 ### Fluent
 * from pylons import config
