@@ -48,9 +48,11 @@ Activate the newly installed Python environment.
 
     . default/bin/activate
 
-Download and install version 2.2.1 of CKAN.
+Check for the latest release version of CKAN: https://github.com/ckan/ckan/blob/master/CHANGELOG.rst
 
-     pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.2.1#egg=ckan
+Download and install CKAN. For example, for version 2.4.1:
+
+     pip install --ignore-installed -e git+https://github.com/okfn/ckan.git@ckan-2.4.1#egg=ckan
 
 Download and install the necessary Python modules to run CKAN into the isolated Python environment
 
@@ -224,7 +226,9 @@ You may see a few errors but then **Initialising DB: SUCCESS**.
 
 ## 7. Setup the Datastore (Optional)
 
-Follow the instructions in [Setting up the DataStore](http://docs.ckan.org/en/ckan-2.0/datastore-setup.html) to create the required databases and users, set the right permissions and set the appropriate values in your CKAN config file.
+Follow the instructions in [Setting up the DataStore](http://docs.ckan.org/en/latest/maintaining/datastore.html#setting-up-the-datastore) to create the required databases and users, set the right permissions and set the appropriate values in your CKAN config file.
+
+_Note_: You'll need to run the ``paster --plugin=ckan datastore set-permissions -c /etc/ckan/default/development.ini`` command as root user, since we've not set a sudo password for the ckan user.
 
 _Note_: Setting up the DataStore is optional.
 
